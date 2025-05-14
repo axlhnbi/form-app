@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, ToastController, ActionSheetController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+import { UtilityService } from 'src/app/services/utility.service';
 
 @Component({
   selector: 'app-forms',
@@ -12,17 +13,45 @@ import { ApiService } from '../../services/api.service';
 export class FormsPage implements OnInit {
   forms: any[] | undefined;
   isDesktop: boolean = false;
+  activeFormId: number | null = null;
 
   constructor(
     private apiService: ApiService,
     private router: Router,
     private alertController: AlertController,
     private toastController: ToastController,
-    private actionCtrl: ActionSheetController
-  ) {}
+    private actionCtrl: ActionSheetController,
+    public utility: UtilityService
+  ) {
+    this.checkScreenSize();
+  }
 
   ngOnInit() {
     this.loadForms();
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    this.checkScreenSize();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (this.isDesktop && this.activeFormId !== null) {
+      const target = event.target as HTMLElement;
+      const tooltip = document.querySelector('.tooltip');
+      const ellipsisButton = target.closest('ion-button[slot="end"]');
+      if (tooltip && !tooltip.contains(target) && !ellipsisButton) {
+        this.activeFormId = null;
+      }
+    }
+  }
+
+  checkScreenSize() {
+    this.isDesktop = window.innerWidth > 768;
+    if (!this.isDesktop) {
+      this.activeFormId = null;
+    }
   }
 
   loadForms() {
@@ -106,6 +135,7 @@ export class FormsPage implements OnInit {
       ]
     });
     await alert.present();
+    this.activeFormId = null;
   }
 
   async deleteForm(id: number) {
@@ -129,6 +159,7 @@ export class FormsPage implements OnInit {
       ]
     });
     await alert.present();
+    this.activeFormId = null;
   }
 
   async showToast(message: string, color: string) {
@@ -140,26 +171,31 @@ export class FormsPage implements OnInit {
     toast.present();
   }
 
-  async presentAction(id:number){
-    const actionSheet = await this.actionCtrl.create({
-      header: 'Pilih Opsi',
-      mode: 'ios',
-      buttons: [
-        {
-          text: 'Edit',
-          handler: () => {
-            this.editForm(id)
+  async toggleAction(id: number, event: Event) {
+    event.stopPropagation();
+    if (this.isDesktop) {
+      this.activeFormId = this.activeFormId === id ? null : id;
+    } else {
+      const actionSheet = await this.actionCtrl.create({
+        header: 'Pilih Opsi',
+        mode: 'ios',
+        buttons: [
+          {
+            text: 'Edit',
+            handler: () => {
+              const form = this.forms?.find(f => f.id === id);
+              if (form) this.editForm(form);
+            }
+          },
+          {
+            text: 'Hapus',
+            handler: () => {
+              this.deleteForm(id);
+            }
           }
-        },
-        {
-          text: 'Hapus',
-             handler: () => {
-            this.deleteForm(id)
-          }
-        }
-      ]
-    });
-
-    actionSheet.present();
+        ]
+      });
+      await actionSheet.present();
+    }
   }
 }
