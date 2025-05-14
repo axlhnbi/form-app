@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/forms"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Jawaban</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-button expand="block" (click)="createAnswer()">Buat Jawaban Baru</ion-button>
+  <ion-list>
+    <ion-item *ngFor="let answer of answers">
+      <ion-label>
+        <h2>Pertanyaan ID: {{ answer.question_id }}</h2>
+        <p>{{ answer.answer_text }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button (click)="editAnswer(answer)">
+          <ion-icon name="create"></ion-icon>
+        </ion-button>
+        <ion-button (click)="deleteAnswer(answer.id)">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+</ion-content>

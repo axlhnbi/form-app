@@ -1,0 +1,22 @@
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header class="ion-text-center">
+      <img src="../../../assets/img/login-ilustration.svg" alt="Login Illustration" class="login-illustration" />
+      <ion-card-title>Aplikasi Form Saya</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form (ngSubmit)="login()">
+        <ion-item>
+          <ion-label position="floating">Alamat Email</ion-label>
+          <ion-input [(ngModel)]="email" name="email" type="email" required></ion-input>
+        </ion-item>
+        <ion-item class="mgb-16">
+          <ion-label position="floating">Kata Sandi</ion-label>
+          <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
+        </ion-item>
+        <ion-button type="submit" expand="block" [disabled]="!email || !password" class="txt-capitalize">Masuk</ion-button>
+      </form>
+      <ion-button fill="clear" routerLink="/register" expand="block" class="txt-capitalize">Belum punya akun? Daftar</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

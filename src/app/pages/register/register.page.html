@@ -1,0 +1,33 @@
+<ion-content class="ion-padding">
+  <ion-card>
+    <img src="../../../assets/img/register-ilustration.svg" alt="Ilustrasi Daftar" style="width: 100%; max-height: 200px; object-fit: contain; padding: 16px;">
+
+    <ion-card-header>
+      <ion-card-title>Daftar Aplikasi Form Saya</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="register()">
+        <ion-item>
+          <ion-label position="floating">Nama</ion-label>
+          <ion-input [(ngModel)]="name" name="name" required></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Alamat Email</ion-label>
+          <ion-input [(ngModel)]="email" name="email" type="email" required></ion-input>
+        </ion-item>
+        <ion-item class="mgb-16">
+          <ion-label position="floating">Kata Sandi</ion-label>
+          <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
+        </ion-item>
+        <ion-button type="submit" expand="block" [disabled]="!name || !email || !password" class="txt-capitalize">
+          Daftar
+        </ion-button>
+      </form>
+
+      <ion-button fill="clear" routerLink="/login" expand="block" class="txt-capitalize">
+        Sudah punya akun? Masuk
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

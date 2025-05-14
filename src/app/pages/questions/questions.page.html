@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/forms"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pertanyaan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-button expand="block" (click)="createQuestion()">Buat Pertanyaan Baru</ion-button>
+  <ion-list>
+    <ion-item *ngFor="let question of questions" button (click)="viewQuestion(question.id)">
+      <ion-label>
+        <h2>{{ question.question_text }}</h2>
+        <p>Tipe: {{ question.question_type }} | Wajib: {{ question.is_required ? 'Ya' : 'Tidak' }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button (click)="editQuestion(question); $event.stopPropagation()">
+          <ion-icon name="create"></ion-icon>
+        </ion-button>
+        <ion-button (click)="deleteQuestion(question.id); $event.stopPropagation()">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+</ion-content>

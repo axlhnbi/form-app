@@ -1,33 +1,25 @@
 <ion-app>
-  <ion-split-pane contentId="main-content">
-    <ion-menu contentId="main-content" type="overlay">
-      <ion-content>
-        <ion-list id="inbox-list">
-          <ion-list-header>Inbox</ion-list-header>
-          <ion-note>hi&#64;ionicframework.com</ion-note>
-
-          @for (p of appPages; track p; let i = $index) {
-            <ion-menu-toggle auto-hide="false">
-              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
-                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
-                <ion-label>{{ p.title }}</ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-          }
-        </ion-list>
-
-        <ion-list id="labels-list">
-          <ion-list-header>Labels</ion-list-header>
-
-          @for (label of labels; track label) {
-            <ion-item lines="none">
-              <ion-icon aria-hidden="true" slot="start" ios="bookmark-outline" md="bookmark-sharp"></ion-icon>
-              <ion-label>{{ label }}</ion-label>
-            </ion-item>
-          }
-        </ion-list>
-      </ion-content>
-    </ion-menu>
-    <ion-router-outlet id="main-content"></ion-router-outlet>
-  </ion-split-pane>
+  <ion-header class="ion-no-border" *ngIf="isAuthenticated">
+    <ion-toolbar color="primary">
+      <ion-button slot="start" fill="clear" color="light">
+        <ion-icon name="star-outline"></ion-icon>
+      </ion-button>
+      <ion-title>Form Saya</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <div class="side-menu" *ngIf="!isMobile && isAuthenticated">
+    <ion-list>
+      <div *ngFor="let page of appPages">
+        <ion-item lines="none" [routerLink]="page.url" routerDirection="root" [class.active]="router.url === page.url">
+          <ion-icon [name]="page.icon" slot="start"></ion-icon>
+          <ion-label>{{ page.title }}</ion-label>
+        </ion-item>
+      </div>
+      <ion-item lines="none" button (click)="logout()" *ngIf="isAuthenticated">
+        <ion-icon name="log-out" slot="start"></ion-icon>
+        <ion-label>Logout</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+  <ion-router-outlet [ngClass]="isAuthenticated? 'main-content' : 'main-content-not-login'"></ion-router-outlet>
 </ion-app>

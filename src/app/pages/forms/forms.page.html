@@ -1,0 +1,50 @@
+<ion-content>
+  <ion-button (click)="createForm()" class="txt-capitalize">
+    <ion-icon name="add"></ion-icon>
+    Buat Formulir Baru
+  </ion-button>
+  <ion-row *ngIf="!forms">
+    <ion-col size="12" sizeSm="6" sizeMd="4" sizeXl="3" *ngFor="let item of [0,0,0]">
+      <ion-card>
+        <ion-header class="ion-no-border">
+          <ion-toolbar></ion-toolbar>
+        </ion-header>
+        <ion-skeleton-text class="h-150-px"></ion-skeleton-text>
+        <div class="pd-16">
+          <ion-card-title>
+            <ion-skeleton-text class="sk-card-title"></ion-skeleton-text>
+          </ion-card-title>
+          <ion-card-subtitle>
+            <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
+          </ion-card-subtitle>
+          <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
+          <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
+          <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
+        </div>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col *ngFor="let form of forms" size="12" sizeSm="6" sizeMd="4" sizeXl="3">
+      <ion-card>
+        <ion-header class="ion-no-border">
+          <ion-toolbar>
+            <ion-button slot="end" fill="clear" (click)="presentAction(form.id)">
+              <ion-icon name="ellipsis-horizontal"></ion-icon>
+            </ion-button>
+          </ion-toolbar>
+        </ion-header>
+        <div style="height: 100px; overflow: hidden;">
+          <img [alt]="form.title" [src]="form.banner_url ? form.banner_url : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
+        </div>
+        <ion-card-header>
+          <ion-card-title>{{ form.title }}</ion-card-title>
+          <ion-card-subtitle>{{ form.created_at | date:'mediumDate' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          {{ form.description }}
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-content>

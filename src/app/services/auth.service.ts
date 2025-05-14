@@ -1,0 +1,41 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { tap, map } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private apiUrl = environment.apiUrl;
+  private authState = new BehaviorSubject<boolean>(!!localStorage.getItem('jwtToken'));
+
+  constructor(private http: HttpClient) {}
+
+  register(name: string, email: string, password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/register`, { name, email, password });
+  }
+
+  login(email: string, password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, { email, password }).pipe(
+      tap((response: any) => {
+        localStorage.setItem('jwtToken', response.token);
+        this.authState.next(true);
+      })
+    );
+  }
+
+  logout(): void {
+    localStorage.removeItem('jwtToken');
+    this.authState.next(false);
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('jwtToken');
+  }
+
+  isAuthenticated(): Observable<boolean> {
+    return this.authState.asObservable();
+  }
+}

@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/forms"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ form?.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card *ngIf="form">
+    <ion-img [src]="form.banner_url" *ngIf="form.banner_url"></ion-img>
+    <ion-card-header>
+      <ion-card-title>{{ form.title }}</ion-card-title>
+      <ion-card-subtitle>{{ form.subtitle }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ form.description }}</p>
+      <p>Status: {{ form.is_active ? 'Aktif' : 'Tidak Aktif' }}</p>
+    </ion-card-content>
+    <ion-button expand="block" (click)="goToQuestions()">Kelola Pertanyaan</ion-button>
+    <ion-button expand="block" (click)="goToResponses()">Lihat Respons</ion-button>
+  </ion-card>
+</ion-content>
