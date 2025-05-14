@@ -54,4 +54,8 @@ export class FormDetailPage implements OnInit {
     });
     toast.present();
   }
+
+  handleImageError(event: any) {
+    event.target.src = 'https://ionicframework.com/docs/img/demos/card-media.png';
+  }
 }

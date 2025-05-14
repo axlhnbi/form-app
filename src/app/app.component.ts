@@ -14,7 +14,8 @@ export class AppComponent implements OnInit {
 
   public appPages = [
     { title: 'Formulir', url: '/forms', icon: 'document' },
-    { title: 'Respons', url: '/responses', icon: 'mail' }
+    { title: 'Respon', url: '/responses', icon: 'mail' },
+    { title: 'Profil', url: '/responses', icon: 'person' }
   ];
 
   constructor(

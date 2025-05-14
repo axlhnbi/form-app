@@ -110,7 +110,6 @@ export class FormsPage implements OnInit {
         { name: 'subtitle', type: 'text', value: form.subtitle, placeholder: 'Subjudul' },
         { name: 'description', type: 'textarea', value: form.description, placeholder: 'Deskripsi' },
         { name: 'banner_url', type: 'url', value: form.banner_url, placeholder: 'URL Banner' },
-        { name: 'is_active', type: 'checkbox', label: 'Aktif', checked: form.is_active }
       ],
       buttons: [
         { text: 'Batal', role: 'cancel' },
@@ -122,7 +121,7 @@ export class FormsPage implements OnInit {
               subtitle: data.subtitle,
               description: data.description,
               banner_url: data.banner_url,
-              is_active: data.is_active
+              is_active: true
             }).subscribe(
               () => {
                 this.showToast('Formulir diperbarui.', 'success');

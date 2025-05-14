@@ -5,7 +5,7 @@
   </ion-button>
   <ion-row *ngIf="!forms">
     <ion-col size="12" sizeSm="6" sizeMd="4" sizeXl="3" *ngFor="let item of [0,0,0]">
-      <ion-card>
+      <ion-card style="box-shadow: 0 0 0 black;">
         <ion-header class="ion-no-border">
           <ion-toolbar></ion-toolbar>
         </ion-header>
@@ -17,8 +17,6 @@
           <ion-card-subtitle>
             <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
           </ion-card-subtitle>
-          <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
-          <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
           <ion-skeleton-text class="sk-card-subtitle"></ion-skeleton-text>
         </div>
       </ion-card>
@@ -34,14 +32,14 @@
             </ion-button>
           </ion-toolbar>
         </ion-header>
-        <div class="h-100-px o-hidden">
+        <div class="h-100-px o-hidden pointer" (click)="viewForm(form.id)">
           <img [alt]="form.title" [src]="form.banner_url ? form.banner_url : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
         </div>
-        <ion-card-header>
+        <ion-card-header (click)="viewForm(form.id)" class="pointer">
           <ion-card-title>{{ form.title }}</ion-card-title>
           <ion-card-subtitle>{{ form.created_at | date:'mediumDate' }}</ion-card-subtitle>
         </ion-card-header>
-        <ion-card-content>
+        <ion-card-content (click)="viewForm(form.id)" class="pointer">
           {{ utility.set3Dot(form.description, 50) }}
         </ion-card-content>
         <div class="tooltip" *ngIf="isDesktop && activeFormId === form.id">
