@@ -34,6 +34,33 @@
   object-position: center;
 }
 
+
+.edit-cover-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --border-radius: 50%;
+  --background: rgba(0, 0, 0, 0.5);
+  --color: #fff;
+  font-size: 15px;
+
+  @media (min-width: 768px) {
+    &:hover {
+      --background: rgba(0, 0, 0, 0.7);
+    }
+
+    ion-tooltip {
+      --background: #333;
+      --color: #fff;
+      --border-radius: 4px;
+      padding: 8px;
+    }
+  }
+}
+
 .profile-header {
   text-align: center;
   margin-top: 100px;
@@ -41,6 +68,19 @@
 
   @media (min-width: 768px) {
     margin-top: 150px;
+  }
+}
+
+.profile-picture-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-picture-container:hover{
+  .edit-profile-btn{
+    @media (min-width: 768px) {
+      display: block;
+    }
   }
 }
 
@@ -57,6 +97,33 @@
   @media (min-width: 768px) {
     width: 150px;
     height: 150px;
+  }
+}
+
+.edit-profile-btn {
+  position: absolute;
+  display: none;
+  top: 24%;
+  right: 29%;
+  z-index: 3;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --border-radius: 50%;
+  --background: rgba(0, 0, 0, 0.5);
+  --color: #fff;
+  font-size: 20px;
+
+  @media (min-width: 768px) {
+    &:hover {
+      --background: rgba(0, 0, 0, 0.7);
+    }
+
+    ion-tooltip {
+      --background: #333;
+      --color: #fff;
+      --border-radius: 4px;
+      padding: 8px;
+    }
   }
 }
 
