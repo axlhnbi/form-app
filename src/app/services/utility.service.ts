@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { LoadingController, ToastController } from "@ionic/angular";
+import { AuthService } from './auth.service';
+import { Router } from '@angular/router';
 
 @Injectable({
     providedIn: 'root'
@@ -15,7 +17,9 @@ export class UtilityService{
 
     constructor(
         private loadingCtrl: LoadingController,
-        private toastCtrl: ToastController
+        private toastCtrl: ToastController,
+        private router: Router,
+        private authService: AuthService
     ){
 
     }
@@ -95,5 +99,13 @@ export class UtilityService{
         return text = text.slice(0,length)+'...'
         }
         return text
+    }
+
+    handleErrorApiRes(e: any){
+        if(e.status === 401){
+            this.authService.logout();
+            this.router.navigate(['/login']);
+        }
+        return 0;
     }
 }

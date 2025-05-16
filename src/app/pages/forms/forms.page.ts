@@ -1,6 +1,6 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController, ToastController, ActionSheetController } from '@ionic/angular';
+import { AlertController, ActionSheetController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
 
@@ -19,9 +19,8 @@ export class FormsPage implements OnInit {
     private apiService: ApiService,
     private router: Router,
     private alertController: AlertController,
-    private toastController: ToastController,
     private actionCtrl: ActionSheetController,
-    public utility: UtilityService
+    public utility: UtilityService,
   ) {
     this.checkScreenSize();
   }
@@ -60,7 +59,10 @@ export class FormsPage implements OnInit {
       (forms) => {
         this.forms = forms;
       },
-      () => this.showToast('Gagal memuat formulir.', 'danger')
+      (e) =>{ 
+        this.utility.handleErrorApiRes(e);
+        this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger')
+      }
     );
   }
 
@@ -86,10 +88,13 @@ export class FormsPage implements OnInit {
               is_active: true
             }).subscribe(
               () => {
-                this.showToast('Formulir dibuat.', 'success');
+                this.utility.showToast('bottom','Formulir dibuat.', 'success');
                 this.loadForms();
               },
-              () => this.showToast('Gagal membuat formulir.', 'danger')
+              (e) => {
+                this.utility.handleErrorApiRes(e);
+                this.utility.showToast('bottom', 'Gagal membuat formulir.', 'danger');
+              }
             );
           }
         }
@@ -124,10 +129,13 @@ export class FormsPage implements OnInit {
               is_active: true
             }).subscribe(
               () => {
-                this.showToast('Formulir diperbarui.', 'success');
+                this.utility.showToast('bottom', 'Formulir diperbarui.', 'success');
                 this.loadForms();
               },
-              () => this.showToast('Gagal memperbarui formulir.', 'danger')
+              (e) => {
+                this.utility.handleErrorApiRes(e);
+                this.utility.showToast('bottom', 'Gagal memperbarui formulir.', 'danger');
+              }
             );
           }
         }
@@ -148,10 +156,13 @@ export class FormsPage implements OnInit {
           handler: () => {
             this.apiService.deleteForm(id).subscribe(
               () => {
-                this.showToast('Formulir dihapus.', 'success');
+                this.utility.showToast('bottom', 'Formulir dihapus.', 'success');
                 this.loadForms();
               },
-              () => this.showToast('Gagal menghapus formulir.', 'danger')
+              (e) => {
+                this.utility.handleErrorApiRes(e);
+                this.utility.showToast('bottom', 'Gagal menghapus formulir.', 'danger');
+              }
             );
           }
         }
@@ -159,15 +170,6 @@ export class FormsPage implements OnInit {
     });
     await alert.present();
     this.activeFormId = null;
-  }
-
-  async showToast(message: string, color: string) {
-    const toast = await this.toastController.create({
-      message,
-      duration: 2000,
-      color
-    });
-    toast.present();
   }
 
   async toggleAction(id: number, event: Event) {

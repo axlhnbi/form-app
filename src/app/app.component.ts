@@ -13,9 +13,9 @@ export class AppComponent implements OnInit {
   isAuthenticated: boolean = false;
 
   public appPages = [
-    { title: 'Formulir', url: '/forms', icon: 'document' },
-    { title: 'Respon', url: '/responses', icon: 'mail' },
-    { title: 'Profil', url: '/responses', icon: 'person' }
+    { title: 'Formulir', url: '/tabs/tab1', icon: 'document' },
+    { title: 'Respon', url: '/tabs/tab2', icon: 'mail' },
+    { title: 'Profil', url: '/tabs/tab3', icon: 'person' }
   ];
 
   constructor(

@@ -1,5 +1,5 @@
 <ion-content>
-  <ion-button (click)="createForm()" class="txt-capitalize">
+  <ion-button (click)="createForm()" class="txt-capitalize" *ngIf="isDesktop">
     <ion-icon name="add"></ion-icon>
     Buat Formulir Baru
   </ion-button>
@@ -49,4 +49,9 @@
       </ion-card>
     </ion-col>
   </ion-row>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="!isDesktop" (click)="createForm()">
+    <ion-fab-button>
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

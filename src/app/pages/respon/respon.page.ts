@@ -1,0 +1,51 @@
+import { Component, OnInit, HostListener } from '@angular/core';
+import { ApiService } from '../../services/api.service';
+import { UtilityService } from 'src/app/services/utility.service';
+
+@Component({
+    selector: 'app-respon',
+    templateUrl: './respon.page.html',
+    styleUrls: ['./respon.page.scss'],
+    standalone: false
+})
+export class ResponPage implements OnInit{
+    forms: any[] | undefined;
+    isDesktop: boolean = false;
+    activeFormId: number | null = null;
+
+    constructor(
+      private apiService: ApiService,
+      public utility: UtilityService
+    ){
+
+    }
+
+    ngOnInit(){
+        this.loadForms();
+    }
+
+    @HostListener('window:resize', ['$event'])
+    onResize(event: Event) {
+      this.checkScreenSize();
+    }
+
+    checkScreenSize() {
+      this.isDesktop = window.innerWidth > 768;
+      if (!this.isDesktop) {
+        this.activeFormId = null;
+      }
+    }
+
+    loadForms() {
+      this.forms = undefined;
+      this.apiService.getForms().subscribe(
+        (forms) => {
+          this.forms = forms;
+        },
+        (e) =>{ 
+          this.utility.handleErrorApiRes(e);
+          this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger')
+        }
+    );
+  }
+}

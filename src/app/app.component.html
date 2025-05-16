@@ -18,7 +18,7 @@
     </ion-list>
     <ion-item lines="none" button (click)="logout()" *ngIf="isAuthenticated" class="logout-btn">
       <ion-icon name="log-out" slot="start"></ion-icon>
-      <ion-label>Logout</ion-label>
+      <ion-label>Keluar</ion-label>
     </ion-item>
   </div>
   <ion-router-outlet [ngClass]="isAuthenticated? 'main-content' : 'main-content-not-login'"></ion-router-outlet>

@@ -29,7 +29,7 @@ export class LoginPage {
       const res = await this.authService.login(this.email, this.password).toPromise();
       if(res){
         this.utility.dismissLoader();
-        this.router.navigate(['/forms']);
+        this.router.navigate(['/tabs/tab1']);
       }
     } catch (error: any) {
       this.utility.dismissLoader();
