@@ -28,7 +28,7 @@
       <ion-icon name="key" slot="start"></ion-icon>
       Ubah Kata Sandi
     </ion-button>
-    <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize">
+    <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" *ngIf="!isDesktop">
       <ion-icon name="log-out" slot="start"></ion-icon>
       Keluar
     </ion-button>
