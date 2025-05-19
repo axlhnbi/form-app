@@ -11,9 +11,9 @@
       </div>
     </div>
     <div class="profile-header">
-      <div class="profile-picture-container">
+      <div class="profile-picture-container" (click)="onShowActionChangeImage()">
         <img src="https://images.daznservices.com/di/library/GOAL/68/9/andrey-arshavin-russia-2008_12tjekpttus6b1mdvi0cnis2zd.jpg?quality=60&w=1200" alt="Profile Picture" class="profile-picture" />
-        <ion-button class="edit-profile-btn" fill="clear" (click)="onClickShowOption('profile')" id="edit-profile">
+        <ion-button class="edit-profile-btn" fill="clear" (click)="onClickShowOption('profile')" id="edit-profile" [ngClass]="!isDesktop && isShowEditProfileImageIcon ? 'block' : ''">
           <ion-icon name="camera-outline" slot="icon-only"></ion-icon>
         </ion-button>
         <div class="tooltip tooltip-top-80-px" *ngIf="isShowOptionForProfileImage">

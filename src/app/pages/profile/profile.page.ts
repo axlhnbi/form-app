@@ -1,6 +1,7 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
+import { ActionSheetController } from '@ionic/angular';
 
 @Component({
     selector: 'app-profile',
@@ -9,9 +10,25 @@ import { UtilityService } from 'src/app/services/utility.service';
     standalone: false
 })
 export class ProfilePage implements OnInit{
+
+    isDesktop: boolean = false;
+    isShowOptionForCoverImage: boolean = false;
+    isShowOptionForProfileImage: boolean = false;
+    isShowEditProfileImageIcon: boolean = false;
+
+    constructor(
+        private actionCtrl: ActionSheetController
+    ){
+        this.checkScreenSize();
+    }
     
     ngOnInit(){
         
+    }
+
+    @HostListener('window:resize', ['$event'])
+    onResize(event: Event) {
+        this.checkScreenSize();
     }
 
     @HostListener('document:click', ['$event'])
@@ -35,16 +52,54 @@ export class ProfilePage implements OnInit{
         }
     }
 
-    isShowOptionForCoverImage: boolean = false;
-    isShowOptionForProfileImage: boolean = false;
+    async onClickShowOption(img='cover'){
+        if(this.isDesktop){
+            if(img === 'cover'){
+                this.isShowOptionForCoverImage = true;
+                this.isShowOptionForProfileImage = false;
+            }else if(img === 'profile'){
+                this.isShowOptionForProfileImage = true;
+                this.isShowOptionForCoverImage = false;
+            }
+        }else{
+            const actionSheet = await this.actionCtrl.create({
+                header: 'Pilih Opsi',
+                mode: 'ios',
+                buttons: [
+                    {
+                        text: 'Ganti Gambar',
+                        handler: () => {
+                            console.log('ganti gambar');
+                        }
+                    },
+                    {
+                        text: 'Hapus',
+                        handler: () => {
+                            console.log('hapus');
+                        }
+                    }
+                ]
+            });
+            await actionSheet.present();
+        }
+    }
 
-    onClickShowOption(img='cover'){
-        if(img === 'cover'){
-            this.isShowOptionForCoverImage = true;
-            this.isShowOptionForProfileImage = false;
-        }else if(img === 'profile'){
-            this.isShowOptionForProfileImage = true;
+    onShowActionChangeImage(){
+        if(!this.isDesktop){
+            this.isShowEditProfileImageIcon = true;
+            let timeout = setTimeout(() => {
+                this.isShowEditProfileImageIcon = false;
+                clearTimeout(timeout);
+            },2000);
+        }
+    }
+
+    checkScreenSize() {
+        this.isDesktop = window.innerWidth > 768;
+        if (!this.isDesktop) {
             this.isShowOptionForCoverImage = false;
+            this.isShowOptionForProfileImage = false;
+            this.isShowEditProfileImageIcon = false;
         }
     }
     
