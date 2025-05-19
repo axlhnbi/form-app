@@ -51,13 +51,6 @@
     &:hover {
       --background: rgba(0, 0, 0, 0.7);
     }
-
-    ion-tooltip {
-      --background: #333;
-      --color: #fff;
-      --border-radius: 4px;
-      padding: 8px;
-    }
   }
 }
 
@@ -117,13 +110,6 @@
     &:hover {
       --background: rgba(0, 0, 0, 0.7);
     }
-
-    ion-tooltip {
-      --background: #333;
-      --color: #fff;
-      --border-radius: 4px;
-      padding: 8px;
-    }
   }
 }
 
@@ -153,6 +139,33 @@
   @media (min-width: 768px) {
     max-width: 400px;
   }
+}
+
+.tooltip {
+  position: absolute;
+  top: 48px;
+  right: 10px;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  min-width: 120px;
+}
+
+.tooltip-top-80-px{
+  top: 80px;
+}
+
+.tooltip-button {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  text-align: left;
+  color: var(--ion-color-dark);
+  font-size: 14px;
+  text-transform: none;
 }
 
 ion-content {
