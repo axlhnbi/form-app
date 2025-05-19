@@ -1,0 +1,23 @@
+.img-icon{
+  border: 1px solid #ddd; 
+  width: max-content; 
+  padding: 16px; 
+  border-radius: 4px;
+
+  ion-icon{
+    color: #ddd;
+  }
+}
+
+.img-icon:hover{
+    border: 1px solid #aaa;
+    ion-icon{
+        color: #aaa;
+    } 
+}
+
+.img-frame{
+  ion-image{
+    width: 80px;
+  }
+}

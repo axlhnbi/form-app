@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { LoadingController, ToastController } from "@ionic/angular";
 import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
+import { Camera, CameraResultType } from '@capacitor/camera';
 
 @Injectable({
     providedIn: 'root'
@@ -107,5 +108,14 @@ export class UtilityService{
             this.router.navigate(['/login']);
         }
         return 0;
+    }
+
+    async getPicture(){
+        const image = await Camera.getPhoto({
+            quality: 90,
+            allowEditing: true,
+            resultType: CameraResultType.Uri
+        });
+        return image
     }
 }

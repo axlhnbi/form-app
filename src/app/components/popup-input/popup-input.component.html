@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-title>Buat Formulir Baru</ion-title>
+        <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
+            <ion-icon name="close"></ion-icon>
+        </ion-button>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <div class="pd-16">
+        <ion-list>
+             <ion-item>
+                 <ion-input labelPlacement="floating">
+                     <div slot="label">
+                         Judul Form
+                     </div>
+                 </ion-input>
+             </ion-item>
+              <ion-item>
+                 <ion-input labelPlacement="floating">
+                     <div slot="label">
+                         Subjudul Form
+                     </div>
+                 </ion-input>
+             </ion-item>
+             <ion-item>
+                 <ion-textarea labelPlacement="floating">
+                     <div slot="label">
+                         Deskripsi
+                     </div>
+                 </ion-textarea>
+             </ion-item>
+             <ion-item>
+                <ion-select labelPlacement="floating">
+                    <div slot="label">Status</div>
+                    <ion-select-option>Aktif</ion-select-option>
+                    <ion-select-option>Tidak Aktif</ion-select-option>
+                </ion-select>
+             </ion-item>
+             <ion-item>
+                 <div class="pdt-16">
+                    <div>Gambar Banner</div>
+                    <div>
+                        <ion-segment [(ngModel)]="inputBannerImgType">
+                           <ion-segment-button value="upload" class="txt-capitalize">
+                               <ion-label>Upload</ion-label>
+                           </ion-segment-button>
+                           <ion-segment-button value="url" class="txt-capitalize">
+                               <ion-label>Paste Url</ion-label>
+                           </ion-segment-button>
+                       </ion-segment>
+                    </div>
+                    <div class="pd-16">
+                        <div class="img-icon pointer" (click)="onSelectImage()" *ngIf="!imgUrl">
+                            <ion-icon [name]="inputBannerImgType === 'upload' ? 'cloud-upload-outline' : 'clipboard-outline'" class="fs-30"></ion-icon>
+                        </div>
+                        <div *ngIf="imgUrl" class="img-frame">
+                            <ion-img [src]="imgUrl" style="width: 80px;"></ion-img>
+                        </div>
+                    </div>
+                 </div>
+             </ion-item>
+        </ion-list>
+    </div>
+</ion-content>
+<ion-footer class="ion-no-border">
+    <ion-toolbar class="pd-16">
+        <ion-button class="txt-capitalize" expand="block">
+            <ion-icon name="save-outline" slot="start"></ion-icon>   Simpan
+        </ion-button>
+    </ion-toolbar>
+</ion-footer>

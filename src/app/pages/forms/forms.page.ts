@@ -1,8 +1,9 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController, ActionSheetController } from '@ionic/angular';
+import { AlertController, ActionSheetController, ModalController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
+import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
 
 @Component({
   selector: 'app-forms',
@@ -20,6 +21,7 @@ export class FormsPage implements OnInit {
     private router: Router,
     private alertController: AlertController,
     private actionCtrl: ActionSheetController,
+    private modalCtrl: ModalController,
     public utility: UtilityService,
   ) {
     this.checkScreenSize();
@@ -66,7 +68,7 @@ export class FormsPage implements OnInit {
     );
   }
 
-  async createForm() {
+  async createForm2() {
     const alert = await this.alertController.create({
       header: 'Buat Formulir Baru',
       inputs: [
@@ -101,6 +103,14 @@ export class FormsPage implements OnInit {
       ]
     });
     await alert.present();
+  }
+
+  async createForm(){
+    const createModal = await this.modalCtrl.create({
+      component: PopupInputComponent
+    });
+
+    createModal.present();
   }
 
   viewForm(id: number) {
