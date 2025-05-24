@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { UtilityService } from 'src/app/services/utility.service';
+import { Clipboard } from '@capacitor/clipboard';
 
 @Component({
     selector: 'app-popup-input',
@@ -13,7 +14,16 @@ import { UtilityService } from 'src/app/services/utility.service';
 export class PopupInputComponent implements OnInit {
 
     inputBannerImgType: string = 'upload';
-    imgUrl: string = '';
+    isLoadingImage: boolean = false;
+
+    formData = 
+        {
+            title: '',
+            subtitle: '',
+            description: '',
+            is_active: true,
+            banner_url: ''
+        }
 
     constructor(
         public modalCtrl: ModalController,
@@ -29,7 +39,30 @@ export class PopupInputComponent implements OnInit {
     async onSelectImage(){
         if(this.inputBannerImgType === 'upload'){
             const image = await this.utility.getPicture();
-            this.imgUrl = image.webPath ? image.webPath : '';
+            this.formData.banner_url = image.webPath ? image.webPath : '';
         }
+    }
+
+    async setImageUrlByPaste(){
+         const { type, value } = await Clipboard.read();
+         this.formData.banner_url = value;
+    }
+
+    clearImgUrlValue(){
+        this.formData.banner_url = '';
+    }
+
+    onErrorImageUrl(){
+        this.utility.showToast('bottom', 'Url gambar tidak valid', 'danger');
+        this.formData.banner_url = "";
+        this.isLoadingImage = false;
+    }
+
+    onImageWillLoad(){
+        this.isLoadingImage = true;
+    }
+
+    onImageDidLoad(){
+        this.isLoadingImage = false;
     }
 }
