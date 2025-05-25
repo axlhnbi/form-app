@@ -4,6 +4,7 @@ import { IonicModule, ModalController } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { UtilityService } from 'src/app/services/utility.service';
 import { Clipboard } from '@capacitor/clipboard';
+import { ApiService } from 'src/app/services/api.service';
 
 @Component({
     selector: 'app-popup-input',
@@ -26,6 +27,7 @@ export class PopupInputComponent implements OnInit {
         }
 
     constructor(
+        private apiService: ApiService,
         public modalCtrl: ModalController,
         public utility: UtilityService
     ){
@@ -64,5 +66,26 @@ export class PopupInputComponent implements OnInit {
 
     onImageDidLoad(){
         this.isLoadingImage = false;
+    }
+
+    onSubmit(){
+        this.utility.showLoader(true);
+        this.apiService.createForm({
+            title: this.formData.title,
+            subtitle: this.formData.subtitle,
+            description: this.formData.description,
+            banner_url: this.formData.banner_url,
+            is_active: this.formData.is_active
+        }).subscribe(
+            () => {
+                this.utility.dismissLoader();
+                this.modalCtrl.dismiss({ success: true })
+            }
+        ),
+        ( e: any ) => {
+            this.utility.dismissLoader();
+            this.utility.handleErrorApiRes(e);
+            this.utility.showToast('bottom', 'Gagal membuat formulir.', 'danger');
+        }
     }
 }

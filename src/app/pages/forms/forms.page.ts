@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AlertController, ActionSheetController, ModalController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
-import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
+import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component'
 
 @Component({
   selector: 'app-forms',
@@ -55,15 +55,21 @@ export class FormsPage implements OnInit {
     }
   }
 
-  loadForms() {
+  loadForms(event? : any) {
     this.forms = undefined;
     this.apiService.getForms().subscribe(
       (forms) => {
         this.forms = forms;
+        if(event){
+          event.target.complete();
+        }
       },
       (e) =>{ 
         this.utility.handleErrorApiRes(e);
         this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger')
+        if(event){
+          event.target.complete();
+        }
       }
     );
   }
@@ -108,6 +114,12 @@ export class FormsPage implements OnInit {
   async createForm(){
     const createModal = await this.modalCtrl.create({
       component: PopupInputComponent
+    });
+
+    createModal.onDidDismiss().then(data => {
+      if(data && data.data && data.data.success){
+        this.loadForms();
+      }
     });
 
     createModal.present();
@@ -166,7 +178,6 @@ export class FormsPage implements OnInit {
           handler: () => {
             this.apiService.deleteForm(id).subscribe(
               () => {
-                this.utility.showToast('bottom', 'Formulir dihapus.', 'success');
                 this.loadForms();
               },
               (e) => {

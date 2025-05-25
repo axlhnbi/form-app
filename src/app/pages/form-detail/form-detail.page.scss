@@ -58,12 +58,6 @@ ion-card-content {
   margin-bottom: 12px;
 }
 
-.status {
-  font-size: 0.9rem;
-  color: var(--ion-color-medium);
-  font-weight: 500;
-}
-
 .button-container {
   padding: 16px;
   display: flex;
@@ -116,5 +110,15 @@ ion-card-content {
   .banner-img {
     max-width: 80%;
     margin: 0 auto;
+  }
+}
+
+.responsive-right {
+  text-align: left;
+}
+
+@media (min-width: 576px) {
+  .responsive-right {
+    text-align: right;
   }
 }

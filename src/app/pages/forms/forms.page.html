@@ -1,4 +1,12 @@
 <ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="loadForms($event)">
+    <ion-refresher-content
+      pullingIcon="star-half-outline"
+      refreshingSpinner="circles"
+      refreshingText="Memuat..."
+    >
+    </ion-refresher-content>
+  </ion-refresher>
   <ion-button (click)="createForm()" class="txt-capitalize" *ngIf="isDesktop">
     <ion-icon name="add"></ion-icon>
     Buat Formulir Baru
@@ -54,4 +62,7 @@
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+  <div class="empty-message" *ngIf=" forms && forms.length <= 0">
+      Belum ada data form
+  </div>
 </ion-content>

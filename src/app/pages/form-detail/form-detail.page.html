@@ -17,12 +17,18 @@
       </ion-img>
     </div>
     <ion-card-header>
-      <ion-card-title>{{ form.title }}</ion-card-title>
-      <ion-card-subtitle>{{ form.subtitle }}</ion-card-subtitle>
+      <ion-card-title class="txt-capitalize">{{ form.title }}</ion-card-title>
+      <ion-row>
+        <ion-col sizeLg="6" sizeMd="6" sizeSm="6" size="12">
+          <ion-card-subtitle class="txt-capitalize mgb-8">{{ form.subtitle }}</ion-card-subtitle>
+        </ion-col>
+        <ion-col class="responsive-right">
+          <ion-text>{{ form.created_at | date:'dd MMMM yyyy HH:mm' }}</ion-text>
+        </ion-col>
+      </ion-row>
     </ion-card-header>
     <ion-card-content>
       <p class="description">{{ form.description }}</p>
-      <p class="status">Status: {{ form.is_active ? 'Aktif' : 'Tidak Aktif' }}</p>
     </ion-card-content>
     <div class="button-container">
       <ion-button expand="block" (click)="goToQuestions()" class="action-button">Kelola Pertanyaan</ion-button>
