@@ -5,103 +5,120 @@ import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = environment.apiUrl;
+    private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient, private authService: AuthService) {}
+    constructor(private http: HttpClient, private authService: AuthService) {}
 
-  private getHeaders(): HttpHeaders {
-    const token = this.authService.getToken();
-    return new HttpHeaders({
-      'Content-Type': 'application/json',
-      Authorization: token ? `Bearer ${token}` : ''
-    });
-  }
+    private getHeaders(isMultipart: boolean = false): HttpHeaders {
+        const token = this.authService.getToken();
+        const headers = new HttpHeaders({
+            Authorization: token ? `Bearer ${token}` : ''
+        });
+        return isMultipart ? headers : headers.set('Content-Type', 'application/json');
+    }
 
-  // Forms
-  getForms(): Observable<any> {
-    return this.http.get(`${this.apiUrl}/forms`, { headers: this.getHeaders() });
-  }
+    getForms(): Observable<any> {
+        return this.http.get(`${this.apiUrl}/forms`, { headers: this.getHeaders() });
+    }
 
-  getForm(id: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/forms/${id}`, { headers: this.getHeaders() });
-  }
+    getForm(id: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/forms/${id}`, { headers: this.getHeaders() });
+    }
 
-  createForm(form: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/forms`, form, { headers: this.getHeaders() });
-  }
+    createForm(form: any, file?: File): Observable<any> {
+        const formData = new FormData();
+        formData.append('title', form.title?.trim() || '');
+        formData.append('subtitle', form.subtitle?.trim() || '');
+        formData.append('description', form.description?.trim() || '');
+        if (file) {
+            formData.append('banner', file);
+        } else if (form.banner_url?.trim()) {
+            formData.append('banner_url', form.banner_url.trim());
+        }
+        formData.append('is_active', String(form.is_active));
 
-  updateForm(id: number, form: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/forms/${id}`, form, { headers: this.getHeaders() });
-  }
+        return this.http.post(`${this.apiUrl}/forms`, formData, { headers: this.getHeaders(true) });
+    }
 
-  deleteForm(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/forms/${id}`, { headers: this.getHeaders() });
-  }
+    updateForm(id: number, form: any, file?: File): Observable<any> {
+        const formData = new FormData();
+        if (form.title?.trim()) formData.append('title', form.title.trim());
+        if (form.subtitle?.trim()) formData.append('subtitle', form.subtitle.trim());
+        if (form.description?.trim()) formData.append('description', form.description.trim());
+        if (file) {
+            formData.append('banner', file);
+        } else if (form.banner_url?.trim()) {
+            formData.append('banner_url', form.banner_url.trim());
+        }
+        formData.append('is_active', String(form.is_active));
 
-  // Questions
-  getQuestions(formId: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/forms/${formId}/questions`, { headers: this.getHeaders() });
-  }
+        return this.http.put(`${this.apiUrl}/forms/${id}`, formData, { headers: this.getHeaders(true) });
+    }
 
-  getQuestion(id: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/questions/${id}`, { headers: this.getHeaders() });
-  }
+    deleteForm(id: number): Observable<any> {
+        return this.http.delete(`${this.apiUrl}/forms/${id}`, { headers: this.getHeaders() });
+    }
 
-  createQuestion(formId: number, question: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/forms/${formId}/questions`, question, { headers: this.getHeaders() });
-  }
+    getQuestions(formId: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/questions?formId=${formId}`, { headers: this.getHeaders() });
+    }
 
-  updateQuestion(id: number, question: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/questions/${id}`, question, { headers: this.getHeaders() });
-  }
+    getQuestion(id: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/questions/${id}`, { headers: this.getHeaders() });
+    }
 
-  deleteQuestion(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/questions/${id}`, { headers: this.getHeaders() });
-  }
+    createQuestion(formId: number, question: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/questions`, { ...question, formId }, { headers: this.getHeaders() });
+    }
 
-  // Question Options
-  getOptions(questionId: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/questions/${questionId}/options`, { headers: this.getHeaders() });
-  }
+    updateQuestion(id: number, question: any): Observable<any> {
+        return this.http.put(`${this.apiUrl}/questions/${id}`, question, { headers: this.getHeaders() });
+    }
 
-  createOption(questionId: number, option: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/questions/${questionId}/options`, option, { headers: this.getHeaders() });
-  }
+    deleteQuestion(id: number): Observable<any> {
+        return this.http.delete(`${this.apiUrl}/questions/${id}`, { headers: this.getHeaders() });
+    }
 
-  updateOption(id: number, option: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/options/${id}`, option, { headers: this.getHeaders() });
-  }
+    getOptions(questionId: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/question-options?questionId=${questionId}`, { headers: this.getHeaders() });
+    }
 
-  deleteOption(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/options/${id}`, { headers: this.getHeaders() });
-  }
+    createOption(questionId: number, option: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/question-options`, { ...option, questionId }, { headers: this.getHeaders() });
+    }
 
-  // Responses
-  getResponses(formId: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/forms/${formId}/responses`, { headers: this.getHeaders() });
-  }
+    updateOption(id: number, option: any): Observable<any> {
+        return this.http.put(`${this.apiUrl}/question-options/${id}`, option, { headers: this.getHeaders() });
+    }
 
-  createResponse(formId: number): Observable<any> {
-    return this.http.post(`${this.apiUrl}/forms/${formId}/responses`, {}, { headers: this.getHeaders() });
-  }
+    deleteOption(id: number): Observable<any> {
+        return this.http.delete(`${this.apiUrl}/question-options/${id}`, { headers: this.getHeaders() });
+    }
 
-  // Answers
-  getAnswers(responseId: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/responses/${responseId}/answers`, { headers: this.getHeaders() });
-  }
+    getResponses(formId: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/response-answers?formId=${formId}`, { headers: this.getHeaders() });
+    }
 
-  createAnswer(responseId: number, answer: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/responses/${responseId}/answers`, answer, { headers: this.getHeaders() });
-  }
+    createResponse(formId: number): Observable<any> {
+        return this.http.post(`${this.apiUrl}/response-answers`, { formId }, { headers: this.getHeaders() });
+    }
 
-  updateAnswer(id: number, answer: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/answers/${id}`, answer, { headers: this.getHeaders() });
-  }
+    getAnswers(responseId: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/response-answers?responseId=${responseId}`, { headers: this.getHeaders() });
+    }
 
-  deleteAnswer(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/answers/${id}`, { headers: this.getHeaders() });
-  }
+    createAnswer(responseId: number, answer: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/response-answers`, { ...answer, responseId }, { headers: this.getHeaders() });
+    }
+
+    updateAnswer(id: number, answer: any): Observable<any> {
+        return this.http.put(`${this.apiUrl}/response-answers/${id}`, answer, { headers: this.getHeaders() });
+    }
+
+    deleteAnswer(id: number): Observable<any> {
+        return this.http.delete(`${this.apiUrl}/response-answers/${id}`, { headers: this.getHeaders() });
+    }
 }

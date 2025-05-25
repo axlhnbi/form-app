@@ -41,7 +41,7 @@
           </ion-toolbar>
         </ion-header>
         <div class="h-100-px o-hidden pointer" (click)="viewForm(form.id)">
-          <img [alt]="form.title" [src]="form.banner_url ? form.banner_url : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
+          <img [alt]="form.title" [src]="form.banner_url ? utility.getSafeUrl(form.banner_url) : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
         </div>
         <ion-card-header (click)="viewForm(form.id)" class="pointer">
           <ion-card-title>{{ form.title }}</ion-card-title>

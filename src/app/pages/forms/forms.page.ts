@@ -19,7 +19,7 @@ export class FormsPage implements OnInit {
   constructor(
     private apiService: ApiService,
     private router: Router,
-    private alertController: AlertController,
+    private alertCtrl: AlertController,
     private actionCtrl: ActionSheetController,
     private modalCtrl: ModalController,
     public utility: UtilityService,
@@ -73,44 +73,7 @@ export class FormsPage implements OnInit {
       }
     );
   }
-
-  async createForm2() {
-    const alert = await this.alertController.create({
-      header: 'Buat Formulir Baru',
-      inputs: [
-        { name: 'title', type: 'text', placeholder: 'Judul' },
-        { name: 'subtitle', type: 'text', placeholder: 'Subjudul' },
-        { name: 'description', type: 'textarea', placeholder: 'Deskripsi' },
-        { name: 'banner_url', type: 'url', placeholder: 'URL Banner' }
-      ],
-      buttons: [
-        { text: 'Batal', role: 'cancel' },
-        {
-          text: 'Simpan',
-          handler: (data) => {
-            this.apiService.createForm({
-              title: data.title,
-              subtitle: data.subtitle,
-              description: data.description,
-              banner_url: data.banner_url,
-              is_active: true
-            }).subscribe(
-              () => {
-                this.utility.showToast('bottom','Formulir dibuat.', 'success');
-                this.loadForms();
-              },
-              (e) => {
-                this.utility.handleErrorApiRes(e);
-                this.utility.showToast('bottom', 'Gagal membuat formulir.', 'danger');
-              }
-            );
-          }
-        }
-      ]
-    });
-    await alert.present();
-  }
-
+      
   async createForm(){
     const createModal = await this.modalCtrl.create({
       component: PopupInputComponent
@@ -130,7 +93,7 @@ export class FormsPage implements OnInit {
   }
 
   async editForm(form: any) {
-    const alert = await this.alertController.create({
+    const alert = await this.alertCtrl.create({
       header: 'Edit Formulir',
       inputs: [
         { name: 'title', type: 'text', value: form.title, placeholder: 'Judul' },
@@ -168,11 +131,11 @@ export class FormsPage implements OnInit {
   }
 
   async deleteForm(id: number) {
-    const alert = await this.alertController.create({
+    const alert = await this.alertCtrl.create({
       header: 'Konfirmasi Hapus',
       message: 'Yakin ingin menghapus formulir ini?',
+      cssClass: 'alert',
       buttons: [
-        { text: 'Batal', role: 'cancel' },
         {
           text: 'Hapus',
           handler: () => {
@@ -186,7 +149,8 @@ export class FormsPage implements OnInit {
               }
             );
           }
-        }
+        },
+        { text: 'Batal', role: 'cancel' }
       ]
     });
     await alert.present();

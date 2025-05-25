@@ -1,5 +1,13 @@
 {
   "name": "cms-ionic",
   "integrations": {},
-  "type": "angular"
+  "type": "angular",
+  "server": {
+    "proxy": {
+      "/api": {
+        "target": "http://localhost:3000",
+         "secure": false
+      }
+    }
+  }
 }
