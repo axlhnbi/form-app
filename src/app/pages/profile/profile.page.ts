@@ -1,7 +1,9 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
-import { ActionSheetController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
+import { AuthService } from 'src/app/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-profile',
@@ -17,7 +19,10 @@ export class ProfilePage implements OnInit{
     isShowEditProfileImageIcon: boolean = false;
 
     constructor(
-        private actionCtrl: ActionSheetController
+        private actionCtrl: ActionSheetController,
+        private authService: AuthService,
+        private router: Router,
+        private alertCtrl: AlertController
     ){
         this.checkScreenSize();
     }
@@ -101,6 +106,30 @@ export class ProfilePage implements OnInit{
             this.isShowOptionForProfileImage = false;
             this.isShowEditProfileImageIcon = false;
         }
+    }
+
+    async confirmLogout(){
+        const alert = await this.alertCtrl.create({
+        header: 'Konfirmasi Keluar',
+        message: 'Yakin ingin keluar?',
+        cssClass: 'alert',
+        buttons: [
+            {
+            text: 'Keluar',
+            handler: () => {
+                this.logout();
+            }
+            },
+            { text: 'Batal', role: 'cancel' }
+        ]
+        });
+
+        alert.present();
+    }
+
+    logout() {
+        this.authService.logout();
+        this.router.navigate(['/login']);
     }
     
 }

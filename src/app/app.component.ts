@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from './services/auth.service';
 import { Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +21,8 @@ export class AppComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    public router: Router,
+    private alertCtrl: AlertController,
+    public router: Router
   ) {
   }
 
@@ -39,6 +41,25 @@ export class AppComponent implements OnInit {
 
   checkScreenSize() {
     this.isMobile = window.innerWidth < 768;
+  }
+
+  async confirmLogout(){
+    const alert = await this.alertCtrl.create({
+      header: 'Konfirmasi Keluar',
+      message: 'Yakin ingin keluar?',
+      cssClass: 'alert',
+      buttons: [
+        {
+          text: 'Keluar',
+          handler: () => {
+            this.logout();
+          }
+        },
+        { text: 'Batal', role: 'cancel' }
+      ]
+    });
+
+    alert.present();
   }
 
   logout() {

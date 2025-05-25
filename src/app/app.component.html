@@ -16,7 +16,7 @@
         </ion-item>
       </div>
     </ion-list>
-    <ion-item lines="none" button (click)="logout()" *ngIf="isAuthenticated" class="logout-btn">
+    <ion-item lines="none" button (click)="confirmLogout()" *ngIf="isAuthenticated" class="logout-btn">
       <ion-icon name="log-out" slot="start"></ion-icon>
       <ion-label>Keluar</ion-label>
     </ion-item>

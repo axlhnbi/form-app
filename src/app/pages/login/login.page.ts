@@ -30,6 +30,8 @@ export class LoginPage {
       if(res){
         this.utility.dismissLoader();
         this.router.navigate(['/tabs/tab1']);
+        this.email = '';
+        this.password = '';
       }
     } catch (error: any) {
       this.utility.dismissLoader();
