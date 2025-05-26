@@ -1,0 +1,70 @@
+ion-content {
+  --background: var(--ion-background-color, #f4f5f8);
+}
+
+ion-header {
+  --background: var(--ion-background-color, #ffffff);
+  --color: var(--ion-color-dark);
+}
+
+ion-card {
+  max-width: 600px;
+  margin: 16px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.banner-container {
+  width: 100%;
+  background: #e0e0e0;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 576px) {
+  ion-card {
+    margin: 8px;
+    max-width: 100%;
+  }
+
+  .banner-img {
+    max-height: 200px;
+  }
+
+  .banner-container {
+    margin-bottom: 16px;
+  }
+
+  ion-card-title {
+    font-size: 1.25rem;
+  }
+
+  ion-card-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .action-button {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-resolution: 1dppx) {
+  .banner-img {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+}
+
+.responsive-right {
+  text-align: left;
+}
+
+@media (min-width: 576px) {
+  .responsive-right {
+    text-align: right;
+  }
+}

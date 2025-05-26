@@ -25,10 +25,10 @@ export class FormsPage implements OnInit {
     public utility: UtilityService,
   ) {
     this.checkScreenSize();
+    this.loadForms();
   }
 
   ngOnInit() {
-    this.loadForms();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -76,7 +76,10 @@ export class FormsPage implements OnInit {
       
   async createForm(){
     const createModal = await this.modalCtrl.create({
-      component: PopupInputComponent
+      component: PopupInputComponent,
+      componentProps: {
+        type: 'form'
+      }
     });
 
     createModal.onDidDismiss().then(data => {
@@ -88,48 +91,29 @@ export class FormsPage implements OnInit {
     createModal.present();
   }
 
+  async editForm(form: any){
+    this.activeFormId = null;
+    const editModal = await this.modalCtrl.create({
+      component: PopupInputComponent,
+      componentProps: {
+        type: 'form',
+        form
+      }
+    });
+
+    editModal.onDidDismiss().then(data => {
+      if(data && data.data && data.data.success){
+        this.loadForms();
+      }
+    });
+
+    editModal.present();
+  }
+
   viewForm(id: number) {
     this.router.navigate(['/form-detail', id]);
   }
-
-  async editForm(form: any) {
-    const alert = await this.alertCtrl.create({
-      header: 'Edit Formulir',
-      inputs: [
-        { name: 'title', type: 'text', value: form.title, placeholder: 'Judul' },
-        { name: 'subtitle', type: 'text', value: form.subtitle, placeholder: 'Subjudul' },
-        { name: 'description', type: 'textarea', value: form.description, placeholder: 'Deskripsi' },
-        { name: 'banner_url', type: 'url', value: form.banner_url, placeholder: 'URL Banner' },
-      ],
-      buttons: [
-        { text: 'Batal', role: 'cancel' },
-        {
-          text: 'Simpan',
-          handler: (data) => {
-            this.apiService.updateForm(form.id, {
-              title: data.title,
-              subtitle: data.subtitle,
-              description: data.description,
-              banner_url: data.banner_url,
-              is_active: true
-            }).subscribe(
-              () => {
-                this.utility.showToast('bottom', 'Formulir diperbarui.', 'success');
-                this.loadForms();
-              },
-              (e) => {
-                this.utility.handleErrorApiRes(e);
-                this.utility.showToast('bottom', 'Gagal memperbarui formulir.', 'danger');
-              }
-            );
-          }
-        }
-      ]
-    });
-    await alert.present();
-    this.activeFormId = null;
-  }
-
+  
   async deleteForm(id: number) {
     const alert = await this.alertCtrl.create({
       header: 'Konfirmasi Hapus',

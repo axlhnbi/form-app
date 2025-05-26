@@ -1,13 +1,21 @@
-<ion-header class="ion-no-border">
+<ion-header class="ion-no-border" *ngIf="type && type == 'form'">
     <ion-toolbar>
-        <ion-title>Buat Formulir Baru</ion-title>
+        <ion-title>{{ form && form.id ? 'Edit Formulir' :'Buat Formulir Baru' }}</ion-title>
+        <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
+            <ion-icon name="close"></ion-icon>
+        </ion-button>
+    </ion-toolbar>
+</ion-header>
+<ion-header class="ion-no-border" *ngIf="type && type == 'question'">
+    <ion-toolbar>
+        <ion-title>{{ form && form.id ? 'Edit Pertanyaa' :'Buat Pertanyaan Baru' }}</ion-title>
         <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
             <ion-icon name="close"></ion-icon>
         </ion-button>
     </ion-toolbar>
 </ion-header>
 <ion-content>
-    <div class="pd-16">
+    <div class="pd-16" *ngIf="type && type == 'form'">
         <ion-list>
              <ion-item>
                  <ion-input labelPlacement="floating" [(ngModel)]="formData.title">
@@ -74,10 +82,47 @@
              </ion-item>
         </ion-list>
     </div>
+    <div class="pd-16" *ngIf="type && type == 'question'">
+        <ion-list>
+            <ion-item>
+                <ion-input labelPlacement="floating" [(ngModel)]="questionData.question_text">
+                    <ion-label slot="label" color="dark">
+                        Teks Pertanyaan <ion-text color="danger">*</ion-text>
+                    </ion-label>
+                </ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-select labelPlacement="floating" [(ngModel)]="questionData.question_type">
+                    <ion-label slot="label" color="dark">
+                        Tipe Pertanyaan <ion-text color="danger">*</ion-text>
+                    </ion-label>
+                    <ion-select-option value="text">Teks</ion-select-option>
+                    <ion-select-option value="radio">Pilihan</ion-select-option>
+                    <ion-select-option value="checkbox">Centang</ion-select-option>
+                </ion-select>
+             </ion-item>
+              <ion-item>
+                <ion-select labelPlacement="floating" [(ngModel)]="questionData.is_required">
+                    <ion-label slot="label" color="dark">
+                        Wajib Diisi <ion-text color="danger">*</ion-text>
+                    </ion-label>
+                    <ion-select-option [value]="true">Wajib</ion-select-option>
+                    <ion-select-option [value]="false">Tidak Wajib</ion-select-option>
+                </ion-select>
+             </ion-item>
+        </ion-list>
+    </div>
 </ion-content>
-<ion-footer class="ion-no-border">
+<ion-footer class="ion-no-border" *ngIf="type && type == 'form'">
     <ion-toolbar class="pd-16">
-        <ion-button class="txt-capitalize" expand="block" [disabled]="!formData.title || !formData.subtitle || !formData.description ? true : false" (click)="onSubmit()">
+        <ion-button class="txt-capitalize" expand="block" [disabled]="!formData.title || !formData.subtitle || !formData.description ? true : false" (click)="onSubmitForm()">
+            <ion-icon name="save" slot="start"></ion-icon> Simpan
+        </ion-button>
+    </ion-toolbar>
+</ion-footer>
+<ion-footer class="ion-no-border" *ngIf="type && type == 'question'">
+    <ion-toolbar class="pd-16">
+        <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type ? true : false" (click)="onSubmitQuestion()">
             <ion-icon name="save" slot="start"></ion-icon> Simpan
         </ion-button>
     </ion-toolbar>

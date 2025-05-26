@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +14,11 @@ import { ApiService } from 'src/app/services/api.service';
     imports: [CommonModule, IonicModule, FormsModule]
 })
 export class PopupInputComponent implements OnInit {
+    @Input() type: string | undefined;
+    @Input() form: any;
+    @Input() questions: any;
+    @Input() questionFormId: any;
+
     inputBannerImgType: string = 'upload';
     isLoadingImage: boolean = false;
     fileImage: any = '';
@@ -26,13 +31,28 @@ export class PopupInputComponent implements OnInit {
         banner_url: ''
     }
 
+    questionData = {
+        question_text: '',
+        question_type: '',
+        is_required: false
+    }
+
     constructor(
         private apiService: ApiService,
         public modalCtrl: ModalController,
         private utility: UtilityService
     ) {}
 
-    ngOnInit() {}
+    ngOnInit() {
+        if(this.form){
+            this.formData.title = this.form.title;
+            this.formData.subtitle = this.form.subtitle;
+            this.formData.description = this.form.description;
+            this.formData.is_active = this.form.is_active ? true : false;
+            this.formData.banner_url = this.form.banner_url;
+            this.inputBannerImgType = 'url';
+        }
+    }
 
     async onSelectImage() {
         if (this.inputBannerImgType === 'upload') {
@@ -81,31 +101,69 @@ export class PopupInputComponent implements OnInit {
         this.isLoadingImage = false;
     }
 
-    async onSubmit() {
-        if (!this.formData.title.trim()) {
-            this.utility.showToast('bottom', 'Judul wajib diisi.', 'danger');
-            return;
-        }
-
+    async onSubmitForm() {
         this.utility.showLoader(true);
-        this.apiService.createForm({
+        const body = {
             title: this.formData.title,
             subtitle: this.formData.subtitle,
             description: this.formData.description,
             banner_url: this.formData.banner_url,
             is_active: this.formData.is_active
-        }, this.fileImage).subscribe({
+        };
+
+        if(this.form && this.form.id){
+            this.apiService.updateForm(this.form.id, body, this.fileImage).subscribe({
+                next: () => {
+                    this.utility.dismissLoader();
+                    this.modalCtrl.dismiss({ success: true });
+                    this.utility.showToast('bottom', 'Formulir berhasil diupdate.', 'success');
+                },
+                error: (e: any) => {
+                    this.utility.dismissLoader();
+                    this.utility.handleErrorApiRes(e);
+                    const message = e?.error?.error || 'Gagal update formulir.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            });
+        }else{
+            this.apiService.createForm(body, this.fileImage).subscribe({
+                next: () => {
+                    this.utility.dismissLoader();
+                    this.modalCtrl.dismiss({ success: true });
+                    this.utility.showToast('bottom', 'Formulir berhasil dibuat.', 'success');
+                },
+                error: (e: any) => {
+                    this.utility.dismissLoader();
+                    this.utility.handleErrorApiRes(e);
+                    const message = e?.error?.error || 'Gagal membuat formulir.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            });
+        }
+
+    }
+
+    async onSubmitQuestion(){
+        this.utility.showLoader(true);
+        const body = {
+            question_text: this.questionData.question_text,
+            question_type: this.questionData.question_type,
+            is_required: this.questionData.is_required,
+            order_index: this.questions.length + 1
+        };
+
+        this.apiService.createQuestion(this.questionFormId, body).subscribe({
             next: () => {
                 this.utility.dismissLoader();
                 this.modalCtrl.dismiss({ success: true });
-                this.utility.showToast('bottom', 'Formulir berhasil dibuat.', 'success');
+                this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
             },
             error: (e: any) => {
                 this.utility.dismissLoader();
                 this.utility.handleErrorApiRes(e);
-                const message = e?.error?.error || 'Gagal membuat formulir.';
+                const message = e?.error?.error || 'Gagal buat pertanyaan.';
                 this.utility.showToast('bottom', message, 'danger');
             }
-        });
+        })
     }
 }

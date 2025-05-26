@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AlertController, ToastController, ModalController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
 
 @Component({
   selector: 'app-questions',
@@ -12,19 +13,33 @@ import { ApiService } from '../../services/api.service';
 export class QuestionsPage implements OnInit {
   questions: any[] = [];
   formId: number;
-
+  form: any = null;
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private apiService: ApiService,
     private alertController: AlertController,
-    private toastController: ToastController
+    private toastController: ToastController,
+    private modalCtrl: ModalController
   ) {
     this.formId = +this.route.snapshot.paramMap.get('formId')!;
   }
 
   ngOnInit() {
+    this.loadForm();
     this.loadQuestions();
+  }
+
+   loadForm() {
+    this.apiService.getForm(this.formId).subscribe(
+      (form) => {
+        this.form = form;
+      },
+      () => {
+        this.showToast('Gagal memuat formulir.', 'danger');
+      }
+    );
   }
 
   loadQuestions() {
@@ -36,7 +51,20 @@ export class QuestionsPage implements OnInit {
     );
   }
 
-  async createQuestion() {
+  async createQuestion(){
+      const createModal = await this.modalCtrl.create({
+          component: PopupInputComponent,
+          componentProps: {
+            type: 'question',
+            questions: this.questions,
+            questionFormId: this.formId
+          }
+      });
+
+      createModal.present();
+  }
+
+  async createQuestion2() {
     const alert = await this.alertController.create({
       header: 'Buat Pertanyaan Baru',
       inputs: [
@@ -162,5 +190,9 @@ export class QuestionsPage implements OnInit {
       color
     });
     toast.present();
+  }
+
+  handleImageError(event: any) {
+    event.target.src = 'https://ionicframework.com/docs/img/demos/card-media.png';
   }
 }

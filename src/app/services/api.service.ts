@@ -63,7 +63,7 @@ export class ApiService {
     }
 
     getQuestions(formId: number): Observable<any> {
-        return this.http.get(`${this.apiUrl}/questions?formId=${formId}`, { headers: this.getHeaders() });
+        return this.http.get(`${this.apiUrl}/forms/${formId}/questions`, { headers: this.getHeaders() });
     }
 
     getQuestion(id: number): Observable<any> {
@@ -71,7 +71,7 @@ export class ApiService {
     }
 
     createQuestion(formId: number, question: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/questions`, { ...question, formId }, { headers: this.getHeaders() });
+        return this.http.post(`${this.apiUrl}/forms/${formId}/questions`, { ...question, formId }, { headers: this.getHeaders() });
     }
 
     updateQuestion(id: number, question: any): Observable<any> {

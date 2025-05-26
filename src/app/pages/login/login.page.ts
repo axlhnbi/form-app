@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { UtilityService } from 'src/app/services/utility.service';
+import { NavController } from '@ionic/angular';
 
 @Component({
   selector: 'app-login',
@@ -15,8 +15,8 @@ export class LoginPage {
 
   constructor(
     private authService: AuthService,
-    private router: Router,
-    public utility: UtilityService
+    public utility: UtilityService,
+    private navCtrl: NavController
   ) {}
 
   ngOnInit(){
@@ -29,7 +29,7 @@ export class LoginPage {
       const res = await this.authService.login(this.email, this.password).toPromise();
       if(res){
         this.utility.dismissLoader();
-        this.router.navigate(['/tabs/tab1']);
+        this.navCtrl.navigateRoot('tabs/tab1');
         this.email = '';
         this.password = '';
       }
