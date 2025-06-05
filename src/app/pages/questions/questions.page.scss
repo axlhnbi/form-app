@@ -21,6 +21,46 @@ ion-card {
   margin-bottom: 24px;
 }
 
+.bg-gray {
+  background: var(--ion-background-color, #f4f5f8);
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  background: white;
+  padding: 16px;
+  opacity: 0.95;
+  z-index: 1000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+  background: var(--ion-color-dark);
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.cdk-drag-animating {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.cdk-drop-list-dragging .cdk-drag {
+  cursor: grabbing;
+}
+
+.drag-handle {
+  cursor: move;
+  font-size: 20px;
+  color: #888;
+  margin-right: 8px;
+}
+
+ion-row {
+  transition: transform 0.3s ease;
+}
+
 @media (max-width: 576px) {
   ion-card {
     margin: 8px;
@@ -56,15 +96,5 @@ ion-card {
   .banner-img {
     max-width: 80%;
     margin: 0 auto;
-  }
-}
-
-.responsive-right {
-  text-align: left;
-}
-
-@media (min-width: 576px) {
-  .responsive-right {
-    text-align: right;
   }
 }

@@ -40,8 +40,17 @@
 .pd-16{
     padding: 16px;   
 }
+.pdl-16{
+    padding-left: 16px;
+}
+.pdr-16{
+    padding-right: 16px;
+}
 .pdt-16{
     padding-top: 16px;
+}
+.pdb-16{
+    padding-bottom: 16px;
 }
 .block{
     display: block !important;
@@ -102,4 +111,8 @@
     button{
         text-transform: capitalize !important;
     }
+}
+
+.gray-text{
+    color: #ccc;
 }

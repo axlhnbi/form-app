@@ -101,6 +101,13 @@
                     <ion-select-option value="checkbox">Centang</ion-select-option>
                 </ion-select>
              </ion-item>
+             <ion-item>
+                <ion-input labelPlacement="floating" [(ngModel)]="questionData.table_label">
+                    <ion-label slot="label" color="dark">
+                        Label Tabel <ion-text color="danger">*</ion-text>
+                    </ion-label>
+                </ion-input>
+             </ion-item>
               <ion-item>
                 <ion-select labelPlacement="floating" [(ngModel)]="questionData.is_required">
                     <ion-label slot="label" color="dark">
@@ -122,7 +129,7 @@
 </ion-footer>
 <ion-footer class="ion-no-border" *ngIf="type && type == 'question'">
     <ion-toolbar class="pd-16">
-        <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type ? true : false" (click)="onSubmitQuestion()">
+        <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type || !questionData.table_label ? true : false" (click)="onSubmitQuestion()">
             <ion-icon name="save" slot="start"></ion-icon> Simpan
         </ion-button>
     </ion-toolbar>

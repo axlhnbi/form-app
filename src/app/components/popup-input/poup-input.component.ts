@@ -18,6 +18,8 @@ export class PopupInputComponent implements OnInit {
     @Input() form: any;
     @Input() questions: any;
     @Input() questionFormId: any;
+    @Input() question: any;
+
 
     inputBannerImgType: string = 'upload';
     isLoadingImage: boolean = false;
@@ -34,6 +36,7 @@ export class PopupInputComponent implements OnInit {
     questionData = {
         question_text: '',
         question_type: '',
+        table_label: '',
         is_required: false
     }
 
@@ -51,6 +54,13 @@ export class PopupInputComponent implements OnInit {
             this.formData.is_active = this.form.is_active ? true : false;
             this.formData.banner_url = this.form.banner_url;
             this.inputBannerImgType = 'url';
+        }
+
+        if(this.question){
+            this.questionData.question_text =  this.question.question_text;
+            this.questionData.question_type =  this.question.question_type;
+            this.questionData.table_label =  this.question.table_label;
+            this.questionData.is_required =  this.question.is_required;
         }
     }
 
@@ -148,22 +158,38 @@ export class PopupInputComponent implements OnInit {
         const body = {
             question_text: this.questionData.question_text,
             question_type: this.questionData.question_type,
+            table_label: this.questionData.table_label,
             is_required: this.questionData.is_required,
             order_index: this.questions.length + 1
         };
-
-        this.apiService.createQuestion(this.questionFormId, body).subscribe({
-            next: () => {
-                this.utility.dismissLoader();
-                this.modalCtrl.dismiss({ success: true });
-                this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
-            },
-            error: (e: any) => {
-                this.utility.dismissLoader();
-                this.utility.handleErrorApiRes(e);
-                const message = e?.error?.error || 'Gagal buat pertanyaan.';
-                this.utility.showToast('bottom', message, 'danger');
-            }
-        })
+        if(this.question && this.question.id){
+            this.apiService.updateQuestion(this.question.id, body).subscribe({
+                next: () => {
+                    this.utility.dismissLoader();
+                    this.modalCtrl.dismiss({ success: true });
+                    this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
+                },
+                error: (e: any) => {
+                    this.utility.dismissLoader();
+                    this.utility.handleErrorApiRes(e);
+                    const message = e?.error?.error || 'Gagal buat pertanyaan.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            });
+        }else{
+            this.apiService.createQuestion(this.questionFormId, body).subscribe({
+                next: () => {
+                    this.utility.dismissLoader();
+                    this.modalCtrl.dismiss({ success: true });
+                    this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
+                },
+                error: (e: any) => {
+                    this.utility.dismissLoader();
+                    this.utility.handleErrorApiRes(e);
+                    const message = e?.error?.error || 'Gagal buat pertanyaan.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            });
+        }
     }
 }
