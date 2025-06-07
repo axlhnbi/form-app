@@ -155,7 +155,7 @@ export class PopupInputComponent implements OnInit {
 
     async onSubmitQuestion(){
         this.utility.showLoader(true);
-        const body = {
+        const body: any = {
             question_text: this.questionData.question_text,
             question_type: this.questionData.question_type,
             table_label: this.questionData.table_label,
@@ -163,11 +163,14 @@ export class PopupInputComponent implements OnInit {
             order_index: this.questions.length + 1
         };
         if(this.question && this.question.id){
+            body['form_id'] = this.questionFormId;
+            body['id'] = this.question.id;
+            body['order_index'] = this.question.order_index;
             this.apiService.updateQuestion(this.question.id, body).subscribe({
                 next: () => {
                     this.utility.dismissLoader();
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
+                    this.utility.showToast('bottom', 'Update pertanyaan berhasil.', 'success');
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();

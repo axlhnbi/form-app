@@ -78,6 +78,10 @@ export class ApiService {
         return this.http.put(`${this.apiUrl}/questions/${id}`, question, { headers: this.getHeaders() });
     }
 
+    updateQuestionOrder(ids: any): Observable<any>{
+        return this.http.patch(`${this.apiUrl}/questions/order_index`, ids, { headers: this.getHeaders() });
+    }
+
     deleteQuestion(id: number): Observable<any> {
         return this.http.delete(`${this.apiUrl}/questions/${id}`, { headers: this.getHeaders() });
     }

@@ -73,25 +73,6 @@ export class QuestionsPage implements OnInit {
     );
   }
 
-  async createQuestion() {
-    const createModal = await this.modalCtrl.create({
-      component: PopupInputComponent,
-      componentProps: {
-        type: 'question',
-        questions: this.questions,
-        questionFormId: this.formId
-      }
-    });
-
-    createModal.onDidDismiss().then(data => {
-      if (data && data.data && data.data.success) {
-        this.loadQuestions();
-      } 
-    });
-
-    createModal.present();
-  }
-
   async actionForMobile(question: any) {
     const actionSheet = await this.actionSheetCtrl.create({
       header: 'Pilih Opsi',
@@ -114,6 +95,25 @@ export class QuestionsPage implements OnInit {
     await actionSheet.present();
   }
 
+    async createQuestion() {
+    const createModal = await this.modalCtrl.create({
+      component: PopupInputComponent,
+      componentProps: {
+        type: 'question',
+        questions: this.questions,
+        questionFormId: this.formId
+      }
+    });
+
+    createModal.onDidDismiss().then(data => {
+      if (data && data.data && data.data.success) {
+        this.loadQuestions();
+      } 
+    });
+
+    createModal.present();
+  }
+
   async editQuestion(question: any) {
     const editModal = await this.modalCtrl.create({
       component: PopupInputComponent,
@@ -123,6 +123,12 @@ export class QuestionsPage implements OnInit {
         question: question,
         questionFormId: this.formId
       }
+    });
+
+    editModal.onDidDismiss().then(data => {
+      if (data && data.data && data.data.success) {
+        this.loadQuestions();
+      } 
     });
 
     editModal.present();
@@ -188,64 +194,20 @@ export class QuestionsPage implements OnInit {
       clearTimeout(timeout);
     }, 300)
 
+    let ids = [];
 
-    const updatedOrder = this.questions.map((question, index) => ({
-      id: question.id,
-      order_index: index + 1
-    }));
+    for (let item of this.questions){
+      ids.push(item.id)
+    }
 
-    // Call API to update question order in the backend
-    // this.apiService.updateQuestionOrder(this.formId, updatedOrder).subscribe(
-    //   () => {
-    //     this.showToast('Urutan pertanyaan diperbarui.', 'success');
-    //   },
-    //   () => {
-    //     this.showToast('Gagal memperbarui urutan pertanyaan.', 'danger');
-    //     // Optionally reload questions to revert changes if the API call fails
-    //     this.loadQuestions();
-    //   }
-    // );
-  }
-
-    async editQuestion2(question: any) {
-    const alert = await this.alertController.create({
-      header: 'Edit Pertanyaan',
-      inputs: [
-        { name: 'question_text', type: 'text', value: question.question_text, placeholder: 'Teks Pertanyaan' },
-        {
-          name: 'question_type',
-          type: 'radio',
-          value: question.question_type,
-          // options: [
-          //   { text: 'Teks', value: 'text' },
-          //   { text: 'Radio', value: 'radio' },
-          //   { text: 'Checkbox', value: 'checkbox' }
-          // ]
-        },
-        { name: 'is_required', type: 'checkbox', label: 'Wajib', checked: question.is_required },
-        { name: 'order_index', type: 'number', value: question.order_index, placeholder: 'Urutan' }
-      ],
-      buttons: [
-        { text: 'Batal', role: 'cancel' },
-        {
-          text: 'Simpan',
-          handler: (data) => {
-            this.apiService.updateQuestion(question.id, {
-              question_text: data.question_text,
-              question_type: data.question_type,
-              is_required: data.is_required,
-              order_index: +data.order_index
-            }).subscribe(
-              () => {
-                this.showToast('Pertanyaan diperbarui.', 'success');
-                this.loadQuestions();
-              },
-              () => this.showToast('Gagal memperbarui pertanyaan.', 'danger')
-            );
-          }
-        }
-      ]
-    });
-    await alert.present();
+    this.apiService.updateQuestionOrder({ ids }).subscribe(
+      () => {
+        this.loadQuestions();
+      },
+      () => {
+        this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
+        this.loadQuestions();
+      }
+    );
   }
 }
