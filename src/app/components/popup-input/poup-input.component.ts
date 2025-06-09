@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule, ModalController } from '@ionic/angular';
+import { IonicModule, ModalController, AlertController } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { UtilityService } from 'src/app/services/utility.service';
 import { Clipboard } from '@capacitor/clipboard';
@@ -40,10 +40,13 @@ export class PopupInputComponent implements OnInit {
         is_required: false
     }
 
+    answer_option: any = [];
+
     constructor(
         private apiService: ApiService,
         public modalCtrl: ModalController,
-        private utility: UtilityService
+        public utility: UtilityService,
+        private alertCtrl: AlertController
     ) {}
 
     ngOnInit() {
@@ -61,6 +64,11 @@ export class PopupInputComponent implements OnInit {
             this.questionData.question_type =  this.question.question_type;
             this.questionData.table_label =  this.question.table_label;
             this.questionData.is_required =  this.question.is_required;
+            if(this.question.question_type === 'radio' || this.question.question_type === 'checkbox'){
+                for(let item of this.question.options){
+                    this.answer_option.push(item.option_text);
+                }
+            }
         }
     }
 
@@ -150,7 +158,74 @@ export class PopupInputComponent implements OnInit {
                 }
             });
         }
+    }
 
+    resetQuestionOption(){
+        this.answer_option = [];
+    }
+
+    async addQuestionOption(){
+        const alert = await this.alertCtrl.create({
+            header: 'Tambah Pilihan Jawaban',
+            cssClass: 'alert',
+            inputs: [
+                {
+                    name: 'option',
+                    type: 'text',
+                    placeholder: 'Maukan Pilihan Jawaban'
+                }
+            ],
+            buttons: [
+                {
+                    text: 'Simpan',
+                    handler: ( data:any )  => {
+                        this.answer_option.push( data.option)
+                        return true;
+                    }
+                },
+                {
+                    text: 'Batal',
+                    role: 'cancel'
+                }
+            ]
+        });
+
+        
+        await alert.present();
+    }
+    
+    async editQuestionOption(index: number){
+           const alert = await this.alertCtrl.create({
+            header: 'Tambah Pilihan Jawaban',
+            cssClass: 'alert',
+            inputs: [
+                {
+                    name: 'option',
+                    type: 'text',
+                    placeholder: 'Maukan Pilihan Jawaban',
+                    value: this.answer_option[index]
+                }
+            ],
+            buttons: [
+                {
+                    text: 'Simpan',
+                    handler: ( data:any )  => {
+                        this.answer_option[index] = data.option;
+                        return true;
+                    }
+                },
+                {
+                    text: 'Batal',
+                    role: 'cancel'
+                }
+            ]
+        });
+
+        await alert.present();
+    }
+
+    deleteQuestionOption(index: number){
+        this.answer_option.splice(index, 1);
     }
 
     async onSubmitQuestion(){
@@ -160,7 +235,8 @@ export class PopupInputComponent implements OnInit {
             question_type: this.questionData.question_type,
             table_label: this.questionData.table_label,
             is_required: this.questionData.is_required,
-            order_index: this.questions.length + 1
+            order_index: this.questions.length + 1,
+            answer_option: this.answer_option
         };
         if(this.question && this.question.id){
             body['form_id'] = this.questionFormId;
@@ -168,12 +244,20 @@ export class PopupInputComponent implements OnInit {
             body['order_index'] = this.question.order_index;
             this.apiService.updateQuestion(this.question.id, body).subscribe({
                 next: () => {
-                    this.utility.dismissLoader();
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+
                     this.modalCtrl.dismiss({ success: true });
                     this.utility.showToast('bottom', 'Update pertanyaan berhasil.', 'success');
                 },
                 error: (e: any) => {
-                    this.utility.dismissLoader();
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+
                     this.utility.handleErrorApiRes(e);
                     const message = e?.error?.error || 'Gagal buat pertanyaan.';
                     this.utility.showToast('bottom', message, 'danger');
@@ -182,12 +266,20 @@ export class PopupInputComponent implements OnInit {
         }else{
             this.apiService.createQuestion(this.questionFormId, body).subscribe({
                 next: () => {
-                    this.utility.dismissLoader();
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+
                     this.modalCtrl.dismiss({ success: true });
                     this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
                 },
                 error: (e: any) => {
-                    this.utility.dismissLoader();
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 4200);
+
                     this.utility.handleErrorApiRes(e);
                     const message = e?.error?.error || 'Gagal buat pertanyaan.';
                     this.utility.showToast('bottom', message, 'danger');

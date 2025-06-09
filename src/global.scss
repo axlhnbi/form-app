@@ -25,11 +25,20 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+.w-100{
+    width: 100%;
+}
 .h-100-px{
     height: 100px;
 }
 .h-150-px{
     height: 150px;
+}
+.mgr-8{
+    margin-right: 8px;
+}
+.mgr-16{
+    margin-right: 16px;
 }
 .mgb-8{
     margin-bottom: 8px;
@@ -46,6 +55,9 @@
 .pdr-16{
     padding-right: 16px;
 }
+.pdt-8{
+    padding-top: 8px;
+}
 .pdt-16{
     padding-top: 16px;
 }
@@ -54,6 +66,15 @@
 }
 .block{
     display: block !important;
+}
+.flex{
+    display: flex;
+}
+.align-items-center{
+    align-items: center;
+}
+.justify-sp-between{
+    justify-content: space-between;
 }
 .o-hidden{
     overflow: hidden;
@@ -112,7 +133,6 @@
         text-transform: capitalize !important;
     }
 }
-
 .gray-text{
     color: #ccc;
 }

@@ -156,10 +156,31 @@ export class QuestionsPage implements OnInit {
         {
           text: 'Hapus',
           handler: () => {
+            this.utility.showLoader(true);
             this.apiService.deleteQuestion(id).subscribe(
-              () => {
-                this.showToast('Pertanyaan dihapus.', 'success');
-                this.loadQuestions();
+              async () => {
+                const index = this.questions.findIndex(item => item.id === id);
+
+                this.questions.splice(index, 1);
+                  
+                let ids = [];
+
+                for (let item of this.questions){
+                  ids.push(item.id)
+                }
+
+                this.apiService.updateQuestionOrder({ ids }).subscribe(
+                  () => {
+                    this.loadQuestions();
+                    this.utility.dismissLoader();
+                    this.showToast('Pertanyaan dihapus.', 'success');
+                  },
+                  () => {
+                    this.loadQuestions();
+                    this.utility.dismissLoader();
+                    this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
+                  }
+                );
               },
               () => this.showToast('Gagal menghapus pertanyaan.', 'danger')
             );
@@ -185,6 +206,12 @@ export class QuestionsPage implements OnInit {
   }
 
   drop(event: CdkDragDrop<any[]>) {
+    const beforeList: any = [];
+
+    for(let item of this.questions){
+      beforeList.push(item);
+    }
+
     moveItemInArray(this.questions, event.previousIndex, event.currentIndex);
 
     const timeout = setTimeout(()=> {
@@ -202,11 +229,10 @@ export class QuestionsPage implements OnInit {
 
     this.apiService.updateQuestionOrder({ ids }).subscribe(
       () => {
-        this.loadQuestions();
       },
       () => {
+        this.questions = beforeList;
         this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
-        this.loadQuestions();
       }
     );
   }

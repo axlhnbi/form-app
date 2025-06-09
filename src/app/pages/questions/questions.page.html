@@ -50,7 +50,7 @@
                   <ion-text color="danger">{{ question.is_required ? '( Wajib diisi )' : '' }}</ion-text>
                 </div>
                 <div>
-                  <ion-text class="txt-capitalize">Tipe Pertanyaan: {{ question.question_type }}</ion-text>
+                  <ion-text class="txt-capitalize">Tipe Pertanyaan: {{ question.question_type === 'text' ? 'teks' : question.question_type === 'radio' ? 'pilihan' : question.question_type === 'checkbox' ? 'centang' : 'angka' }}</ion-text>
                 </div>
               </ion-col>
               <ion-col size="1" *ngIf="isDesktop">
@@ -69,6 +69,16 @@
                 </ion-button>
               </ion-col>
             </ion-row>
+            <div *ngIf="question.question_type === 'radio' || question.question_type === 'checkbox'">
+              <ion-row >
+                <ion-col offset="2">
+                  <div class="mgb-8">Pilihan Jawaban :</div>
+                  <div *ngFor="let item of question.options; let i = index">
+                    {{ utility.indexToAlphabetic(i) }}. {{ item.option_text }}
+                  </div>
+                </ion-col>
+              </ion-row>
+            </div>
           </div>
         </div>
       </div>

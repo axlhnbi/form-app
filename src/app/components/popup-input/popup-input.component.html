@@ -92,11 +92,12 @@
                 </ion-input>
             </ion-item>
             <ion-item>
-                <ion-select labelPlacement="floating" [(ngModel)]="questionData.question_type">
+                <ion-select labelPlacement="floating" [(ngModel)]="questionData.question_type" (ionChange)="resetQuestionOption()">
                     <ion-label slot="label" color="dark">
                         Tipe Pertanyaan <ion-text color="danger">*</ion-text>
                     </ion-label>
                     <ion-select-option value="text">Teks</ion-select-option>
+                    <ion-select-option value="number">Angka</ion-select-option>
                     <ion-select-option value="radio">Pilihan</ion-select-option>
                     <ion-select-option value="checkbox">Centang</ion-select-option>
                 </ion-select>
@@ -117,6 +118,33 @@
                     <ion-select-option [value]="false">Tidak Wajib</ion-select-option>
                 </ion-select>
              </ion-item>
+             <ion-item *ngIf="questionData.question_type === 'radio' || questionData.question_type === 'checkbox'">
+                <div class="w-100">
+                    <div class="flex align-items-center justify-sp-between" [ngClass]="answer_option.length >= 1 ? 'mgb-16' : ''">
+                        <div class="mgr-16">Pilihan Jawaban <ion-text color="danger">*</ion-text></div>
+                        <ion-button class="txt-capitalize" (click)="addQuestionOption()">
+                           <ion-icon slot="start" name="add"></ion-icon>
+                           <ion-label>Tambah Pilihan</ion-label>
+                        </ion-button>
+                    </div>
+                    <div>
+                       <div *ngFor="let item of answer_option ; let i = index" class="mgb-8 flex justify-sp-between align-items-center">
+                        <div class="flex">
+                            <ion-label class="mgr-8">{{ utility.indexToAlphabetic(i) }}.</ion-label>
+                            <ion-label class="txt-capitalize">{{ item }}</ion-label>
+                        </div>
+                            <div class="flex">  
+                                <ion-button slot="icon-only" fill="clear" class="mgr-16" (click)="editQuestionOption(i)">
+                                    <ion-icon name="create"></ion-icon>
+                                </ion-button>
+                                <ion-button slot="icon-only" fill="clear" (click)="deleteQuestionOption(i)">
+                                    <ion-icon name="trash"></ion-icon>
+                                </ion-button>
+                            </div>
+                       </div>
+                    </div>
+                </div>
+             </ion-item>
         </ion-list>
     </div>
 </ion-content>
@@ -129,7 +157,7 @@
 </ion-footer>
 <ion-footer class="ion-no-border" *ngIf="type && type == 'question'">
     <ion-toolbar class="pd-16">
-        <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type || !questionData.table_label ? true : false" (click)="onSubmitQuestion()">
+        <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type || !questionData.table_label || ((questionData.question_type === 'radio' || questionData.question_type === 'checkbox') && answer_option.length <= 0) ? true : false" (click)="onSubmitQuestion()">
             <ion-icon name="save" slot="start"></ion-icon> Simpan
         </ion-button>
     </ion-toolbar>
