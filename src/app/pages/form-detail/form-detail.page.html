@@ -7,6 +7,19 @@
   </ion-toolbar>
 </ion-header>
 <ion-content class="ion-padding">
+  <div class="loader-holder" *ngIf="!form">
+    <div class="banner-container brt-10">
+      <ion-skeleton-text class="banner-img h-300-px" animated></ion-skeleton-text>
+    </div>
+    <div class="pd-16">
+      <ion-skeleton-text class="sk-card-title w-80 mgb-30"></ion-skeleton-text>
+      <div>
+        <ion-skeleton-text class="sk-card-title w-100"></ion-skeleton-text>
+        <ion-skeleton-text class="sk-card-title w-100"></ion-skeleton-text>
+        <ion-skeleton-text class="sk-card-title w-100"></ion-skeleton-text>
+      </div>
+    </div>
+  </div>
   <ion-card *ngIf="form">
     <div class="banner-container">
       <ion-img 

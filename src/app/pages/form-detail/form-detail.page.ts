@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, ToastController } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+import { UtilityService } from 'src/app/services/utility.service';
 
 @Component({
   selector: 'app-form-detail',
@@ -17,7 +18,7 @@ export class FormDetailPage implements OnInit {
     private route: ActivatedRoute,
     private navCtrl: NavController,
     private apiService: ApiService,
-    private toastController: ToastController
+    public utility: UtilityService
   ) {
     this.formId = +this.route.snapshot.paramMap.get('id')!;
   }
@@ -31,8 +32,9 @@ export class FormDetailPage implements OnInit {
       (form) => {
         this.form = form;
       },
-      () => {
-        this.showToast('Gagal memuat formulir.', 'danger');
+      (e) => {
+        this.utility.handleErrorApiRes(e);
+        this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger');
         this.navCtrl.back();
       }
     );
@@ -44,15 +46,6 @@ export class FormDetailPage implements OnInit {
 
   goToResponses() {
     this.navCtrl.navigateForward(`/responses/${this.formId}`);
-  }
-
-  async showToast(message: string, color: string) {
-    const toast = await this.toastController.create({
-      message,
-      duration: 2000,
-      color
-    });
-    toast.present();
   }
 
   handleImageError(event: any) {

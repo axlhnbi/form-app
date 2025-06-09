@@ -29,7 +29,7 @@ export class QuestionsPage implements OnInit {
     public utility: UtilityService,
   ) {
     this.checkScreenSize();
-    this.formId = +this.route.snapshot.paramMap.get('formId')!;
+    this.formId =+ this.route.snapshot.paramMap.get('formId')!;
   }
 
   ngOnInit() {
@@ -51,7 +51,8 @@ export class QuestionsPage implements OnInit {
       (form) => {
         this.form = form;
       },
-      () => {
+      (e) => {
+        this.utility.handleErrorApiRes(e);
         this.showToast('Gagal memuat formulir.', 'danger');
       }
     );
@@ -69,7 +70,10 @@ export class QuestionsPage implements OnInit {
           alert.present();
         }
       },
-      () => this.showToast('Gagal memuat pertanyaan.', 'danger')
+      (e) => {
+        this.utility.handleErrorApiRes(e);
+        this.showToast('Gagal memuat pertanyaan.', 'danger');
+      }
     );
   }
 
@@ -143,7 +147,10 @@ export class QuestionsPage implements OnInit {
           this.showToast('Pertanyaan teks tidak memiliki opsi.', 'primary');
         }
       },
-      () => this.showToast('Gagal memuat pertanyaan.', 'danger')
+      (e) => {
+        this.utility.handleErrorApiRes(e);
+        this.showToast('Gagal memuat pertanyaan.', 'danger')
+      }
     );
   }
 
@@ -175,14 +182,18 @@ export class QuestionsPage implements OnInit {
                     this.utility.dismissLoader();
                     this.showToast('Pertanyaan dihapus.', 'success');
                   },
-                  () => {
+                  (e) => {
+                    this.utility.handleErrorApiRes(e);
                     this.loadQuestions();
                     this.utility.dismissLoader();
                     this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
                   }
                 );
               },
-              () => this.showToast('Gagal menghapus pertanyaan.', 'danger')
+              (e) => {
+                this.utility.handleErrorApiRes(e);
+                this.showToast('Gagal menghapus pertanyaan.', 'danger');
+              }
             );
           }
         },
@@ -230,7 +241,8 @@ export class QuestionsPage implements OnInit {
     this.apiService.updateQuestionOrder({ ids }).subscribe(
       () => {
       },
-      () => {
+      (e) => {
+        this.utility.handleErrorApiRes(e);
         this.questions = beforeList;
         this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
       }

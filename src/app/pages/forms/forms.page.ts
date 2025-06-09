@@ -25,6 +25,9 @@ export class FormsPage implements OnInit {
     public utility: UtilityService,
   ) {
     this.checkScreenSize();
+  }
+  
+  ionViewWillEnter(){
     this.loadForms();
   }
 
