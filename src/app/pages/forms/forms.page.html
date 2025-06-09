@@ -1,5 +1,5 @@
 <ion-content>
-    <ion-refresher slot="fixed" (ionRefresh)="loadForms($event)">
+  <ion-refresher slot="fixed" (ionRefresh)="loadForms($event)">
     <ion-refresher-content
       pullingIcon="star-half-outline"
       refreshingSpinner="circles"
@@ -51,6 +51,7 @@
           {{ utility.set3Dot(form.description, 50) }}
         </ion-card-content>
         <div class="tooltip" *ngIf="isDesktop && activeFormId === form.id">
+          <ion-button fill="clear" class="tooltip-button">Bagikan Form</ion-button>
           <ion-button fill="clear" (click)="editForm(form)" class="tooltip-button">Edit</ion-button>
           <ion-button fill="clear" (click)="deleteForm(form.id)" class="tooltip-button">Hapus</ion-button>
         </div>

@@ -36,15 +36,21 @@ export class ResponPage implements OnInit{
       }
     }
 
-    loadForms() {
+    loadForms(event? : any) {
       this.forms = undefined;
       this.apiService.getForms().subscribe(
         (forms) => {
           this.forms = forms;
+          if(event){
+            event.target.complete();
+          }
         },
         (e) =>{ 
           this.utility.handleErrorApiRes(e);
-          this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger')
+          this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger');
+          if(event){
+            event.target.complete();
+          }
         }
     );
   }

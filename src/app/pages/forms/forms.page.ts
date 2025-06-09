@@ -154,6 +154,9 @@ export class FormsPage implements OnInit {
         mode: 'ios',
         buttons: [
           {
+            text: 'Bagikan Form'
+          },
+          {
             text: 'Edit',
             handler: () => {
               const form = this.forms?.find(f => f.id === id);

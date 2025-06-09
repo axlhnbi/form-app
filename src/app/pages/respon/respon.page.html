@@ -1,4 +1,12 @@
 <ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="loadForms($event)">
+    <ion-refresher-content
+      pullingIcon="star-half-outline"
+      refreshingSpinner="circles"
+      refreshingText="Memuat..."
+    >
+    </ion-refresher-content>
+  </ion-refresher>
   <ion-row>
     <ion-col *ngFor="let form of forms" size="12" sizeSm="6" sizeMd="4" sizeXl="3">
       <ion-card class="pointer">
