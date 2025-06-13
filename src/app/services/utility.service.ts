@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { LoadingController, ToastController } from '@ionic/angular';
+import { LoadingController, ToastController, ModalController } from '@ionic/angular';
 import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
 import { Camera, CameraResultType } from '@capacitor/camera';
@@ -19,7 +19,8 @@ export class UtilityService {
         private toastCtrl: ToastController,
         private router: Router,
         private authService: AuthService,
-        private sanitizer: DomSanitizer
+        private sanitizer: DomSanitizer,
+        private modalCtrl: ModalController
     ) {}
 
     async showLoader(noTimeout: boolean = false, refresher: any = null) {
@@ -94,8 +95,9 @@ export class UtilityService {
         return text;
     }
 
-    handleErrorApiRes(e: any) {
+    handleErrorApiRes(e: any, isModal? : Boolean) {
         if (e.status === 401) {
+            if(isModal) this.modalCtrl.dismiss();
             this.authService.logout();
             this.router.navigate(['/login']);
         }

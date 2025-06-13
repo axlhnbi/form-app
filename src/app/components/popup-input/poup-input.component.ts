@@ -60,7 +60,6 @@ export class PopupInputComponent implements OnInit {
         }
 
         if(this.question){
-            console.log(this.question);
             this.questionData.question_text =  this.question.question_text;
             this.questionData.question_type =  this.question.question_type;
             this.questionData.table_label =  this.question.table_label;
@@ -139,7 +138,7 @@ export class PopupInputComponent implements OnInit {
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();
-                    this.utility.handleErrorApiRes(e);
+                    this.utility.handleErrorApiRes(e, true);
                     const message = e?.error?.error || 'Gagal update formulir.';
                     this.utility.showToast('bottom', message, 'danger');
                 }
@@ -153,7 +152,7 @@ export class PopupInputComponent implements OnInit {
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();
-                    this.utility.handleErrorApiRes(e);
+                    this.utility.handleErrorApiRes(e, true);
                     const message = e?.error?.error || 'Gagal membuat formulir.';
                     this.utility.showToast('bottom', message, 'danger');
                 }
@@ -259,7 +258,7 @@ export class PopupInputComponent implements OnInit {
                         clearTimeout(timeout);
                     }, 400);
 
-                    this.utility.handleErrorApiRes(e);
+                    this.utility.handleErrorApiRes(e, true);
                     const message = e?.error?.error || 'Gagal buat pertanyaan.';
                     this.utility.showToast('bottom', message, 'danger');
                 }
@@ -281,7 +280,7 @@ export class PopupInputComponent implements OnInit {
                         clearTimeout(timeout);
                     }, 4200);
 
-                    this.utility.handleErrorApiRes(e);
+                    this.utility.handleErrorApiRes(e, true);
                     const message = e?.error?.error || 'Gagal buat pertanyaan.';
                     this.utility.showToast('bottom', message, 'danger');
                 }
