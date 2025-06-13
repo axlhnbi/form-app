@@ -12,7 +12,7 @@ import { UtilityService } from 'src/app/services/utility.service';
 })
 export class FormDetailPage implements OnInit {
   form: any = null;
-  formId: number;
+  formId: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -20,7 +20,7 @@ export class FormDetailPage implements OnInit {
     private apiService: ApiService,
     public utility: UtilityService
   ) {
-    this.formId = +this.route.snapshot.paramMap.get('id')!;
+    this.formId = this.route.snapshot.paramMap.get('id');
   }
 
   ngOnInit() {

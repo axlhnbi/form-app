@@ -60,10 +60,11 @@ export class PopupInputComponent implements OnInit {
         }
 
         if(this.question){
+            console.log(this.question);
             this.questionData.question_text =  this.question.question_text;
             this.questionData.question_type =  this.question.question_type;
             this.questionData.table_label =  this.question.table_label;
-            this.questionData.is_required =  this.question.is_required;
+            this.questionData.is_required =  this.question.is_required ? true : false;
             if(this.question.question_type === 'radio' || this.question.question_type === 'checkbox'){
                 for(let item of this.question.options){
                     this.answer_option.push(item.option_text);

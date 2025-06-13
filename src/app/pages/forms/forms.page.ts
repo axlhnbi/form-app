@@ -4,6 +4,7 @@ import { AlertController, ActionSheetController, ModalController } from '@ionic/
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component'
+import { Clipboard } from '@capacitor/clipboard';
 
 @Component({
   selector: 'app-forms',
@@ -113,7 +114,7 @@ export class FormsPage implements OnInit {
     editModal.present();
   }
 
-  viewForm(id: number) {
+  viewForm(id: string) {
     this.router.navigate(['/form-detail', id]);
   }
   
@@ -154,7 +155,10 @@ export class FormsPage implements OnInit {
         mode: 'ios',
         buttons: [
           {
-            text: 'Bagikan Form'
+            text: 'Bagikan Form',
+            handler: () => {
+              this.shareForm(id);
+            }
           },
           {
             text: 'Edit',
@@ -173,5 +177,14 @@ export class FormsPage implements OnInit {
       });
       await actionSheet.present();
     }
+  }
+
+  async shareForm(id: any){
+    await Clipboard.write({
+      string: `http://localhost:8100/form/${id}`
+    });
+
+    this.activeFormId = null;
+    this.utility.showToast('top', 'link input form berhasil disalin', 'dark')
   }
 }

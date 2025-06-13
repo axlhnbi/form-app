@@ -14,7 +14,7 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 })
 export class QuestionsPage implements OnInit {
   questions: any[] = [];
-  formId: number;
+  formId: any;
   form: any = null;
   isDesktop: boolean = false;
   
@@ -29,7 +29,7 @@ export class QuestionsPage implements OnInit {
     public utility: UtilityService,
   ) {
     this.checkScreenSize();
-    this.formId =+ this.route.snapshot.paramMap.get('formId')!;
+    this.formId = this.route.snapshot.paramMap.get('formId');
   }
 
   ngOnInit() {

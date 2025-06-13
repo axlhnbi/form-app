@@ -63,7 +63,7 @@
                   <ion-text color="danger">{{ question.is_required ? '( Wajib diisi )' : '' }}</ion-text>
                 </div>
                 <div>
-                  <ion-text class="txt-capitalize">Tipe Pertanyaan: {{ question.question_type === 'text' ? 'teks' : question.question_type === 'radio' ? 'pilihan' : question.question_type === 'checkbox' ? 'centang' : 'angka' }}</ion-text>
+                  <ion-text class="txt-capitalize">Tipe Pertanyaan: {{ question.question_type === 'text' ? 'teks' : question.question_type === 'radio' ? 'pilihan' : question.question_type === 'checkbox' ? 'centang' : question.question_type === 'number' ? 'angka' : 'tanggal' }}</ion-text>
                 </div>
               </ion-col>
               <ion-col size="1" *ngIf="isDesktop">
