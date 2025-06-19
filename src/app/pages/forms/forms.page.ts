@@ -25,11 +25,11 @@ export class FormsPage implements OnInit {
     private modalCtrl: ModalController,
     public utility: UtilityService,
   ) {
+    this.loadForms();
     this.checkScreenSize();
   }
   
   ionViewWillEnter(){
-    this.loadForms();
   }
 
   ngOnInit() {

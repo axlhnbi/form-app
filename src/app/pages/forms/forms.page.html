@@ -7,12 +7,14 @@
     >
     </ion-refresher-content>
   </ion-refresher>
-  <ion-button (click)="createForm()" class="txt-capitalize" *ngIf="isDesktop">
-    <ion-icon name="add"></ion-icon>
-    Buat Formulir Baru
-  </ion-button>
+  <div class="pdt-16">
+    <ion-button (click)="createForm()" class="txt-capitalize" *ngIf="isDesktop">
+      <ion-icon name="add"></ion-icon>
+      Buat Formulir Baru
+    </ion-button>
+  </div>
   <ion-row *ngIf="!forms">
-    <ion-col size="12" sizeSm="6" sizeMd="4" sizeXl="3" *ngFor="let item of [0,0,0]">
+    <ion-col size="12" sizeSm="6" sizeMd="4" sizeXl="3" *ngFor="let item of [0,0,0,0]">
       <ion-card class="rm-box-shadow">
         <ion-header class="ion-no-border">
           <ion-toolbar></ion-toolbar>

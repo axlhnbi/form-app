@@ -1,10 +1,10 @@
 <ion-app>
   <ion-header class="ion-no-border" *ngIf="isAuthenticated">
-    <ion-toolbar color="primary">
+    <ion-toolbar>
       <ion-button slot="start" fill="clear" color="light">
-        <ion-icon name="star-half-outline"></ion-icon>
+        <ion-img src="../assets/img/logo.png" class="logo"></ion-img>
       </ion-button>
-      <ion-title>Form Saya</ion-title>
+      <ion-title>Form Input Data</ion-title>
     </ion-toolbar>
   </ion-header>
   <div class="side-menu" *ngIf="!isMobile && isAuthenticated">
