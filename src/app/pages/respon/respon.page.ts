@@ -1,6 +1,7 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
+import { NavController } from '@ionic/angular';
 
 @Component({
     selector: 'app-respon',
@@ -15,6 +16,7 @@ export class ResponPage implements OnInit{
 
     constructor(
       private apiService: ApiService,
+      private navCtrl: NavController,
       public utility: UtilityService
     ){
 
@@ -22,6 +24,7 @@ export class ResponPage implements OnInit{
 
     ngOnInit(){
         this.loadForms();
+        this.checkScreenSize();
     }
 
     @HostListener('window:resize', ['$event'])
@@ -53,5 +56,13 @@ export class ResponPage implements OnInit{
           }
         }
     );
+  }
+
+  seeResponses(form: any){
+    this.navCtrl.navigateForward(`responses/${form.id}`, {
+      queryParams: {
+        title: form.title
+      }
+    });
   }
 }

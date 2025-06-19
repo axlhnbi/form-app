@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
@@ -11,7 +11,9 @@ import { ApiService } from '../../services/api.service';
 })
 export class ResponsesPage implements OnInit {
   responses: any[] = [];
-  formId: number;
+  formId: any;
+  title: string | undefined = '';
+  isDesktop: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -19,11 +21,22 @@ export class ResponsesPage implements OnInit {
     private apiService: ApiService,
     private toastController: ToastController
   ) {
-    this.formId = +this.route.snapshot.paramMap.get('formId')!;
+    this.formId = this.route.snapshot.paramMap.get('formId')?.toString();
+    this.title = this.route.snapshot.queryParamMap.get('title')?.toString();
   }
 
   ngOnInit() {
     this.loadResponses();
+    this.checkScreenSize();
+  }
+
+   @HostListener('window:resize', ['$event'])
+    onResize(event: Event) {
+      this.checkScreenSize();
+    }
+
+  checkScreenSize() {
+      this.isDesktop = window.innerWidth > 768;
   }
 
   loadResponses() {

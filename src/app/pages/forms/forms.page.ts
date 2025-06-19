@@ -29,10 +29,13 @@ export class FormsPage implements OnInit {
     this.checkScreenSize();
   }
   
-  ionViewWillEnter(){
+
+  ionViewDidEnter(){
+    this.loadForms();
   }
 
   ngOnInit() {
+  
   }
 
   @HostListener('window:resize', ['$event'])

@@ -1,0 +1,30 @@
+ion-content {
+  --background: var(--ion-background-color, #f4f5f8);
+}
+
+ion-header {
+  --background: var(--ion-background-color, #ffffff);
+  --color: var(--ion-color-dark);
+}
+
+ion-card {
+  max-width: 600px;
+  margin: 16px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  position: relative;
+  cursor: pointer;
+}
+
+.card-content-container{
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eee;
+    border-radius: 4px;
+}
+
+.icon-content{
+  font-size: 60px;
+}
