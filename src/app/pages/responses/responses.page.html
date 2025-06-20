@@ -7,8 +7,28 @@
   </ion-toolbar>
 </ion-header>
 
+<div class="pdl-16 pdt-16 bg-gray" *ngIf="isDesktop && responses && responses.length > 0">
+  <ion-button  class="txt-capitalize">
+    <ion-icon name="grid-outline" class="mgr-8"></ion-icon>
+    Tampilkan Dalam Bentuk Tabel
+  </ion-button>
+</div>
+
 <ion-content>
   <ion-list *ngIf="!isDesktop">
+    <div *ngIf="!responses">
+      <div *ngFor="let item of [0,0,0,0]" class="mgb-16 pdl-16">
+        <div class="flex align-items-center">
+          <div class="mgr-16">
+            <ion-skeleton-text class="sk-load-small-img"></ion-skeleton-text>
+          </div>
+          <div class="w-100">
+            <ion-skeleton-text class="sk-card-w-80"></ion-skeleton-text>
+            <ion-skeleton-text class="sk-card-w-80"></ion-skeleton-text>
+          </div>
+        </div>
+      </div>
+    </div>
     <ion-item *ngFor="let response of responses; let i = index" button (click)="viewAnswers(response.id)" lines="none">
        <ion-icon aria-hidden="true" name="document-text-outline" slot="start"></ion-icon>
        <ion-icon aria-hidden="true" name="chevron-forward-outline" slot="end"></ion-icon>
@@ -19,6 +39,15 @@
     </ion-item>
   </ion-list>
   <div class="pdl-16" *ngIf="isDesktop">
+    <ion-row *ngIf="!responses">
+      <ion-col size="4" *ngFor="let item of [0,0,0,0,0,0]">
+        <ion-card class="pd-16">
+          <ion-skeleton-text class="sk-card-title"></ion-skeleton-text>
+          <ion-skeleton-text class="sk-card-subtitle mgb-16"></ion-skeleton-text>
+          <ion-skeleton-text class="sk-load-img w-100"></ion-skeleton-text>
+        </ion-card>
+      </ion-col>
+    </ion-row>
     <ion-row>
       <ion-col *ngFor="let response of responses; let i = index" sizeLg="3" size="4">
         <ion-card>
@@ -36,5 +65,13 @@
         </ion-card>
       </ion-col>
     </ion-row>
+  </div>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="!isDesktop && responses && responses.length > 0">
+    <ion-fab-button>
+      <ion-icon name="grid-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+    <div class="empty-message" *ngIf=" responses && responses.length <= 0">
+      Belum ada data respon untuk form ini
   </div>
 </ion-content>

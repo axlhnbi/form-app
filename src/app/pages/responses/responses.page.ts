@@ -10,7 +10,7 @@ import { ApiService } from '../../services/api.service';
   standalone: false
 })
 export class ResponsesPage implements OnInit {
-  responses: any[] = [];
+  responses: any;
   formId: any;
   title: string | undefined = '';
   isDesktop: boolean = false;
