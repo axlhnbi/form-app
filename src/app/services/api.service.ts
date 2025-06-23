@@ -106,6 +106,10 @@ export class ApiService {
         return this.http.get(`${this.apiUrl}/response-answers/responses/${formId}`, { headers: this.getHeaders() });
     }
 
+    getResponseAnswersByFormId(formId: number): Observable<any>{
+        return this.http.get(`${this.apiUrl}/response-answers/response_answer/${formId}`, { headers: this.getHeaders() });
+    }
+
     createResponse(formId: number): Observable<any> {
         return this.http.post(`${this.apiUrl}/response-answers`, { formId }, { headers: this.getHeaders() });
     }

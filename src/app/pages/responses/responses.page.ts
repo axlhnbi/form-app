@@ -14,6 +14,7 @@ export class ResponsesPage implements OnInit {
   formId: any;
   title: string | undefined = '';
   isDesktop: boolean = false;
+  screen = 'table';
 
   constructor(
     private route: ActivatedRoute,
@@ -26,7 +27,7 @@ export class ResponsesPage implements OnInit {
   }
 
   ngOnInit() {
-    this.loadResponses();
+    this.loadResponsesAsTable();
     this.checkScreenSize();
   }
 
@@ -40,7 +41,18 @@ export class ResponsesPage implements OnInit {
   }
 
   loadResponses() {
+    this.responses = null;
     this.apiService.getResponses(this.formId).subscribe(
+      (responses) => {
+        this.responses = responses;
+      },
+      () => this.showToast('Gagal memuat respons.', 'danger')
+    );
+  }
+
+  loadResponsesAsTable(){
+    this.responses = null;
+     this.apiService.getResponseAnswersByFormId(this.formId).subscribe(
       (responses) => {
         this.responses = responses;
       },
@@ -70,4 +82,25 @@ export class ResponsesPage implements OnInit {
     });
     toast.present();
   }
+
+  async changeScreenView(){
+    if(this.screen === 'list'){
+      this.loadResponsesAsTable();
+      this.screen = 'table';
+    }else{
+      this.loadResponses();
+      this.screen = 'list';
+    }
+  }
+
+ isValidDate(value: any): boolean {
+  if (typeof value !== 'string') return false;
+
+  const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z)?)?$/;
+
+  if (!isoDateRegex.test(value)) return false;
+
+  const date = new Date(value);
+  return !isNaN(date.getTime());
+}
 }

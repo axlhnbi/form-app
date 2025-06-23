@@ -97,6 +97,9 @@
 .o-hidden{
     overflow: hidden;
 }
+.o-scroll{
+    overflow: scroll;
+}
 .txt-capitalize{
     text-transform: capitalize;
 }
@@ -145,6 +148,9 @@
 }
 .fs-30{
     font-size: 30px;
+}
+.fs-11{
+    font-size: 11px;
 }
 .pointer{
     cursor: pointer;

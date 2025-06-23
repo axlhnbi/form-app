@@ -35,3 +35,55 @@ ion-card {
   padding-bottom: 4vh; 
   width: 600px; margin: 16px auto;
 }
+
+.response-table {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  min-width: 80vw;
+  width: max-content;
+
+  ion-row {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  ion-row:last-child {
+    border-bottom: none;
+  }
+
+  .table-header {
+    background-color: #f2f2f2;
+    font-weight: 600;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+
+    ion-col {
+      padding: 12px;
+      font-size: 14px;
+      color: #333;
+      border-right: 1px solid #ddd;
+    }
+
+    ion-col:last-child {
+      border-right: none;
+    }
+  }
+
+  .table-row {
+    ion-col {
+      padding: 12px;
+      font-size: 14px;
+      color: #555;
+      border-right: 1px solid #eee;
+    }
+
+    ion-col:last-child {
+      border-right: none;
+    }
+  }
+
+  ion-col {
+    min-width: 150px;
+    word-break: break-word;
+  }
+}
