@@ -8,9 +8,13 @@
 </ion-header>
 
 <div class="pdl-16 pdt-16 bg-gray" *ngIf="isDesktop && responses && responses.length > 0">
-  <ion-button  class="txt-capitalize" (click)="changeScreenView()">
+  <ion-button  class="txt-capitalize mgr-16" (click)="changeScreenView()">
     <ion-icon [name]="screen === 'list' ? 'grid-outline' : 'list-outline'" class="mgr-8"></ion-icon>
     {{screen === 'list' ? 'Tampilkan Dalam Bentuk Tabel' : 'Tampilkan Dalam Bentuk List'}}
+  </ion-button>
+  <ion-button  class="txt-capitalize" *ngIf="screen === 'table'">
+    <ion-icon name="download-outline" class="mgr-8"></ion-icon>
+    Export Excel
   </ion-button>
 </div>
 
@@ -81,15 +85,15 @@
  <div class="w-100 o-scroll pdl-16 pdr-16 pdt-16" *ngIf="screen === 'table' && responses">
   <ion-grid class="response-table">
     <ion-row class="table-header">
-      <ion-col size="0.3">No</ion-col>
-      <ion-col size="1">Action</ion-col>
+      <ion-col size="1">No</ion-col>
+      <ion-col size="2.5" sizeXl="1.5" sizeLg="2">Action</ion-col>
       <ion-col *ngFor="let item of responses[0]?.answer">
         {{ item.tabel_label }}
       </ion-col>
     </ion-row>
     <ion-row *ngFor="let answers of responses ; let i = index" class="table-row">
-      <ion-col size="0.3">{{ i + 1 }}</ion-col>
-      <ion-col size="1">
+      <ion-col size="1">{{ i + 1 }}</ion-col>
+      <ion-col size="2.5" sizeXl="1.5" sizeLg="2">
         <ion-button color="primary" class="txt-capitalize">
           <ion-icon name="create-outline" slot="icon-only"></ion-icon>
         </ion-button>
@@ -107,14 +111,18 @@
       </ion-col>
     </ion-row>
   </ion-grid>
-</div>
-
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="!isDesktop && responses && responses.length > 0">
+  </div>
+  <ion-fab class="bt-80-px" vertical="bottom" horizontal="end" *ngIf="!isDesktop && responses && responses.length > 0" >
     <ion-fab-button (click)="changeScreenView()">
       <ion-icon [name]="screen === 'list' ? 'grid-outline' : 'list-outline'"></ion-icon>
     </ion-fab-button>
   </ion-fab>
-    <div class="empty-message" *ngIf=" responses && responses.length <= 0">
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="!isDesktop && responses && responses.length > 0 && screen === 'table'">
+    <ion-fab-button>
+      <ion-icon name="download-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <div class="empty-message" *ngIf=" responses && responses.length <= 0">
       Belum ada data respon untuk form ini
   </div>
 </ion-content>
