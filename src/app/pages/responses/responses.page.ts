@@ -2,6 +2,8 @@ import { Component, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+import * as XLSX from 'xlsx';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-responses',
@@ -94,13 +96,50 @@ export class ResponsesPage implements OnInit {
   }
 
  isValidDate(value: any): boolean {
-  if (typeof value !== 'string') return false;
+    if (typeof value !== 'string') return false;
 
-  const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z)?)?$/;
+    const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z)?)?$/;
 
-  if (!isoDateRegex.test(value)) return false;
+    if (!isoDateRegex.test(value)) return false;
 
-  const date = new Date(value);
-  return !isNaN(date.getTime());
-}
+    const date = new Date(value);
+    return !isNaN(date.getTime());
+  }
+
+ exportToExcel(): void {
+  if (!this.responses || this.responses.length === 0) {
+    this.showToast('Tidak ada data untuk diexport', 'warning');
+    return;
+  }
+
+  // Ambil data header
+  const headers = ['No', ...this.responses[0].answer.map((a: any) => a.tabel_label)];
+
+  // Ambil data isi baris
+  const data = this.responses.map((response: any, index: number) => {
+    const row: any = {
+      'No': index + 1,
+    };
+
+    response.answer.forEach((a: any) => {
+        const label = a.tabel_label;
+        const value = this.isValidDate(a.answer_text)
+          ? new Date(a.answer_text).toLocaleDateString('id-ID')
+          : a.answer_text || '-';
+        row[label] = value;
+      });
+
+      return row;
+    });
+
+    // Buat worksheet dan workbook
+    const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data, { header: headers });
+    const workbook: XLSX.WorkBook = { Sheets: { 'Respon Form': worksheet }, SheetNames: ['Respon Form'] };
+
+    // Konversi ke file
+    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    const blob: Blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+
+    FileSaver.saveAs(blob, `${this.title}_${new Date().getTime()}.xlsx`);
+  }
 }

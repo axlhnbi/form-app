@@ -12,7 +12,7 @@
     <ion-icon [name]="screen === 'list' ? 'grid-outline' : 'list-outline'" class="mgr-8"></ion-icon>
     {{screen === 'list' ? 'Tampilkan Dalam Bentuk Tabel' : 'Tampilkan Dalam Bentuk List'}}
   </ion-button>
-  <ion-button  class="txt-capitalize" *ngIf="screen === 'table'">
+  <ion-button  class="txt-capitalize" *ngIf="screen === 'table'" (click)="exportToExcel()">
     <ion-icon name="download-outline" class="mgr-8"></ion-icon>
     Export Excel
   </ion-button>
@@ -118,7 +118,7 @@
     </ion-fab-button>
   </ion-fab>
   <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="!isDesktop && responses && responses.length > 0 && screen === 'table'">
-    <ion-fab-button>
+    <ion-fab-button (click)="exportToExcel()">
       <ion-icon name="download-outline"></ion-icon>
     </ion-fab-button>
   </ion-fab>
