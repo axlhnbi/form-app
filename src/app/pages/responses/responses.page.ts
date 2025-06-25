@@ -110,7 +110,7 @@ export class ResponsesPage implements OnInit {
       queryParams: {
         title: `Respon #${i+1}`,
         form_id: this.formId,
-        response_id: response.id,
+        response_id: this.screen === 'list' ? response.id : response.respon_id,
         screen: this.screen,
         ref: this.router.url
       }

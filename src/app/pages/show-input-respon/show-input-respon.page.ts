@@ -34,7 +34,7 @@ import { AlertController, NavController } from '@ionic/angular';
    }
 
     ngOnInit() {
-        
+      
     }
 
    ionViewWillEnter(){

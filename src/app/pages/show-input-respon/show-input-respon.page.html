@@ -48,12 +48,12 @@
           <ion-row>
             <ion-col sizeLg="0.5" sizeXl="0.5" sizeMd="0.5" size="1">{{ item.order_index }}. </ion-col>
             <ion-col size="11">
-              <div class="mgb-8">{{ item.question_text }}. <ion-text color="danger" *ngIf="item.is_required">*</ion-text></div>
+              <div class="mgb-8">{{ screen === 'list' ? item.question_text : item.table_label }}. <ion-text color="danger" *ngIf="item.is_required && screen != 'list'">*</ion-text></div>
               <div *ngIf="item.question_type === 'text' || item.question_type === 'number'">
-                <ion-input [type]="item.question_type === 'text' ? 'text' : 'number'" [(ngModel)]="item.answer.answer_text" (ionInput)="checkIsDisabled()"></ion-input>
+                <ion-input [type]="item.question_type === 'text' ? 'text' : 'number'" [(ngModel)]="item.answer.answer_text" (ionInput)="checkIsDisabled()" [readonly]="screen === 'list'"></ion-input>
               </div>
               <div *ngIf="item.question_type === 'radio'">
-                <ion-radio-group [(ngModel)]="item.answer.answer_text" (ionChange)="checkIsDisabled()">
+                <ion-radio-group [(ngModel)]="item.answer.answer_text" (ionChange)="checkIsDisabled()" [disabled]="screen === 'list'">
                   <div class="txt-capitalize" *ngFor="let itm of item.options">
                     <ion-radio [value]="itm.option_text" labelPlacement="end">
                       {{ itm.option_text }}
@@ -63,11 +63,11 @@
               </div>
               <div *ngIf="item.question_type === 'checkbox'">
                 <div class="txt-capitalize" *ngFor="let itm of item.options">
-                  <ion-checkbox labelPlacement="end" [(ngModel)]="itm.answer" (ionChange)="onSelectCheckBox(i)">{{ itm.option_text }}</ion-checkbox>
+                  <ion-checkbox labelPlacement="end" [(ngModel)]="itm.answer" (ionChange)="onSelectCheckBox(i)" [disabled]="screen === 'list'">{{ itm.option_text }}</ion-checkbox>
                 </div>
               </div>
               <div *ngIf="item.question_type === 'date'">
-               <ion-input type="date" [(ngModel)]="item.answer.answer_text" (ionChange)="checkIsDisabled()"></ion-input>
+               <ion-input type="date" [(ngModel)]="item.answer.answer_text" (ionChange)="checkIsDisabled()" [readonly]="screen === 'list'"></ion-input>
               </div>
             </ion-col>
           </ion-row>
@@ -81,7 +81,7 @@
     <ion-row>
       <ion-col sizeLg="4" sizeMd="4" sizeSm="4" size="12" pushLg="8" pushMd="8" pushSm="8" push="0">
         <ion-button class="txt-capitalize" shape="round" expand="block" [disabled]="isDisabled" (click)="submitAnswer()">
-          <ion-icon name="cloud-upload-outline" class="mgr-16"></ion-icon>
+          <ion-icon name="save-outline" class="mgr-16"></ion-icon>
           Simpan
         </ion-button>
       </ion-col>
