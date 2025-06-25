@@ -20,7 +20,10 @@ export class LoginPage {
   ) {}
 
   ngOnInit(){
-    
+    const token = this.authService.getToken();
+    if(token){
+      this.navCtrl.navigateRoot('tabs/tab1');
+    }
   }
 
   async login() {
@@ -36,7 +39,7 @@ export class LoginPage {
     } catch (error: any) {
       this.utility.dismissLoader();
       const message = error.error?.error || 'Login gagal. Periksa email dan kata sandi.';
-      this.utility.showToast('top', message, 'danger');
+      this.utility.showToast('bottom', message, 'danger');
     }
   }
 }

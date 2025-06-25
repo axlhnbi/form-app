@@ -33,7 +33,7 @@
         </div>
       </div>
     </div>
-    <ion-item *ngFor="let response of responses; let i = index" button (click)="viewAnswers(response.id)" lines="none">
+    <ion-item *ngFor="let response of responses; let i = index" button (click)="openShowInputRespon(response, i)" lines="none">
        <ion-icon aria-hidden="true" name="document-text-outline" slot="start"></ion-icon>
        <ion-icon aria-hidden="true" name="chevron-forward-outline" slot="end"></ion-icon>
       <ion-label>
@@ -54,7 +54,7 @@
     </ion-row>
     <ion-row>
       <ion-col *ngFor="let response of responses; let i = index" sizeLg="3" size="4">
-        <ion-card>
+        <ion-card (click)="openShowInputRespon(response, i)">
           <ion-card-header>
             <ion-card-title>
               Respon #{{i+1}}

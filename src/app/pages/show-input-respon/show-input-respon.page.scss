@@ -1,0 +1,135 @@
+ion-content {
+  --background: var(--ion-background-color, #f4f5f8);
+}
+
+ion-header {
+  --background: var(--ion-background-color, #ffffff);
+  --color: var(--ion-color-dark);
+  ion-toolbar{
+    --background: #fff;
+  }
+}
+
+ion-card {
+  max-width: 900px;
+  margin: 16px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+ion-card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ion-color-dark);
+}
+
+ion-card-subtitle {
+  font-size: 1rem;
+  color: var(--ion-color-medium);
+  margin-top: 8px;
+}
+
+ion-card-content {
+  padding: 16px;
+  background: var(--ion-background-color, #ffffff);
+}
+
+ion-input{
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  --highlight-color-focused: none;
+  --padding-start: 10px;
+  --padding-end: 10px;
+}
+
+.btn-save-container {
+  max-width: 900px;
+  margin: 0px auto
+}
+
+.banner-container {
+  width: 100%;
+  background: #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.description {
+  font-size: 1rem;
+  color: var(--ion-color-dark);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.loader-holder{
+  border-radius: 10px; 
+  background: white; 
+  padding-bottom: 4vh; 
+  max-width: 600px; 
+  margin: 16px auto;
+}
+
+.question-content{
+  font-size: 17px;
+}
+
+@media (max-width: 576px) {
+  ion-card {
+    margin: 8px;
+    max-width: 100%;
+  }
+
+  .banner-img {
+    max-height: 200px;
+  }
+
+  .banner-container {
+    margin-bottom: 16px;
+  }
+
+  ion-card-title {
+    font-size: 1.25rem;
+  }
+
+  ion-card-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .action-button {
+    font-size: 0.9rem;
+  }
+
+  .question-content{
+    font-size: 15.5px;
+  }
+}
+
+@media (max-resolution: 1dppx) {
+  .banner-img {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+}
+
+.responsive-right {
+  text-align: left;
+}
+
+@media (min-width: 576px) {
+  .responsive-right {
+    text-align: right;
+  }
+}
+
+.logo{
+  width: 60px;
+  height: auto;
+}
+
+ion-toolbar{
+  --background: #d5e1f7;
+}

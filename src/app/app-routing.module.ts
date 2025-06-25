@@ -3,7 +3,6 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  // { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: '', loadChildren: () => import('./pages/tabs/tabs.module').then(m => m.TabsPageModule)},
   { path: 'login', loadChildren: () => import('./pages/login/login.module').then(m => m.LoginPageModule) },
   { path: 'register', loadChildren: () => import('./pages/register/register.module').then(m => m.RegisterPageModule) },
@@ -12,7 +11,8 @@ const routes: Routes = [
   { path: 'questions/:formId', loadChildren: () => import('./pages/questions/questions.module').then(m => m.QuestionsPageModule), canActivate: [AuthGuard] },
   { path: 'options/:questionId', loadChildren: () => import('./pages/options/options.module').then(m => m.OptionsPageModule), canActivate: [AuthGuard] },
   { path: 'responses/:formId', loadChildren: () => import('./pages/responses/responses.module').then(m => m.ResponsesPageModule), canActivate: [AuthGuard] },
-  { path: 'answers/:responseId', loadChildren: () => import('./pages/answers/answers.module').then(m => m.AnswersPageModule), canActivate: [AuthGuard] }
+  { path: 'answers/:responseId', loadChildren: () => import('./pages/answers/answers.module').then(m => m.AnswersPageModule), canActivate: [AuthGuard] },
+  { path: 'show-input-respon', loadChildren: () => import('./pages/show-input-respon/show-input-respon.module').then(m => m.ShowInputResponPageModule)}
 ];
 
 @NgModule({

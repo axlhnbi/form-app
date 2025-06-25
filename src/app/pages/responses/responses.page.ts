@@ -1,9 +1,10 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastController } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import * as XLSX from 'xlsx';
 import * as FileSaver from 'file-saver';
+import { UtilityService } from 'src/app/services/utility.service';
 
 @Component({
   selector: 'app-responses',
@@ -22,7 +23,8 @@ export class ResponsesPage implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private apiService: ApiService,
-    private toastController: ToastController
+    private navCtrl: NavController,
+    public utility: UtilityService
   ) {
     this.formId = this.route.snapshot.paramMap.get('formId')?.toString();
     this.title = this.route.snapshot.queryParamMap.get('title')?.toString();
@@ -48,7 +50,10 @@ export class ResponsesPage implements OnInit {
       (responses) => {
         this.responses = responses;
       },
-      () => this.showToast('Gagal memuat respons.', 'danger')
+      (e) => {
+        this.utility.handleErrorApiRes(e);
+        this.utility.showToast('bottom','Gagal memuat respons.', 'danger');
+      }
     );
   }
 
@@ -58,31 +63,24 @@ export class ResponsesPage implements OnInit {
       (responses) => {
         this.responses = responses;
       },
-      () => this.showToast('Gagal memuat respons.', 'danger')
+      (e) => {
+        this.utility.handleErrorApiRes(e);
+        this.utility.showToast('bottom','Gagal memuat respons.', 'danger');
+      }
     );
-  }
-
-  viewAnswers(responseId: number) {
-    this.router.navigate([`/answers/${responseId}`]);
   }
 
   async createResponse() {
     this.apiService.createResponse(this.formId).subscribe(
       () => {
-        this.showToast('Respons dibuat.', 'success');
+        this.utility.showToast('bottom', 'Respons dibuat.', 'success');
         this.loadResponses();
       },
-      () => this.showToast('Gagal membuat respons.', 'danger')
+      (e) => {
+        this.utility.handleErrorApiRes(e);
+        this.utility.showToast('bottom', 'Gagal membuat respons.', 'danger');
+      }
     );
-  }
-
-  async showToast(message: string, color: string) {
-    const toast = await this.toastController.create({
-      message,
-      duration: 2000,
-      color
-    });
-    toast.present();
   }
 
   async changeScreenView(){
@@ -106,16 +104,28 @@ export class ResponsesPage implements OnInit {
     return !isNaN(date.getTime());
   }
 
+  openShowInputRespon(response: any, i: number){
+    this.navCtrl.navigateForward('show-input-respon',
+    {
+      queryParams: {
+        title: `Respon #${i+1}`,
+        form_id: this.formId,
+        response_id: response.id,
+        screen: this.screen,
+        ref: this.router.url
+      }
+    }
+    );
+  }
+
  exportToExcel(): void {
   if (!this.responses || this.responses.length === 0) {
-    this.showToast('Tidak ada data untuk diexport', 'warning');
+    this.utility.showToast('bottom', 'Tidak ada data untuk diexport', 'warning');
     return;
   }
 
-  // Ambil data header
   const headers = ['No', ...this.responses[0].answer.map((a: any) => a.tabel_label)];
 
-  // Ambil data isi baris
   const data = this.responses.map((response: any, index: number) => {
     const row: any = {
       'No': index + 1,
@@ -132,11 +142,9 @@ export class ResponsesPage implements OnInit {
       return row;
     });
 
-    // Buat worksheet dan workbook
     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data, { header: headers });
     const workbook: XLSX.WorkBook = { Sheets: { 'Respon Form': worksheet }, SheetNames: ['Respon Form'] };
 
-    // Konversi ke file
     const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
     const blob: Blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
 

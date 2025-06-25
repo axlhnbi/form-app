@@ -127,6 +127,17 @@ export class ApiService {
     }
 
     deleteAnswer(id: number): Observable<any> {
-        return this.http.delete(`${this.apiUrl}/response-answers/${id}`, { headers: this.getHeaders() });
+        return this.http.delete(`${this.apiUrl}/response-answers/${id}`, );
+    }
+
+   getInputFormData(data: any): Observable<any> {
+     return this.http.post(`${this.apiUrl}/input-form/answer/${data.id}`, 
+     { response_id: data.response_id },
+     { headers: this.getHeaders() }
+    );
+   }
+
+    submintAnswer(data: any): Observable<any>{
+      return this.http.post(`${this.apiUrl}/response-answers/responses`, data, { headers: this.getHeaders() });
     }
 }
