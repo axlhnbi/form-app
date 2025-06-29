@@ -122,10 +122,10 @@ import { AlertController, NavController } from '@ionic/angular';
    }
 
    onSelectCheckBox(i: number){
-      this.data.questions[i].answer = "";
+      this.data.questions[i].answer['answer_text'] = "";
       for(let item of this.data.questions[i].options){
          if(item.answer){
-         this.data.questions[i].answer = this.data.questions[i].answer + ` ${item.option_text}`;
+            this.data.questions[i].answer['answer_text'] = this.data.questions[i].answer['answer_text'] + ` ${item.option_text}`;
          }
       }
       this.checkIsDisabled();
@@ -133,12 +133,12 @@ import { AlertController, NavController } from '@ionic/angular';
 
    checkIsDisabled(){
       for(let item of this.data.questions){
-         if(item.is_required && !item.answer){
+         if(item.is_required && !item.answer.answer_text){
          this.isDisabled = true;
          return;
          }
       }
-
+      
       this.isDisabled = false;
       return;
    }
