@@ -53,7 +53,7 @@ export class QuestionsPage implements OnInit {
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.showToast('Gagal memuat formulir.', 'danger');
+        this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger');
       }
     );
   }
@@ -72,7 +72,7 @@ export class QuestionsPage implements OnInit {
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.showToast('Gagal memuat pertanyaan.', 'danger');
+        this.utility.showToast('bottom', 'Gagal memuat pertanyaan.', 'danger');
       }
     );
   }
@@ -144,12 +144,12 @@ export class QuestionsPage implements OnInit {
         if (question.question_type !== 'text') {
           this.router.navigate([`/options/${id}`]);
         } else {
-          this.showToast('Pertanyaan teks tidak memiliki opsi.', 'primary');
+          this.utility.showToast('bottom', 'Pertanyaan teks tidak memiliki opsi.', 'primary');
         }
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.showToast('Gagal memuat pertanyaan.', 'danger')
+        this.utility.showToast('bottom', 'Gagal memuat pertanyaan.', 'danger')
       }
     );
   }
@@ -180,7 +180,7 @@ export class QuestionsPage implements OnInit {
                   () => {
                     this.loadQuestions();
                     this.utility.dismissLoader();
-                    this.showToast('Pertanyaan dihapus.', 'success');
+                    this.utility.showToast('bottom', 'Pertanyaan dihapus.', 'success');
                   },
                   (e) => {
                     this.utility.handleErrorApiRes(e);
@@ -192,7 +192,7 @@ export class QuestionsPage implements OnInit {
               },
               (e) => {
                 this.utility.handleErrorApiRes(e);
-                this.showToast('Gagal menghapus pertanyaan.', 'danger');
+                this.utility.showToast('bottom', 'Gagal menghapus pertanyaan.', 'danger');
               }
             );
           }
@@ -201,15 +201,6 @@ export class QuestionsPage implements OnInit {
       ]
     });
     await alert.present();
-  }
-
-  async showToast(message: string, color: string) {
-    const toast = await this.toastController.create({
-      message,
-      duration: 2000,
-      color
-    });
-    toast.present();
   }
 
   handleImageError(event: any) {

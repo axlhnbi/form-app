@@ -9,9 +9,7 @@ const routes: Routes = [
   { path: 'forms', loadChildren: () => import('./pages/forms/forms.module').then(m => m.FormsPageModule), canActivate: [AuthGuard] },
   { path: 'form-detail/:id', loadChildren: () => import('./pages/form-detail/form-detail.module').then(m => m.FormDetailPageModule), canActivate: [AuthGuard] },
   { path: 'questions/:formId', loadChildren: () => import('./pages/questions/questions.module').then(m => m.QuestionsPageModule), canActivate: [AuthGuard] },
-  { path: 'options/:questionId', loadChildren: () => import('./pages/options/options.module').then(m => m.OptionsPageModule), canActivate: [AuthGuard] },
   { path: 'responses/:formId', loadChildren: () => import('./pages/responses/responses.module').then(m => m.ResponsesPageModule), canActivate: [AuthGuard] },
-  { path: 'answers/:responseId', loadChildren: () => import('./pages/answers/answers.module').then(m => m.AnswersPageModule), canActivate: [AuthGuard] },
   { path: 'show-input-respon', loadChildren: () => import('./pages/show-input-respon/show-input-respon.module').then(m => m.ShowInputResponPageModule)}
 ];
 
