@@ -85,26 +85,22 @@ import { AlertController, NavController } from '@ionic/angular';
          answers.push(
          {
             question_id: item.id,
-            answer_text: item.answer.trim()
+            answer_text: item.answer.answer_text.trim()
          }
          );
       }
 
       const body = {
-         form_id: this.formId,
+         response_id: this.response_id,
          answers
       }
 
       await this.apiService.submintAnswer(body).subscribe( async res => {
          this.utility.dismissLoader();
          if(res){
-         this.navCtrl.navigateRoot('success', {
-            queryParams: {
-               data: this.data
-            }
-         })
+            this.goBack();
          }else{
-         this.utility.showToast('bottom', 'Gagal kirim jawaban form', 'danger');
+            this.utility.showToast('bottom', 'Gagal kirim jawaban form', 'danger');
          }
       }, err => {
          this.utility.dismissLoader();

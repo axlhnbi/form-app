@@ -31,8 +31,15 @@ export class ResponsesPage implements OnInit {
   }
 
   ngOnInit() {
-    this.loadResponsesAsTable();
     this.checkScreenSize();
+  }
+
+  ionViewWillEnter(){
+    if(this.screen === 'list'){
+      this.loadResponses();
+    }else{
+      this.loadResponsesAsTable();
+    }
   }
 
    @HostListener('window:resize', ['$event'])

@@ -138,6 +138,6 @@ export class ApiService {
    }
 
     submintAnswer(data: any): Observable<any>{
-      return this.http.post(`${this.apiUrl}/response-answers/responses`, data, { headers: this.getHeaders() });
+      return this.http.put(`${this.apiUrl}/response-answers/responses`, data, { headers: this.getHeaders() });
     }
 }
