@@ -20,7 +20,7 @@
 
 <ion-content>
   <ion-list *ngIf="!isDesktop && screen === 'list'">
-    <div *ngIf="!responses">
+    <div *ngIf="!filteredResponses">
       <div *ngFor="let item of [0,0,0,0]" class="mgb-16 pdl-16">
         <div class="flex align-items-center">
           <div class="mgr-16">
@@ -33,7 +33,7 @@
         </div>
       </div>
     </div>
-    <ion-item *ngFor="let response of responses; let i = index" button (click)="openShowInputRespon(response, i)" lines="none">
+    <ion-item *ngFor="let response of filteredResponses; let i = index" button (click)="openShowInputRespon(response, i)" lines="none">
        <ion-icon aria-hidden="true" name="document-text-outline" slot="start"></ion-icon>
        <ion-icon aria-hidden="true" name="chevron-forward-outline" slot="end"></ion-icon>
       <ion-label>
@@ -43,7 +43,7 @@
     </ion-item>
   </ion-list>
   <div class="pdl-16" *ngIf="isDesktop && screen === 'list'">
-    <ion-row *ngIf="!responses">
+    <ion-row *ngIf="!filteredResponses">
       <ion-col size="4" *ngFor="let item of [0,0,0,0,0,0]">
         <ion-card class="pd-16">
           <ion-skeleton-text class="sk-card-title"></ion-skeleton-text>
@@ -53,7 +53,7 @@
       </ion-col>
     </ion-row>
     <ion-row>
-      <ion-col *ngFor="let response of responses; let i = index" sizeLg="3" size="4">
+      <ion-col *ngFor="let response of filteredResponses; let i = index" sizeLg="3" size="4">
         <ion-card (click)="openShowInputRespon(response, i)">
           <ion-card-header>
             <ion-card-title>
@@ -70,7 +70,7 @@
       </ion-col>
     </ion-row>
   </div>
-  <div class="pd-16" *ngIf="screen === 'table' && !responses">
+  <div class="pd-16" *ngIf="screen === 'table' && !filteredResponses">
     <div class="loader-holder w-100">
       <ion-grid>
         <ion-row *ngFor="let item of [0,0,0,0]">
@@ -82,16 +82,20 @@
     </div>
   </div>
 
- <div class="w-100 o-scroll pdl-16 pdr-16 pdt-16" *ngIf="screen === 'table' && responses && responses.length > 0">
+  <div class="pdt-16 pdl-16 pdr-16" *ngIf="screen === 'table' && filteredResponses">
+    <ion-searchbar debounce="500" (ionInput)="filterResponses($event)" placeholder="Filter" search-icon="filter-outline"></ion-searchbar>
+  </div>
+
+ <div class="w-100 o-scroll pdl-16 pdr-16 pdt-16" *ngIf="screen === 'table' && filteredResponses && filteredResponses.length > 0">
   <ion-grid class="response-table">
     <ion-row class="table-header">
       <ion-col size="1">No</ion-col>
       <ion-col size="2" sizeSm="1.5">Action</ion-col>
-      <ion-col *ngFor="let item of responses[0]?.answer">
+      <ion-col *ngFor="let item of filteredResponses[0]?.answer">
         {{ item.tabel_label }}
       </ion-col>
     </ion-row>
-    <ion-row *ngFor="let answers of responses ; let i = index" class="table-row">
+    <ion-row *ngFor="let answers of filteredResponses ; let i = index" class="table-row">
       <ion-col size="1">{{ i + 1 }}</ion-col>
       <ion-col size="2" sizeLg="1.5" sizeLg="1.5">
         <ion-button color="primary" class="txt-capitalize" (click)="openShowInputRespon(answers, i)">
@@ -130,7 +134,7 @@
       <ion-icon name="download-outline"></ion-icon>
     </ion-fab-button>
   </ion-fab>
-  <div class="empty-message" *ngIf=" responses && responses.length <= 0">
-      Belum ada data respon untuk form ini
+  <div class="empty-message" *ngIf=" filteredResponses && filteredResponses.length <= 0">
+      Data tidak ditemukan
   </div>
 </ion-content>

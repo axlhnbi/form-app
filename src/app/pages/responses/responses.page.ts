@@ -13,6 +13,8 @@ import { UtilityService } from 'src/app/services/utility.service';
   standalone: false
 })
 export class ResponsesPage implements OnInit {
+  
+  filteredResponses: any;
   responses: any;
   formId: any;
   title: string | undefined = '';
@@ -57,6 +59,7 @@ export class ResponsesPage implements OnInit {
     this.apiService.getResponses(this.formId).subscribe(
       (responses) => {
         this.responses = responses;
+        this.filteredResponses = responses;
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
@@ -70,6 +73,7 @@ export class ResponsesPage implements OnInit {
      this.apiService.getResponseAnswersByFormId(this.formId).subscribe(
       (responses) => {
         this.responses = responses;
+        this.filteredResponses = responses;
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
@@ -114,7 +118,11 @@ export class ResponsesPage implements OnInit {
   }
 
   handleSplitQuestionBox(answer: string){
-    return answer.split(' ');
+    const result = answer.split(' ');
+    if(result && result[0] === ''){
+      return [];
+    }
+    return result;
   }
 
   async deleteResponse(response_id: number){
@@ -177,5 +185,25 @@ export class ResponsesPage implements OnInit {
     const blob: Blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
 
     FileSaver.saveAs(blob, `${this.title}_${new Date().getTime()}.xlsx`);
+  }
+
+   filterResponses(event: any) {
+    const searchTerm = event.detail.value.toLowerCase();
+
+    if (!searchTerm) {
+      this.filteredResponses = [...this.responses];
+      return;
+    }
+
+    this.filteredResponses = this.responses.filter((response: any) => {
+      // Check if the search term matches any 'answer_text' in the response's 'answer' array
+      return response.answer.some((item: any) => {
+        if (item.answer_text) {
+          const answerText = item.answer_text.toString().toLowerCase();
+          return answerText.includes(searchTerm);
+        }
+        return false;
+      });
+    });
   }
 }
