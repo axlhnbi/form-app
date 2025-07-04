@@ -1,6 +1,6 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { NavController, AlertController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import * as XLSX from 'xlsx';
 import * as FileSaver from 'file-saver';
@@ -24,6 +24,7 @@ export class ResponsesPage implements OnInit {
     private router: Router,
     private apiService: ApiService,
     private navCtrl: NavController,
+    private alertCtrl: AlertController,
     public utility: UtilityService
   ) {
     this.formId = this.route.snapshot.paramMap.get('formId')?.toString();
@@ -77,19 +78,6 @@ export class ResponsesPage implements OnInit {
     );
   }
 
-  async createResponse() {
-    this.apiService.createResponse(this.formId).subscribe(
-      () => {
-        this.utility.showToast('bottom', 'Respons dibuat.', 'success');
-        this.loadResponses();
-      },
-      (e) => {
-        this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom', 'Gagal membuat respons.', 'danger');
-      }
-    );
-  }
-
   async changeScreenView(){
     if(this.screen === 'list'){
       this.loadResponsesAsTable();
@@ -123,6 +111,39 @@ export class ResponsesPage implements OnInit {
       }
     }
     );
+  }
+
+  handleSplitQuestionBox(answer: string){
+    return answer.split(' ');
+  }
+
+  async deleteResponse(response_id: number){
+    const alert = await this.alertCtrl.create({
+      header: 'Konfirmasi Hapus',
+      message: 'Yakin ingin menghapus data ini?',
+      cssClass: 'alert',
+      buttons: [
+        {
+          text: 'Hapus',
+          handler: () => {
+            this.utility.showLoader(true);
+            this.apiService.deleteAnswer(response_id).subscribe(
+              () => {
+                this.utility.dismissLoader();
+                this.loadResponsesAsTable();
+              },
+              (e) => {
+                this.utility.dismissLoader();
+                this.utility.handleErrorApiRes(e);
+                this.utility.showToast('bottom', 'Gagal menghapus data respon ini.', 'danger');
+              }
+            )
+          }
+        },
+        { text: 'Batal', role: 'cancel' }
+      ]
+    });
+    await alert.present();
   }
 
  exportToExcel(): void {

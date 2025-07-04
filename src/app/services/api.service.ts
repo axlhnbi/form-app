@@ -86,22 +86,6 @@ export class ApiService {
         return this.http.delete(`${this.apiUrl}/questions/${id}`, { headers: this.getHeaders() });
     }
 
-    getOptions(questionId: number): Observable<any> {
-        return this.http.get(`${this.apiUrl}/question-options?questionId=${questionId}`, { headers: this.getHeaders() });
-    }
-
-    createOption(questionId: number, option: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/question-options`, { ...option, questionId }, { headers: this.getHeaders() });
-    }
-
-    updateOption(id: number, option: any): Observable<any> {
-        return this.http.put(`${this.apiUrl}/question-options/${id}`, option, { headers: this.getHeaders() });
-    }
-
-    deleteOption(id: number): Observable<any> {
-        return this.http.delete(`${this.apiUrl}/question-options/${id}`, { headers: this.getHeaders() });
-    }
-
     getResponses(formId: number): Observable<any> {
         return this.http.get(`${this.apiUrl}/response-answers/responses/${formId}`, { headers: this.getHeaders() });
     }
@@ -110,34 +94,18 @@ export class ApiService {
         return this.http.get(`${this.apiUrl}/response-answers/response_answer/${formId}`, { headers: this.getHeaders() });
     }
 
-    createResponse(formId: number): Observable<any> {
-        return this.http.post(`${this.apiUrl}/response-answers`, { formId }, { headers: this.getHeaders() });
+    getInputFormData(data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/input-form/answer/${data.id}`, 
+        { response_id: data.response_id },
+        { headers: this.getHeaders() }
+        );
     }
 
-    getAnswers(responseId: number): Observable<any> {
-        return this.http.get(`${this.apiUrl}/response-answers?responseId=${responseId}`, { headers: this.getHeaders() });
-    }
-
-    createAnswer(responseId: number, answer: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/response-answers`, { ...answer, responseId }, { headers: this.getHeaders() });
-    }
-
-    updateAnswer(id: number, answer: any): Observable<any> {
-        return this.http.put(`${this.apiUrl}/response-answers/${id}`, answer, { headers: this.getHeaders() });
-    }
-
-    deleteAnswer(id: number): Observable<any> {
-        return this.http.delete(`${this.apiUrl}/response-answers/${id}`, );
-    }
-
-   getInputFormData(data: any): Observable<any> {
-     return this.http.post(`${this.apiUrl}/input-form/answer/${data.id}`, 
-     { response_id: data.response_id },
-     { headers: this.getHeaders() }
-    );
-   }
-
-    submintAnswer(data: any): Observable<any>{
+    updateAnswer(data: any): Observable<any>{
       return this.http.put(`${this.apiUrl}/response-answers/responses`, data, { headers: this.getHeaders() });
+    }
+
+    deleteAnswer(response_id: number): Observable<any> {
+        return this.http.delete(`${this.apiUrl}/response-answers/responses/${response_id}`, { headers: this.getHeaders() });
     }
 }

@@ -91,3 +91,9 @@ ion-card {
 .bt-80-px{
   bottom: 80px;
 }
+
+@media (max-width: 767px) {  
+  .response-table{
+    min-width: 200vw;
+  }
+}

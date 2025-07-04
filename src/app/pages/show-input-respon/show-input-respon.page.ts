@@ -77,7 +77,7 @@ import { AlertController, NavController } from '@ionic/angular';
       });
    }
 
-   async submitAnswer(){
+   async updateAnswer(){
       await this.utility.showLoader(true);
       const answers: any = [];
       
@@ -95,7 +95,7 @@ import { AlertController, NavController } from '@ionic/angular';
          answers
       }
 
-      await this.apiService.submintAnswer(body).subscribe( async res => {
+      await this.apiService.updateAnswer(body).subscribe( async res => {
          this.utility.dismissLoader();
          if(res){
             this.goBack();
