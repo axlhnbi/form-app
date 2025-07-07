@@ -202,11 +202,7 @@ export class QuestionsPage implements OnInit {
     });
     await alert.present();
   }
-
-  handleImageError(event: any) {
-    event.target.src = 'https://ionicframework.com/docs/img/demos/card-media.png';
-  }
-
+  
   drop(event: CdkDragDrop<any[]>) {
     const beforeList: any = [];
 

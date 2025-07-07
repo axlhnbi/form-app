@@ -109,10 +109,6 @@ import { AlertController, NavController } from '@ionic/angular';
    }
 
 
-   handleImageError(event: any) {
-      event.target.src = 'https://ionicframework.com/docs/img/demos/card-media.png';
-   }
-
    handleChangeDate(e: Event){
 
    }

@@ -21,14 +21,14 @@
       </div>
     </div>
     <ion-card *ngIf="data">
-      <div class="banner-container">
+     <div class="banner-container">
       <ion-img 
-        [src]="data.banner_url || 'https://ionicframework.com/docs/img/demos/card-media.png'" 
-        alt="Banner Form" 
-        (ionError)="handleImageError($event)"
-        class="banner-img">
+        [src]="data.banner_url || '../../../assets/img/card-media.png'"
+        [alt]="data.title" 
+        class="banner-img"
+      >
       </ion-img>
-    </div>
+     </div>
      <ion-card-header>
       <ion-card-title class="txt-capitalize">{{ data.title }}</ion-card-title>
       <ion-row>

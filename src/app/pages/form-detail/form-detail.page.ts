@@ -47,8 +47,4 @@ export class FormDetailPage implements OnInit {
   goToResponses() {
     this.navCtrl.navigateForward(`/responses/${this.formId}`);
   }
-
-  handleImageError(event: any) {
-    event.target.src = 'https://ionicframework.com/docs/img/demos/card-media.png';
-  }
 }

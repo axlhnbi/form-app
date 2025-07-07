@@ -11,7 +11,11 @@
     <ion-col *ngFor="let form of forms" size="12" sizeSm="6" sizeMd="4" sizeXl="3">
       <ion-card class="pointer" (click)="seeResponses(form)">
         <div class="h-100-px o-hidden">
-          <img [alt]="form.title" [src]="form.banner_url ? form.banner_url : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
+          <ion-img 
+            [alt]="form.title" 
+            [src]="form.banner_url || '../../../assets/img/card-media.png'"
+          >
+          </ion-img>
         </div>
         <ion-card-header>
           <ion-card-title>{{ form.title }}</ion-card-title>
