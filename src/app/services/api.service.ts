@@ -66,6 +66,13 @@ export class ApiService {
         return this.http.post(`${this.apiUrl}/forms/check/${id}`, {}, { headers: this.getHeaders() });
     }
 
+    duplicateForm(form_id: any): Observable<any> {
+        const body = {
+            form_id
+        };
+        return this.http.post(`${this.apiUrl}/forms/duplicate`, body, { headers: this.getHeaders(true) });
+    }
+
     getQuestions(formId: number): Observable<any> {
         return this.http.get(`${this.apiUrl}/forms/${formId}/questions`, { headers: this.getHeaders() });
     }

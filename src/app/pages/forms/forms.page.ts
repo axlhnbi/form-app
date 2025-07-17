@@ -121,7 +121,7 @@ export class FormsPage implements OnInit {
     this.router.navigate(['/form-detail', id]);
   }
   
-  async deleteForm(id: number) {
+  async deleteForm(id: any) {
     const alert = await this.alertCtrl.create({
       header: 'Konfirmasi Hapus',
       message: 'Yakin ingin menghapus formulir ini?',
@@ -157,6 +157,34 @@ export class FormsPage implements OnInit {
     this.activeFormId = null;
   }
 
+  async duplicateForm(id: any){
+     const alert = await this.alertCtrl.create({
+      header: 'Konfirmasi Duplikat',
+      message: 'Yakin ingin duplikat formulir ini?',
+      cssClass: 'alert',
+      buttons: [
+        {
+          text: 'Duplikat',
+          handler: () => {
+            this.apiService.duplicateForm(id).subscribe(
+              () => {
+                this.loadForms();
+              },
+              async (e) => {
+                this.utility.handleErrorApiRes(e);
+                this.utility.showToast('bottom', 'Gagal duplikat formulir.', 'danger');
+              }
+            );
+          }
+        },
+        { text: 'Batal', role: 'cancel' }
+      ]
+    });
+
+    await alert.present();
+    this.activeFormId = null;
+  }
+
   async toggleAction(id: number, event: Event) {
     event.stopPropagation();
     if (this.isDesktop) {
@@ -170,6 +198,12 @@ export class FormsPage implements OnInit {
             text: 'Bagikan Form',
             handler: () => {
               this.shareForm(id);
+            }
+          },
+          {
+            text: 'Duplikat Form',
+            handler: () => {
+              this.duplicateForm(id);
             }
           },
           {
