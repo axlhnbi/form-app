@@ -12,7 +12,12 @@
         </ion-item>
         <ion-item class="mgb-16">
           <ion-label position="floating">Kata Sandi</ion-label>
-          <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
+          <div class="w-100 flex align-items-center">
+            <ion-input [(ngModel)]="password" name="password" [type]="isShowPass ? 'text' : 'password'" required></ion-input>
+            <ion-button fill="clear" slot="icon-only" (click)="handleShowPass()">
+              <ion-icon [name]="isShowPass? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </div>
         </ion-item>
         <ion-button type="submit" expand="block" [disabled]="!email || !password" class="txt-capitalize">Masuk</ion-button>
       </form>

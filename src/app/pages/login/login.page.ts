@@ -13,6 +13,8 @@ export class LoginPage {
   email = '';
   password = '';
 
+  isShowPass = false;
+
   constructor(
     private authService: AuthService,
     public utility: UtilityService,
@@ -41,5 +43,9 @@ export class LoginPage {
       const message = error.error?.error || 'Login gagal. Periksa email dan kata sandi.';
       this.utility.showToast('bottom', message, 'danger');
     }
+  }
+
+  handleShowPass(){
+   this.isShowPass = !this.isShowPass;
   }
 }

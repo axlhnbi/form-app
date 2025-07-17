@@ -14,6 +14,8 @@ export class RegisterPage {
   email = '';
   password = '';
   cpassword = '';
+  isShowPass = false;
+  isShowCpass = false;
 
   constructor(
     private authService: AuthService,
@@ -40,5 +42,13 @@ export class RegisterPage {
       });
       toast.present();
     }
+  }
+
+  handleShowPass(){
+   this.isShowPass = !this.isShowPass;
+  }
+
+  handleShowCpass(){
+   this.isShowCpass = !this.isShowCpass;
   }
 }

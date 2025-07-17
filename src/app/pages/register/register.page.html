@@ -17,11 +17,21 @@
         </ion-item>
         <ion-item class="mgb-16">
           <ion-label position="floating">Kata Sandi</ion-label>
-          <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
+          <div class="w-100 flex align-items-center">
+            <ion-input [(ngModel)]="password" name="password" [type]="isShowPass ? 'text' : 'password'" required></ion-input>
+            <ion-button fill="clear" slot="icon-only" (click)="handleShowPass()">
+              <ion-icon [name]="isShowPass? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </div>
         </ion-item>
          <ion-item class="mgb-16">
           <ion-label position="floating">Konfirmasi Kata Sandi</ion-label>
-          <ion-input [(ngModel)]="cpassword" name="cpassword" type="password" required></ion-input>
+          <div class="w-100 flex align-items-center">
+            <ion-input [(ngModel)]="cpassword" name="cpassword" [type]="isShowCpass ? 'text' : 'password'" required></ion-input>
+            <ion-button fill="clear" slot="icon-only" (click)="handleShowCpass()">
+              <ion-icon [name]="isShowCpass? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </div>
         </ion-item>
         <ion-button type="submit" expand="block" [disabled]="!name || !email || !password || !cpassword" class="txt-capitalize">
           Daftar
