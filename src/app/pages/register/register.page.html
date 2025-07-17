@@ -19,7 +19,11 @@
           <ion-label position="floating">Kata Sandi</ion-label>
           <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
         </ion-item>
-        <ion-button type="submit" expand="block" [disabled]="!name || !email || !password" class="txt-capitalize">
+         <ion-item class="mgb-16">
+          <ion-label position="floating">Konfirmasi Kata Sandi</ion-label>
+          <ion-input [(ngModel)]="cpassword" name="cpassword" type="password" required></ion-input>
+        </ion-item>
+        <ion-button type="submit" expand="block" [disabled]="!name || !email || !password || !cpassword" class="txt-capitalize">
           Daftar
         </ion-button>
       </form>

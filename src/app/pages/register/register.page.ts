@@ -13,6 +13,7 @@ export class RegisterPage {
   name = '';
   email = '';
   password = '';
+  cpassword = '';
 
   constructor(
     private authService: AuthService,
@@ -22,7 +23,7 @@ export class RegisterPage {
 
   async register() {
     try {
-      await this.authService.register(this.name, this.email, this.password).toPromise();
+      await this.authService.register(this.name, this.email, this.password, this.cpassword).toPromise();
       const toast = await this.toastController.create({
         message: 'Pendaftaran berhasil! Silakan login.',
         duration: 2000,
