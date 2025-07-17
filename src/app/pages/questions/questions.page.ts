@@ -1,6 +1,6 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AlertController, ToastController, ModalController, ActionSheetController } from '@ionic/angular';
+import { AlertController, ModalController, ActionSheetController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
 import { UtilityService } from 'src/app/services/utility.service';
@@ -22,8 +22,7 @@ export class QuestionsPage implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private apiService: ApiService,
-    private alertController: AlertController,
-    private toastController: ToastController,
+    private alertCtrl: AlertController,
     private modalCtrl: ModalController,
     private actionSheetCtrl: ActionSheetController,
     public utility: UtilityService,
@@ -63,7 +62,7 @@ export class QuestionsPage implements OnInit {
       async (questions) => {
         this.questions = questions;
         if (this.questions && this.questions.length <= 0) {
-          const alert = await this.alertController.create({
+          const alert = await this.alertCtrl.create({
             header: 'Info',
             message: 'Data pertanyaan belum ada, silahkan tambahkan pertanyaan baru untuk form ini.'
           });
@@ -125,7 +124,8 @@ export class QuestionsPage implements OnInit {
         type: 'question',
         questions: this.questions,
         question: question,
-        questionFormId: this.formId
+        questionFormId: this.formId,
+        form: this.form
       }
     });
 
@@ -155,15 +155,15 @@ export class QuestionsPage implements OnInit {
   }
 
   async deleteQuestion(id: number) {
-    const alert = await this.alertController.create({
+    const alert = await this.alertCtrl.create({
       header: 'Konfirmasi Hapus',
       message: 'Yakin ingin menghapus pertanyaan ini?',
       cssClass: 'alert',
       buttons: [
         {
           text: 'Hapus',
-          handler: () => {
-            this.utility.showLoader(true);
+          handler: async () => {
+            await this.utility.showLoader(true);
             this.apiService.deleteQuestion(id).subscribe(
               async () => {
                 const index = this.questions.findIndex(item => item.id === id);
@@ -190,9 +190,18 @@ export class QuestionsPage implements OnInit {
                   }
                 );
               },
-              (e) => {
-                this.utility.handleErrorApiRes(e);
-                this.utility.showToast('bottom', 'Gagal menghapus pertanyaan.', 'danger');
+              async (e) => {
+                await this.utility.dismissLoader();
+                if(e.status === 502){
+                    const alert = await this.alertCtrl.create({
+                    header: 'Gagal menghapus pertanyaan',
+                    message: e.error.error
+                  });
+                  await alert.present();
+                }else{
+                  this.utility.handleErrorApiRes(e);
+                  this.utility.showToast('bottom', 'Gagal menghapus pertanyaan.', 'danger');
+                }
               }
             );
           }

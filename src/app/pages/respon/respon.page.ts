@@ -23,8 +23,11 @@ export class ResponPage implements OnInit{
     }
 
     ngOnInit(){
-        this.loadForms();
         this.checkScreenSize();
+    }
+
+    ionViewWillEnter(){
+      this.loadForms();
     }
 
     @HostListener('window:resize', ['$event'])

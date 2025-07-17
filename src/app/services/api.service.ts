@@ -62,6 +62,10 @@ export class ApiService {
         return this.http.delete(`${this.apiUrl}/forms/${id}`, { headers: this.getHeaders() });
     }
 
+    checkIsFormHadResponse(id: number): Observable<any> {
+        return this.http.post(`${this.apiUrl}/forms/check/${id}`, {}, { headers: this.getHeaders() });
+    }
+
     getQuestions(formId: number): Observable<any> {
         return this.http.get(`${this.apiUrl}/forms/${formId}/questions`, { headers: this.getHeaders() });
     }

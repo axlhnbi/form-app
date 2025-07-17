@@ -21,7 +21,7 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/auth/login`, { email, password }).pipe(
       tap( async (response: any) => {
         await localStorage.setItem('jwtToken', response.token);
-        this.authState.next(true);
+        await this.authState.next(true);
       })
     );
   }

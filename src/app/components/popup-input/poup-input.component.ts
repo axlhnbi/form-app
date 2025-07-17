@@ -42,6 +42,8 @@ export class PopupInputComponent implements OnInit {
 
     answer_option: any = [];
 
+    isHasResponse = false;
+
     constructor(
         private apiService: ApiService,
         public modalCtrl: ModalController,
@@ -57,6 +59,7 @@ export class PopupInputComponent implements OnInit {
             this.formData.is_active = this.form.is_active ? true : false;
             this.formData.banner_url = this.form.banner_url;
             this.inputBannerImgType = 'url';
+            this.checkIsFormHadResponse(this.form.id);
         }
 
         if(this.question){
@@ -69,6 +72,7 @@ export class PopupInputComponent implements OnInit {
                     this.answer_option.push(item.option_text);
                 }
             }
+            this.checkIsFormHadResponse(this.form.id);
         }
     }
 
@@ -286,5 +290,21 @@ export class PopupInputComponent implements OnInit {
                 }
             });
         }
+    }
+
+    async checkIsFormHadResponse(id: number) {
+        this.apiService.checkIsFormHadResponse(id).subscribe(
+        () => {
+            this.isHasResponse = false; 
+        },
+        async (e) => {
+            if(e.status === 502){
+                this.isHasResponse = true;
+            }else{
+                this.modalCtrl.dismiss();
+                this.utility.showToast('bottom', 'Gagal cek form response', 'danger');
+            }
+        }
+        )
     }
 }

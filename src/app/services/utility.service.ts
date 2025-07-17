@@ -29,7 +29,7 @@ export class UtilityService {
             translucent: false,
             spinner: 'dots'
         });
-        this.loading.push(tempLoading);
+        await this.loading.push(tempLoading);
         if (this.loading.length === 1) {
             await tempLoading.present();
             if (!noTimeout) {

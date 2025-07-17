@@ -134,9 +134,18 @@ export class FormsPage implements OnInit {
               () => {
                 this.loadForms();
               },
-              (e) => {
-                this.utility.handleErrorApiRes(e);
-                this.utility.showToast('bottom', 'Gagal menghapus formulir.', 'danger');
+              async (e) => {
+                if(e.status === 502){
+                  const alert = await this.alertCtrl.create({
+                    header: 'Gagal menghapus formulir',
+                    message: e.error.error
+                  });
+
+                  await alert.present();
+                }else{
+                  this.utility.handleErrorApiRes(e);
+                  this.utility.showToast('bottom', 'Gagal menghapus formulir.', 'danger');
+                }
               }
             );
           }
