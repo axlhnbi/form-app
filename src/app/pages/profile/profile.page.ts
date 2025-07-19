@@ -75,23 +75,32 @@ export class ProfilePage implements OnInit{
                 this.isShowOptionForCoverImage = false;
             }
         }else{
-            const actionSheet = await this.actionCtrl.create({
-                header: 'Pilih Opsi',
-                mode: 'ios',
-                buttons: [
-                    {
-                        text: 'Ganti Gambar',
-                        handler: () => {
-                            console.log('ganti gambar');
-                        }
-                    },
-                    {
+            const buttons = [
+                
+                {
+                    text: (img === 'cover' && this.user.header_img) || (img === 'profile' && this.user.header_img) ? 'Ganti Gambar' : 'Upload Gambar',
+                    handler: () => {
+                        console.log('ganti gambar');
+                    }
+                }      
+                
+            ]
+
+            if((img === 'cover' && this.user.header_img) || img === 'profile' && this.user.profile_img){
+                buttons.push(
+                     {
                         text: 'Hapus',
                         handler: () => {
                             console.log('hapus');
                         }
                     }
-                ]
+                )
+            }
+
+            const actionSheet = await this.actionCtrl.create({
+                header: 'Pilih Opsi',
+                mode: 'ios',
+                buttons: buttons
             });
             await actionSheet.present();
         }
