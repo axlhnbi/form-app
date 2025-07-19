@@ -119,4 +119,8 @@ export class ApiService {
     deleteAnswer(response_id: number): Observable<any> {
         return this.http.delete(`${this.apiUrl}/response-answers/responses/${response_id}`, { headers: this.getHeaders() });
     }
+    
+    getUserProfile(): Observable<any>{
+        return this.http.get(`${this.apiUrl}/profile`, { headers: this.getHeaders() });
+    }
 }

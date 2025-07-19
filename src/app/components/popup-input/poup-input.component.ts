@@ -298,6 +298,7 @@ export class PopupInputComponent implements OnInit {
             this.isHasResponse = false; 
         },
         async (e) => {
+            this.utility.handleErrorApiRes(e, true);
             if(e.status === 502){
                 this.isHasResponse = true;
             }else{

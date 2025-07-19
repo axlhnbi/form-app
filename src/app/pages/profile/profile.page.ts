@@ -18,17 +18,25 @@ export class ProfilePage implements OnInit{
     isShowOptionForProfileImage: boolean = false;
     isShowEditProfileImageIcon: boolean = false;
 
+    user: any;
+
     constructor(
         private actionCtrl: ActionSheetController,
         private authService: AuthService,
         private router: Router,
-        private alertCtrl: AlertController
+        private alertCtrl: AlertController,
+        private apiService: ApiService,
+        public utility: UtilityService
     ){
         this.checkScreenSize();
     }
     
     ngOnInit(){
         
+    }
+
+    ionViewWillEnter(){
+        this.getUserProfile();
     }
 
     @HostListener('window:resize', ['$event'])
@@ -106,6 +114,25 @@ export class ProfilePage implements OnInit{
             this.isShowOptionForProfileImage = false;
             this.isShowEditProfileImageIcon = false;
         }
+    }
+
+    getUserProfile(event? : any){
+        this.user = null;
+        this.apiService.getUserProfile().subscribe(
+            (user) => {
+                this.user = user;
+                if(event){
+                    event.target.complete();
+                }
+            },
+            (e) => {
+                this.utility.handleErrorApiRes(e); 
+                this.utility.showToast('bottom', 'Gagal mendapatkan data user.', 'danger'); 
+                if(event){
+                    event.target.complete();
+                } 
+            }
+        )
     }
 
     async confirmLogout(){
