@@ -97,7 +97,7 @@ export class ProfilePage implements OnInit{
                      {
                         text: 'Hapus',
                         handler: () => {
-                            console.log('hapus');
+                            this.deleteImageConfirm(img);
                         }
                     }
                 )
@@ -175,6 +175,7 @@ export class ProfilePage implements OnInit{
                     }
                 });
             }catch(error){
+                this.utility.dismissLoader();
                 this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
                 this.fileProfileImage = null;
             }
@@ -208,11 +209,80 @@ export class ProfilePage implements OnInit{
                     }
                 });
             }catch(error){
+                this.utility.dismissLoader();
                 this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
                 this.fileHeaderImage = null;
             }
         }else{
             this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
+        }
+    }
+
+    async deleteImageConfirm(img = 'cover'){
+        const alert = await this.alertCtrl.create({
+            header: 'Konfirmasi Hapus',
+            message: img === 'cover' ? 'Yakin ingin menghapus foto header?' : 'Yakin ingin menghapus foto profil?',
+            cssClass: 'alert',
+            buttons: [
+                {
+                    text: 'Hapus',
+                    handler: () => {
+                        if(img === 'cover'){
+                            this.onDeleteHeaderImage();
+                        }else{
+                            this.onDeleteProfileImage();
+                        }
+                    }
+                },
+                { text: 'Batal', role: 'cancel' }
+            ]
+        });
+        await alert.present();
+    }
+
+   async onDeleteProfileImage(){
+        try{
+            await this.utility.showLoader(true);
+            await this.apiService.deleteUserProfileImage().subscribe({
+                next: () => {
+                    this.utility.dismissLoader();
+                    this.utility.showToast('bottom', 'Berhasil hapus foto profil.', 'success');
+                    this.user.profile_img = null;
+                    this.fileProfileImage = null;
+                },
+                error: (e: any) => {
+                    this.utility.dismissLoader();
+                    this.utility.handleErrorApiRes(e, true);
+                    const message = e?.error?.error || 'Gagal hapus foto profil.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            })
+        }catch(error){
+            this.utility.dismissLoader();
+            this.utility.showToast('bottom', 'Gagal hapus foto profil.', 'danger');
+        }
+    }
+
+    async onDeleteHeaderImage(){
+        try{
+            await this.utility.showLoader(true);
+            await this.apiService.deleteUserHeaderImage().subscribe({
+                next: () => {
+                    this.utility.dismissLoader();
+                    this.utility.showToast('bottom', 'Berhasil hapus foto header.', 'success');
+                    this.user.header_img = null;
+                    this.fileHeaderImage = null;
+                },
+                error: (e: any) => {
+                    this.utility.dismissLoader();
+                    this.utility.handleErrorApiRes(e, true);
+                    const message = e?.error?.error || 'Gagal hapus foto header.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            })
+        }catch(error){
+            this.utility.dismissLoader();
+            this.utility.showToast('bottom', 'Gagal hapus foto header.', 'danger');
         }
     }
 

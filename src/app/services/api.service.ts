@@ -58,22 +58,6 @@ export class ApiService {
         return this.http.put(`${this.apiUrl}/forms/${id}`, formData, { headers: this.getHeaders(true) });
     }
 
-    updateUserImage(profile_img: File): Observable<any>{
-        const formData = new FormData();
-        
-        formData.append('profile_img', profile_img);
-
-        return this.http.put(`${this.apiUrl}/profile`, formData, { headers: this.getHeaders(true) });        
-    }
-
-     updateUserHeaderImage(header_img: File): Observable<any>{
-        const formData = new FormData();
-        
-        formData.append('header_img', header_img);
-
-        return this.http.put(`${this.apiUrl}/profile/header`, formData, { headers: this.getHeaders(true) });        
-    }
-
     deleteForm(id: number): Observable<any> {
         return this.http.delete(`${this.apiUrl}/forms/${id}`, { headers: this.getHeaders() });
     }
@@ -138,5 +122,29 @@ export class ApiService {
     
     getUserProfile(): Observable<any>{
         return this.http.get(`${this.apiUrl}/profile`, { headers: this.getHeaders() });
+    }
+
+    updateUserImage(profile_img: File): Observable<any>{
+        const formData = new FormData();
+        
+        formData.append('profile_img', profile_img);
+
+        return this.http.put(`${this.apiUrl}/profile`, formData, { headers: this.getHeaders(true) });        
+    }
+
+     updateUserHeaderImage(header_img: File): Observable<any>{
+        const formData = new FormData();
+        
+        formData.append('header_img', header_img);
+
+        return this.http.put(`${this.apiUrl}/profile/header`, formData, { headers: this.getHeaders(true) });        
+    }
+
+    deleteUserProfileImage(): Observable<any>{
+        return this.http.delete(`${this.apiUrl}/profile`, {headers: this.getHeaders(true)});
+    }
+
+    deleteUserHeaderImage(): Observable<any>{
+        return this.http.delete(`${this.apiUrl}/profile/header`, {headers: this.getHeaders(true)});
     }
 }
