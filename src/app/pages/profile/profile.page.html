@@ -10,7 +10,7 @@
         <ion-icon name="create-outline" slot="icon-only"></ion-icon>
       </ion-button>
       <div class="tooltip" *ngIf="isShowOptionForCoverImage">
-        <ion-button fill="clear" class="tooltip-button">{{ user.header_img ? 'Ganti Gambar' : 'Upload Gambar' }}</ion-button>
+        <ion-button fill="clear" class="tooltip-button" (click)="onSelectHeaderImage()">{{ user.header_img ? 'Ganti Gambar' : 'Upload Gambar' }}</ion-button>
         <ion-button *ngIf="user.header_img" fill="clear" class="tooltip-button">Hapus</ion-button>
       </div>
     </div>
@@ -25,7 +25,7 @@
           <ion-icon name="camera-outline" slot="icon-only"></ion-icon>
         </ion-button>
         <div class="tooltip tooltip-top-80-px" *ngIf="isShowOptionForProfileImage">
-          <ion-button fill="clear" class="tooltip-button">{{ user.profile_img ? 'Ganti Gambar' : 'Upload Gambar' }}</ion-button>
+          <ion-button fill="clear" class="tooltip-button" (click)="onSelectProfileImage()">{{ user.profile_img ? 'Ganti Gambar' : 'Upload Gambar' }}</ion-button>
           <ion-button *ngIf="user.profile_img" fill="clear" class="tooltip-button">Hapus</ion-button>
         </div>
       </div>

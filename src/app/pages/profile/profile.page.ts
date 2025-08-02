@@ -17,6 +17,8 @@ export class ProfilePage implements OnInit{
     isShowOptionForCoverImage: boolean = false;
     isShowOptionForProfileImage: boolean = false;
     isShowEditProfileImageIcon: boolean = false;
+    fileProfileImage: any = '';
+    fileHeaderImage: any = '';
 
     user: any;
 
@@ -80,7 +82,11 @@ export class ProfilePage implements OnInit{
                 {
                     text: (img === 'cover' && this.user.header_img) || (img === 'profile' && this.user.header_img) ? 'Ganti Gambar' : 'Upload Gambar',
                     handler: () => {
-                        console.log('ganti gambar');
+                        if(img === 'cover'){
+                            this.onSelectHeaderImage();
+                        }else{
+                            this.onSelectProfileImage();
+                        }
                     }
                 }      
                 
@@ -142,6 +148,72 @@ export class ProfilePage implements OnInit{
                 } 
             }
         )
+    }
+
+    async onSelectProfileImage(){
+        const image = await this.utility.getPicture();
+        if(image){
+            try{
+                this.user.profile_img = image;
+                this.fileProfileImage = await this.utility.convertBase64ToFile(image);
+
+                await this.utility.showLoader(true);
+
+                await this.apiService.updateUserImage(this.fileProfileImage).subscribe({
+                    next: () => {
+                        this.utility.dismissLoader();
+                        this.utility.showToast('bottom', 'Berhasil update user profile.', 'success');
+                        this.fileProfileImage = null;
+                    },
+                    error: (e: any) => {
+                        this.utility.dismissLoader();
+                        this.user.profile_img = null;
+                        this.fileProfileImage = null;
+                        this.utility.handleErrorApiRes(e, true);
+                        const message = e?.error?.error || 'Gagal update user profile.';
+                        this.utility.showToast('bottom', message, 'danger');
+                    }
+                });
+            }catch(error){
+                this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
+                this.fileProfileImage = null;
+            }
+        }else{
+            this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
+        }
+    }
+
+    async onSelectHeaderImage(){
+        const image = await this.utility.getPicture();
+        if(image){
+            try{
+                this.user.header_img = image;
+                this.fileHeaderImage = await this.utility.convertBase64ToFile(image);
+
+                await this.utility.showLoader(true);
+
+                await this.apiService.updateUserHeaderImage(this.fileHeaderImage).subscribe({
+                    next: () => {
+                        this.utility.dismissLoader();
+                        this.utility.showToast('bottom', 'Berhasil update user header.', 'success');
+                        this.fileHeaderImage = null;
+                    },
+                    error: (e: any) => {
+                        this.utility.dismissLoader();
+                        this.user.header_img = null;
+                        this.fileHeaderImage = null;
+                        this.utility.handleErrorApiRes(e, true);
+                        const message = e?.error?.error || 'Gagal update user header.';
+                        this.utility.showToast('bottom', message, 'danger');
+                    }
+                });
+            }catch(error){
+                this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
+                this.fileHeaderImage = null;
+            }
+        }else{
+            this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
+        }
     }
 
     async confirmLogout(){
