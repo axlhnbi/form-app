@@ -201,16 +201,16 @@ export class FormsPage implements OnInit {
             }
           },
           {
-            text: 'Duplikat Form',
-            handler: () => {
-              this.duplicateForm(id);
-            }
-          },
-          {
             text: 'Edit',
             handler: () => {
               const form = this.forms?.find(f => f.id === id);
               if (form) this.editForm(form);
+            }
+          },
+          {
+            text: 'Duplikat Form',
+            handler: () => {
+              this.duplicateForm(id);
             }
           },
           {
