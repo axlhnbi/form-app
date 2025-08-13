@@ -42,7 +42,11 @@
       </div>
     </div>
     <div *ngIf="user">
-      <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize">
+      <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" (click)="updateUserName()">
+        <ion-icon name="person" slot="start"></ion-icon>
+        Ubah Nama 
+      </ion-button>
+       <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize">
         <ion-icon name="key" slot="start"></ion-icon>
         Ubah Kata Sandi
       </ion-button>

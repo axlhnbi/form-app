@@ -112,6 +112,12 @@
 .txt-lowercase{
     text-transform: lowercase;
 }
+.txt-center{
+    text-align: center;
+}
+.border-primary{
+    border: 1px solid var(--ion-color-primary);
+}
 .brt-10{
     border-top-left-radius: 10px; 
     border-top-right-radius: 10px; 
@@ -155,11 +161,14 @@
     height: 50px;
     border-radius: 4px;
 }
-.fs-30{
-    font-size: 30px;
-}
 .fs-11{
     font-size: 11px;
+}
+.fs-20{
+    font-size: 20px;
+}
+.fs-30{
+    font-size: 30px;
 }
 .pointer{
     cursor: pointer;

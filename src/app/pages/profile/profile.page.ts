@@ -1,9 +1,10 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
-import { ActionSheetController, AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController, ModalController } from '@ionic/angular';
 import { AuthService } from 'src/app/services/auth.service';
 import { Router } from '@angular/router';
+import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
 
 @Component({
     selector: 'app-profile',
@@ -27,6 +28,7 @@ export class ProfilePage implements OnInit{
         private authService: AuthService,
         private router: Router,
         private alertCtrl: AlertController,
+        private modalCtrl: ModalController,
         private apiService: ApiService,
         public utility: UtilityService
     ){
@@ -182,6 +184,24 @@ export class ProfilePage implements OnInit{
         }else{
             this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
         }
+    }
+
+    async updateUserName(){
+        const updateUserNameModal = await this.modalCtrl.create({
+            component: PopupInputComponent,
+            componentProps: {
+                type: 'userName',
+                user: this.user
+            }
+        });
+
+        updateUserNameModal.onDidDismiss().then(data => {
+            if(data && data.data && data.data.success){
+                this.getUserProfile();
+            }
+        });
+
+        updateUserNameModal.present();
     }
 
     async onSelectHeaderImage(){

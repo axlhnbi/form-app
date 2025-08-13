@@ -14,6 +14,14 @@
         </ion-button>
     </ion-toolbar>
 </ion-header>
+<ion-header class="ion-no-border" *ngIf="type && type == 'userName'">
+    <ion-toolbar>
+        <ion-title>Ubah Nama User</ion-title>
+        <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
+            <ion-icon name="close"></ion-icon>
+        </ion-button>
+    </ion-toolbar>
+</ion-header>
 <ion-content>
     <div class="pd-16" *ngIf="type && type == 'form'">
         <ion-text color="danger" *ngIf="isHasResponse">Form sudah memiliki respon jadi tidak dapat diedit.</ion-text>
@@ -150,6 +158,34 @@
              </ion-item>
         </ion-list>
     </div>
+    <div class="pd-16" *ngIf="type && type == 'userName'">
+        <div *ngIf="user" class="profile-container">
+            <div class="cover-photo">
+                <img 
+                    [src]="user.header_img || '../../../assets/img/card-media.png'" 
+                    alt="Cover Photo" 
+                    class="cover-image" 
+                />
+            </div>
+            <div class="profile-header">
+                 <div class="profile-picture-container">
+                    <img 
+                        [src]="user.profile_img || '../../assets/img/noplc.png'" 
+                        alt="Profile Picture" 
+                        class="profile-picture" 
+                    />
+                 </div>
+            </div>
+            <h1 class="profile-name txt-capitalize">{{ user.name }}</h1>
+        </div>
+        <div>
+            <div class="w-100 fs-20 txt-capitalize flex align-items-center justify-center">
+                <div class="w-80 border-primary brda-8 flex">
+                    <ion-input #inputname [(ngModel)]="userName" placeholder="Nama Baru.." class="txt-center"  mode="ios"></ion-input>
+                </div>
+            </div>
+        </div>
+    </div>
 </ion-content>
 <ion-footer class="ion-no-border" *ngIf="type && type == 'form'">
     <ion-toolbar class="pd-16">
@@ -161,6 +197,13 @@
 <ion-footer class="ion-no-border" *ngIf="type && type == 'question'">
     <ion-toolbar class="pd-16">
         <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type || !questionData.table_label || ((questionData.question_type === 'radio' || questionData.question_type === 'checkbox') && answer_option.length <= 0) || isHasResponse ? true : false" (click)="onSubmitQuestion()">
+            <ion-icon name="save" slot="start"></ion-icon> Simpan
+        </ion-button>
+    </ion-toolbar>
+</ion-footer>
+<ion-footer class="ion-no-border" *ngIf="type && type == 'userName'">
+    <ion-toolbar class="pd-16">
+        <ion-button class="txt-capitalize" expand="block" [disabled]="!userName ? true : false" (click)="onSubmitChangeUserName()">
             <ion-icon name="save" slot="start"></ion-icon> Simpan
         </ion-button>
     </ion-toolbar>

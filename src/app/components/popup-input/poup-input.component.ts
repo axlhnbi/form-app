@@ -19,11 +19,13 @@ export class PopupInputComponent implements OnInit {
     @Input() questions: any;
     @Input() questionFormId: any;
     @Input() question: any;
+    @Input() user: any;
 
 
     inputBannerImgType: string = 'upload';
     isLoadingImage: boolean = false;
     fileImage: any = '';
+    userName: string = '';
 
     formData = {
         title: '',
@@ -290,6 +292,35 @@ export class PopupInputComponent implements OnInit {
                 }
             });
         }
+    }
+
+    onSubmitChangeUserName(){
+        if(this.userName){
+            this.utility.showLoader(true);
+
+            this.apiService.updateUserName(this.userName).subscribe({
+                next: () => {
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+
+                    this.modalCtrl.dismiss({ success: true });
+                    this.utility.showToast('bottom', 'Update nama user berhasil', 'success');
+                },
+                error: (e: any) => {
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+                    
+                    this.utility.handleErrorApiRes(e, true);
+                    const message = e?.error?.error || 'Gagal update nama user.';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            })
+        }
+        
     }
 
     async checkIsFormHadResponse(id: number) {
