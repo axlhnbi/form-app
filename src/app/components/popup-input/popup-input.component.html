@@ -14,9 +14,9 @@
         </ion-button>
     </ion-toolbar>
 </ion-header>
-<ion-header class="ion-no-border" *ngIf="type && type == 'userName'">
+<ion-header class="ion-no-border" *ngIf="type && type == 'userName' || 'userPass'">
     <ion-toolbar>
-        <ion-title>Ubah Nama User</ion-title>
+        <ion-title>{{ type === 'userName' ? 'Ubah Nama User' : 'Ubah Kata Sandi' }}</ion-title>
         <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
             <ion-icon name="close"></ion-icon>
         </ion-button>
@@ -158,7 +158,7 @@
              </ion-item>
         </ion-list>
     </div>
-    <div class="pd-16" *ngIf="type && type == 'userName'">
+    <div class="pd-16" *ngIf="type && (type == 'userName' ||type == 'userPass')">
         <div *ngIf="user" class="profile-container">
             <div class="cover-photo">
                 <img 
@@ -178,10 +178,32 @@
             </div>
             <h1 class="profile-name txt-capitalize">{{ user.name }}</h1>
         </div>
-        <div>
+        <div *ngIf="type === 'userName'">
             <div class="w-100 fs-20 txt-capitalize flex align-items-center justify-center">
                 <div class="w-80 border-primary brda-8 flex">
                     <ion-input #inputname [(ngModel)]="userName" placeholder="Nama Baru.." class="txt-center"  mode="ios"></ion-input>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="type === 'userPass'">
+            <div class="w-100 txt-capitalize flex flex-vertical align-items-center justify-center">
+                <div class="w-80 border-primary brda-8 flex mgb-16 pdl-16">
+                    <ion-input [(ngModel)]="userOldPass" placeholder="Kata Sandi Lama.." mode="ios" [type]="isShowOldPass ? 'text' : 'password'"></ion-input>
+                    <ion-button fill="clear" slot="icon-only" (click)="handleShowPass()">
+                        <ion-icon [name]="isShowOldPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                    </ion-button>
+                </div>
+                <div class="w-80 border-primary brda-8 flex mgb-16 pdl-16">
+                    <ion-input [(ngModel)]="userNewPass" placeholder="Kata Sandi Baru.." mode="ios" [type]="isShowNewPass ? 'text' : 'password'"></ion-input>
+                    <ion-button fill="clear" slot="icon-only" (click)="handleShowPass('new')">
+                        <ion-icon [name]="isShowNewPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                    </ion-button>
+                </div>
+                  <div class="w-80 border-primary brda-8 flex pdl-16">
+                    <ion-input [(ngModel)]="userNewPassConfirm" placeholder="Konfirmasi Kata Sandi Baru.." mode="ios" [type]="isShowCnewPass ? 'text' : 'password'"></ion-input>
+                    <ion-button fill="clear" slot="icon-only" (click)="handleShowPass('cnew')">
+                        <ion-icon [name]="isShowCnewPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                    </ion-button>
                 </div>
             </div>
         </div>
@@ -204,6 +226,13 @@
 <ion-footer class="ion-no-border" *ngIf="type && type == 'userName'">
     <ion-toolbar class="pd-16">
         <ion-button class="txt-capitalize" expand="block" [disabled]="!userName ? true : false" (click)="onSubmitChangeUserName()">
+            <ion-icon name="save" slot="start"></ion-icon> Simpan
+        </ion-button>
+    </ion-toolbar>
+</ion-footer>
+<ion-footer class="ion-no-border" *ngIf="type && type == 'userPass'">
+    <ion-toolbar class="pd-16">
+        <ion-button class="txt-capitalize" expand="block" [disabled]="!userOldPass || !userNewPass || !userNewPassConfirm || userNewPass !== userNewPassConfirm ? true : false" (click)="onSubmitChangePass()">
             <ion-icon name="save" slot="start"></ion-icon> Simpan
         </ion-button>
     </ion-toolbar>

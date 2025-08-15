@@ -1,6 +1,6 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule, ModalController, AlertController } from '@ionic/angular';
+import { IonicModule, ModalController, AlertController, IonContent } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { UtilityService } from 'src/app/services/utility.service';
 import { Clipboard } from '@capacitor/clipboard';
@@ -14,6 +14,8 @@ import { ApiService } from 'src/app/services/api.service';
     imports: [CommonModule, IonicModule, FormsModule]
 })
 export class PopupInputComponent implements OnInit {
+    @ViewChild (IonContent, {static:true}) ionContent: IonContent | undefined
+    
     @Input() type: string | undefined;
     @Input() form: any;
     @Input() questions: any;
@@ -26,6 +28,13 @@ export class PopupInputComponent implements OnInit {
     isLoadingImage: boolean = false;
     fileImage: any = '';
     userName: string = '';
+    userOldPass: string = '';
+    userNewPass: string = '';
+    userNewPassConfirm: string = '';
+
+    isShowOldPass: boolean = false;
+    isShowNewPass: boolean = false;
+    isShowCnewPass: boolean = false;
 
     formData = {
         title: '',
@@ -323,6 +332,40 @@ export class PopupInputComponent implements OnInit {
         
     }
 
+    onSubmitChangePass(){
+        if(this.userOldPass && this.userNewPass && this.userNewPassConfirm && this.userNewPass === this.userNewPassConfirm){
+            this.utility.showLoader(true);
+
+            this.apiService.updateUserPass(
+                {
+                    pass: this.userOldPass,
+                    npass: this.userNewPass,
+                    cnpass: this.userNewPassConfirm
+                }
+            ).subscribe({
+                  next: () => {
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+
+                    this.modalCtrl.dismiss({ success: true });
+                    this.utility.showToast('bottom', 'Ubah password berhasil', 'success');
+                },
+                error: (e: any) => {
+                    const timeout = setTimeout(() => {
+                        this.utility.dismissLoader();
+                        clearTimeout(timeout);
+                    }, 400);
+                    
+                    this.utility.handleErrorApiRes(e, true);
+                    const message = e?.error?.error || 'Gagal ubah password';
+                    this.utility.showToast('bottom', message, 'danger');
+                }
+            })
+        }
+    }
+
     async checkIsFormHadResponse(id: number) {
         this.apiService.checkIsFormHadResponse(id).subscribe(
         () => {
@@ -338,5 +381,15 @@ export class PopupInputComponent implements OnInit {
             }
         }
         )
+    }
+
+    handleShowPass(type = 'old'){
+        if(type === 'old'){
+            this.isShowOldPass = !this.isShowOldPass;
+        }else if(type === 'new'){
+            this.isShowNewPass = !this.isShowNewPass;
+        }else{
+            this.isShowCnewPass = !this.isShowCnewPass;
+        }
     }
 }

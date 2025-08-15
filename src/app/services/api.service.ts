@@ -144,6 +144,16 @@ export class ApiService {
         return this.http.put(`${this.apiUrl}/profile/name`, { name },  { headers: this.getHeaders(true) });
     }
 
+    updateUserPass(data: any): Observable<any>{
+        return this.http.put(`${this.apiUrl}/profile/cpass`, {
+                pass: data.pass,
+                npass: data.npass,
+                cnpass: data.cnpass
+            },
+            { headers: this.getHeaders(true) }
+        )
+    }
+
     deleteUserProfileImage(): Observable<any>{
         return this.http.delete(`${this.apiUrl}/profile`, {headers: this.getHeaders(true)});
     }

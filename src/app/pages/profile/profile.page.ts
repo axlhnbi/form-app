@@ -204,6 +204,25 @@ export class ProfilePage implements OnInit{
         updateUserNameModal.present();
     }
 
+    async updateUserPassword(){
+        const updateUserPasswordModal = await this.modalCtrl.create({
+            component: PopupInputComponent,
+            cssClass: 'fullscreen-modal',
+            componentProps: {
+                type: 'userPass',
+                user: this.user,
+            }
+        });
+
+        updateUserPasswordModal.onDidDismiss().then(data => {
+            if(data && data.data && data.data.success){
+                this.getUserProfile();
+            }
+        });
+
+        updateUserPasswordModal.present();
+    }
+
     async onSelectHeaderImage(){
         const image = await this.utility.getPicture();
         if(image){
