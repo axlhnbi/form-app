@@ -1,6 +1,6 @@
 <ion-header class="ion-no-border" *ngIf="type && type == 'form'">
     <ion-toolbar>
-        <ion-title>{{ form && form.id ? 'Edit Formulir' :'Buat Formulir Baru' }}</ion-title>
+        <ion-title>{{ form && form.id ? ( 'POPUP_INPUT.edit_form' | translate ) : ( 'POPUP_INPUT.create_new_form' | translate ) }}</ion-title>
         <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
             <ion-icon name="close"></ion-icon>
         </ion-button>
@@ -8,15 +8,15 @@
 </ion-header>
 <ion-header class="ion-no-border" *ngIf="type && type == 'question'">
     <ion-toolbar>
-        <ion-title>{{ form && form.id ? 'Edit Pertanyaan' :'Buat Pertanyaan Baru' }}</ion-title>
+        <ion-title>{{ form && form.id ? ( 'POPUP_INPUT.edit_question' | translate ) : ( 'QUESTION.create_new_question' | translate ) }}</ion-title>
         <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
             <ion-icon name="close"></ion-icon>
         </ion-button>
     </ion-toolbar>
 </ion-header>
-<ion-header class="ion-no-border" *ngIf="type && type == 'userName' || 'userPass'">
+<ion-header class="ion-no-border" *ngIf="type && type === 'userName' || type === 'userPass'">
     <ion-toolbar>
-        <ion-title>{{ type === 'userName' ? 'Ubah Nama User' : 'Ubah Kata Sandi' }}</ion-title>
+        <ion-title>{{ type === 'userName' ? ( 'POPUP_INPUT.change_username' | translate ) : ( 'PROFILE.change_password' | translate  ) }}</ion-title>
         <ion-button slot="end" fill="clear" (click)="modalCtrl.dismiss()">
             <ion-icon name="close"></ion-icon>
         </ion-button>
@@ -24,48 +24,48 @@
 </ion-header>
 <ion-content>
     <div class="pd-16" *ngIf="type && type == 'form'">
-        <ion-text color="danger" *ngIf="isHasResponse">Form sudah memiliki respon jadi tidak dapat diedit.</ion-text>
+        <ion-text color="danger" *ngIf="isHasResponse">{{ 'POPUP_INPUT.the_form_already_has_responses_info' | translate }}</ion-text>
         <ion-list>
              <ion-item>
                  <ion-input labelPlacement="floating" [(ngModel)]="formData.title">
                      <ion-label slot="label" color="dark">
-                         Judul Form <ion-text color="danger">*</ion-text>
+                         {{ 'FORM.form_title' | translate }} <ion-text color="danger">*</ion-text>
                      </ion-label>
                  </ion-input>
              </ion-item>
               <ion-item>
                  <ion-input labelPlacement="floating" [(ngModel)]="formData.subtitle">
                      <ion-label slot="label" color="dark">
-                         Subjudul Form <ion-text color="danger">*</ion-text>
+                         {{ 'FORM.form_subheading' | translate }} <ion-text color="danger">*</ion-text>
                      </ion-label>
                  </ion-input>
              </ion-item>
              <ion-item>
                  <ion-textarea labelPlacement="floating" [(ngModel)]="formData.description">
                      <ion-label slot="label" color="dark">
-                         Deskripsi <ion-text color="danger">*</ion-text>
+                         {{ 'FORM.description' | translate }} <ion-text color="danger">*</ion-text>
                      </ion-label>
                  </ion-textarea>
              </ion-item>
              <ion-item>
                 <ion-select labelPlacement="floating" [(ngModel)]="formData.is_active">
                     <ion-label slot="label" color="dark">
-                        Status <ion-text color="danger">*</ion-text>
+                        {{ 'FORM.status' | translate }} <ion-text color="danger">*</ion-text>
                     </ion-label>
-                    <ion-select-option [value]="true">Aktif</ion-select-option>
-                    <ion-select-option [value]="false">Tidak Aktif</ion-select-option>
+                    <ion-select-option [value]="true">{{ 'FORM.active' | translate }}</ion-select-option>
+                    <ion-select-option [value]="false">{{ 'FORM.inactive' | translate }}</ion-select-option>
                 </ion-select>
              </ion-item>
              <ion-item>
                  <div class="pdt-16">
-                    <div>Gambar Banner</div>
+                    <div>{{ 'FORM.banner_image' | translate }}</div>
                     <div>
                         <ion-segment [(ngModel)]="inputBannerImgType" (ionChange)="clearImgUrlValue()">
                            <ion-segment-button value="upload" class="txt-capitalize">
-                               <ion-label>Upload</ion-label>
+                               <ion-label>{{ 'FORM.upload' |translate }}</ion-label>
                            </ion-segment-button>
                            <ion-segment-button value="url" class="txt-capitalize">
-                               <ion-label>Paste Url</ion-label>
+                               <ion-label>{{ 'FORM.paste_url' |translate }}</ion-label>
                            </ion-segment-button>
                        </ion-segment>
                     </div>
@@ -92,50 +92,50 @@
         </ion-list>
     </div>
     <div class="pd-16" *ngIf="type && type == 'question'">
-        <ion-text color="danger" *ngIf="isHasResponse">Form sudah memiliki respon jadi pertanyaan ini tidak dapat diedit.</ion-text>
+        <ion-text color="danger" *ngIf="isHasResponse">{{ 'POPUP_INPUT.the_form_already_has_responses_so_question_cannot_be_edited_info' | translate }}</ion-text>
         <ion-list>
             <ion-item>
                 <ion-input labelPlacement="floating" [(ngModel)]="questionData.question_text">
                     <ion-label slot="label" color="dark">
-                        Teks Pertanyaan <ion-text color="danger">*</ion-text>
+                        {{ 'POPUP_INPUT.question_text' | translate }} <ion-text color="danger">*</ion-text>
                     </ion-label>
                 </ion-input>
             </ion-item>
             <ion-item>
                 <ion-select labelPlacement="floating" [(ngModel)]="questionData.question_type" (ionChange)="resetQuestionOption()">
                     <ion-label slot="label" color="dark">
-                        Tipe Pertanyaan <ion-text color="danger">*</ion-text>
+                        {{ 'QUESTION.question_type' | translate }}  <ion-text color="danger">*</ion-text>
                     </ion-label>
-                    <ion-select-option value="text">Teks</ion-select-option>
-                    <ion-select-option value="number">Angka</ion-select-option>
-                    <ion-select-option value="radio">Pilihan</ion-select-option>
-                    <ion-select-option value="checkbox">Centang</ion-select-option>
-                    <ion-select-option value="date">Tanggal</ion-select-option>
+                    <ion-select-option value="text">{{ 'QUESTION.text' | translate }}</ion-select-option>
+                    <ion-select-option value="number">{{ 'QUESTION.number' | translate }}</ion-select-option>
+                    <ion-select-option value="radio">{{ 'QUESTION.choices' | translate }}</ion-select-option>
+                    <ion-select-option value="checkbox">{{ 'QUESTION.checkbox' | translate }}</ion-select-option>
+                    <ion-select-option value="date">{{ 'QUESTION.date' | translate }}</ion-select-option>
                 </ion-select>
              </ion-item>
              <ion-item>
                 <ion-input labelPlacement="floating" [(ngModel)]="questionData.table_label">
                     <ion-label slot="label" color="dark">
-                        Label Tabel <ion-text color="danger">*</ion-text>
+                        {{ 'POPUP_INPUT.table_labels' | translate }} <ion-text color="danger">*</ion-text>
                     </ion-label>
                 </ion-input>
              </ion-item>
               <ion-item>
                 <ion-select labelPlacement="floating" [(ngModel)]="questionData.is_required">
                     <ion-label slot="label" color="dark">
-                        Wajib Diisi <ion-text color="danger">*</ion-text>
+                        {{ 'QUESTION.required' | translate }} <ion-text color="danger">*</ion-text>
                     </ion-label>
-                    <ion-select-option [value]="true">Wajib</ion-select-option>
-                    <ion-select-option [value]="false">Tidak Wajib</ion-select-option>
+                    <ion-select-option [value]="true">{{ 'QUESTION.required_only' | translate }}</ion-select-option>
+                    <ion-select-option [value]="false">{{ 'QUESTION.not_required' | translate }}</ion-select-option>
                 </ion-select>
              </ion-item>
              <ion-item *ngIf="questionData.question_type === 'radio' || questionData.question_type === 'checkbox'">
                 <div class="w-100">
                     <div class="flex align-items-center justify-sp-between" [ngClass]="answer_option.length >= 1 ? 'mgb-16' : ''">
-                        <div class="mgr-16">Pilihan Jawaban <ion-text color="danger">*</ion-text></div>
+                        <div class="mgr-16">{{ 'QUESTION.answer_choices' | translate }} <ion-text color="danger">*</ion-text></div>
                         <ion-button class="txt-capitalize" (click)="addQuestionOption()">
                            <ion-icon slot="start" name="add"></ion-icon>
-                           <ion-label>Tambah Pilihan</ion-label>
+                           <ion-label>{{ 'QUESTION.add_choice' | translate }}</ion-label>
                         </ion-button>
                     </div>
                     <div>
@@ -181,26 +181,26 @@
         <div *ngIf="type === 'userName'">
             <div class="w-100 fs-20 txt-capitalize flex align-items-center justify-center">
                 <div class="w-80 border-primary brda-8 flex">
-                    <ion-input #inputname [(ngModel)]="userName" placeholder="Nama Baru.." class="txt-center"  mode="ios"></ion-input>
+                    <ion-input #inputname [(ngModel)]="userName" [placeholder]="'POPUP_INPUT.new_name' | translate" class="txt-center"  mode="ios"></ion-input>
                 </div>
             </div>
         </div>
         <div *ngIf="type === 'userPass'">
             <div class="w-100 txt-capitalize flex flex-vertical align-items-center justify-center">
                 <div class="w-80 border-primary brda-8 flex mgb-16 pdl-16">
-                    <ion-input [(ngModel)]="userOldPass" placeholder="Kata Sandi Lama.." mode="ios" [type]="isShowOldPass ? 'text' : 'password'"></ion-input>
+                    <ion-input [(ngModel)]="userOldPass" [placeholder]="'POPUP_INPUT.old_password' | translate" mode="ios" [type]="isShowOldPass ? 'text' : 'password'"></ion-input>
                     <ion-button fill="clear" slot="icon-only" (click)="handleShowPass()">
                         <ion-icon [name]="isShowOldPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
                     </ion-button>
                 </div>
                 <div class="w-80 border-primary brda-8 flex mgb-16 pdl-16">
-                    <ion-input [(ngModel)]="userNewPass" placeholder="Kata Sandi Baru.." mode="ios" [type]="isShowNewPass ? 'text' : 'password'"></ion-input>
+                    <ion-input [(ngModel)]="userNewPass" [placeholder]="'POPUP_INPUT.new_password' | translate" mode="ios" [type]="isShowNewPass ? 'text' : 'password'"></ion-input>
                     <ion-button fill="clear" slot="icon-only" (click)="handleShowPass('new')">
                         <ion-icon [name]="isShowNewPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
                     </ion-button>
                 </div>
                   <div class="w-80 border-primary brda-8 flex pdl-16">
-                    <ion-input [(ngModel)]="userNewPassConfirm" placeholder="Konfirmasi Kata Sandi Baru.." mode="ios" [type]="isShowCnewPass ? 'text' : 'password'"></ion-input>
+                    <ion-input [(ngModel)]="userNewPassConfirm" [placeholder]="'POPUP_INPUT.confirm_new_password' | translate" mode="ios" [type]="isShowCnewPass ? 'text' : 'password'"></ion-input>
                     <ion-button fill="clear" slot="icon-only" (click)="handleShowPass('cnew')">
                         <ion-icon [name]="isShowCnewPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
                     </ion-button>
@@ -212,28 +212,28 @@
 <ion-footer class="ion-no-border" *ngIf="type && type == 'form'">
     <ion-toolbar class="pd-16">
         <ion-button class="txt-capitalize" expand="block" [disabled]="!formData.title || !formData.subtitle || !formData.description || isHasResponse ? true : false" (click)="onSubmitForm()">
-            <ion-icon name="save" slot="start"></ion-icon> Simpan
+            <ion-icon name="save" slot="start"></ion-icon> {{ 'SAVE' | translate }}
         </ion-button>
     </ion-toolbar>
 </ion-footer>
 <ion-footer class="ion-no-border" *ngIf="type && type == 'question'">
     <ion-toolbar class="pd-16">
         <ion-button class="txt-capitalize" expand="block" [disabled]="!questionData.question_text || !questionData.question_type || !questionData.table_label || ((questionData.question_type === 'radio' || questionData.question_type === 'checkbox') && answer_option.length <= 0) || isHasResponse ? true : false" (click)="onSubmitQuestion()">
-            <ion-icon name="save" slot="start"></ion-icon> Simpan
+            <ion-icon name="save" slot="start"></ion-icon> {{ 'SAVE' | translate }}
         </ion-button>
     </ion-toolbar>
 </ion-footer>
 <ion-footer class="ion-no-border" *ngIf="type && type == 'userName'">
     <ion-toolbar class="pd-16">
         <ion-button class="txt-capitalize" expand="block" [disabled]="!userName ? true : false" (click)="onSubmitChangeUserName()">
-            <ion-icon name="save" slot="start"></ion-icon> Simpan
+            <ion-icon name="save" slot="start"></ion-icon> {{ 'SAVE' | translate }}
         </ion-button>
     </ion-toolbar>
 </ion-footer>
 <ion-footer class="ion-no-border" *ngIf="type && type == 'userPass'">
     <ion-toolbar class="pd-16">
         <ion-button class="txt-capitalize" expand="block" [disabled]="!userOldPass || !userNewPass || !userNewPassConfirm || userNewPass !== userNewPassConfirm ? true : false" (click)="onSubmitChangePass()">
-            <ion-icon name="save" slot="start"></ion-icon> Simpan
+            <ion-icon name="save" slot="start"></ion-icon> {{ 'SAVE' | translate }}
         </ion-button>
     </ion-toolbar>
 </ion-footer>

@@ -7,12 +7,15 @@ import { ResponsesPageRoutingModule } from './responses-routing.module';
 
 import { ResponsesPage } from './responses.page';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         IonicModule,
-        ResponsesPageRoutingModule
+        ResponsesPageRoutingModule,
+        TranslateModule
     ],
     declarations: [ResponsesPage]
 })

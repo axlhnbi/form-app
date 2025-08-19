@@ -8,6 +8,8 @@ import { QuestionsPageRoutingModule } from './questions-routing.module';
 
 import { QuestionsPage } from './questions.page';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 
 @NgModule({
     imports: [
@@ -15,7 +17,8 @@ import { QuestionsPage } from './questions.page';
         FormsModule,
         IonicModule,
         QuestionsPageRoutingModule,
-        DragDropModule
+        DragDropModule,
+        TranslateModule
     ],
     declarations: [QuestionsPage]
 })

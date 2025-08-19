@@ -7,12 +7,15 @@ import { ShowInputResponPageRoutingModule } from './show-input-respon-routing.mo
 
 import { ShowInputRespon } from './show-input-respon.page';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         IonicModule,
-        ShowInputResponPageRoutingModule
+        ShowInputResponPageRoutingModule,
+        TranslateModule
     ],
     declarations: [ShowInputRespon]
 })

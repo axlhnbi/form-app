@@ -7,12 +7,15 @@ import { FormDetailPageRoutingModule } from './form-detail-routing.module';
 
 import { FormDetailPage } from './form-detail.page';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         IonicModule,
-        FormDetailPageRoutingModule
+        FormDetailPageRoutingModule,
+        TranslateModule
     ],
     declarations: [FormDetailPage]
 })

@@ -1,10 +1,13 @@
 <ion-app>
   <ion-header class="ion-no-border" *ngIf="isAuthenticated">
     <ion-toolbar>
-      <ion-button slot="start" fill="clear" color="light">
+      <ion-button slot="start" fill="clear" color="light" (click)="openHomeScreen()">
         <ion-img src="../assets/img/logo.png" class="logo"></ion-img>
       </ion-button>
       <ion-title>Form Input Data</ion-title>
+         <ion-button slot="end" fill="clear">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </ion-button>
     </ion-toolbar>
   </ion-header>
   <div class="side-menu" *ngIf="!isMobile && isAuthenticated">
@@ -18,7 +21,7 @@
     </ion-list>
     <ion-item lines="none" button (click)="confirmLogout()" *ngIf="isAuthenticated" class="logout-btn">
       <ion-icon name="log-out" slot="start"></ion-icon>
-      <ion-label>Keluar</ion-label>
+      <ion-label>{{ 'PROFILE.logout' | translate}}</ion-label>
     </ion-item>
   </div>
   <ion-router-outlet [ngClass]="isAuthenticated? 'main-content' : 'main-content-not-login'"></ion-router-outlet>

@@ -5,6 +5,7 @@ import { ApiService } from '../../services/api.service';
 import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
 import { UtilityService } from 'src/app/services/utility.service';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-questions',
@@ -25,6 +26,7 @@ export class QuestionsPage implements OnInit {
     private alertCtrl: AlertController,
     private modalCtrl: ModalController,
     private actionSheetCtrl: ActionSheetController,
+    public translateSer: TranslateService,
     public utility: UtilityService,
   ) {
     this.checkScreenSize();
@@ -52,7 +54,7 @@ export class QuestionsPage implements OnInit {
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger');
+        this.utility.showToast('bottom', this.translateSer.instant('FORM.failed_to_load_form'), 'danger');
       }
     );
   }
@@ -64,31 +66,31 @@ export class QuestionsPage implements OnInit {
         if (this.questions && this.questions.length <= 0) {
           const alert = await this.alertCtrl.create({
             header: 'Info',
-            message: 'Data pertanyaan belum ada, silahkan tambahkan pertanyaan baru untuk form ini.'
+            message: this.translateSer.instant('QUESTION.there_is_no_question_yet_info')
           });
           alert.present();
         }
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom', 'Gagal memuat pertanyaan.', 'danger');
+        this.utility.showToast('bottom', this.translateSer.instant('QUESTION.failed_to_load_question'), 'danger');
       }
     );
   }
 
   async actionForMobile(question: any) {
     const actionSheet = await this.actionSheetCtrl.create({
-      header: 'Pilih Opsi',
+      header: this.translateSer.instant('SELECT_OPTION'),
       mode: 'ios',
       buttons: [
         {
-          text: 'Edit',
+          text: this.translateSer.instant('EDIT'),
           handler: () => {
             this.editQuestion(question);
           }
         },
         {
-          text: 'Hapus',
+          text: this.translateSer.instant('DELETE'),
           handler: () => {
             this.deleteQuestion(question.id);
           }
@@ -144,24 +146,24 @@ export class QuestionsPage implements OnInit {
         if (question.question_type !== 'text') {
           this.router.navigate([`/options/${id}`]);
         } else {
-          this.utility.showToast('bottom', 'Pertanyaan teks tidak memiliki opsi.', 'primary');
+          this.utility.showToast('bottom', this.translateSer.instant('QUESTION.question_have_no_option'), 'primary');
         }
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom', 'Gagal memuat pertanyaan.', 'danger')
+        this.utility.showToast('bottom', this.translateSer.instant('QUESTION.failed_to_load_question'), 'danger')
       }
     );
   }
 
   async deleteQuestion(id: number) {
     const alert = await this.alertCtrl.create({
-      header: 'Konfirmasi Hapus',
-      message: 'Yakin ingin menghapus pertanyaan ini?',
+      header: this.translateSer.instant('FORM.delete_confirmation'),
+      message: this.translateSer.instant('QUESTION.delete_conf_question'),
       cssClass: 'alert',
       buttons: [
         {
-          text: 'Hapus',
+          text: this.translateSer.instant('DELETE'),
           handler: async () => {
             await this.utility.showLoader(true);
             this.apiService.deleteQuestion(id).subscribe(
@@ -180,13 +182,13 @@ export class QuestionsPage implements OnInit {
                   () => {
                     this.loadQuestions();
                     this.utility.dismissLoader();
-                    this.utility.showToast('bottom', 'Pertanyaan dihapus.', 'success');
+                    this.utility.showToast('bottom', this.translateSer.instant('QUESTION.question_deleted'), 'success');
                   },
                   (e) => {
                     this.utility.handleErrorApiRes(e);
                     this.loadQuestions();
                     this.utility.dismissLoader();
-                    this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
+                    this.utility.showToast('bottom', this.translateSer.instant('QUESTION.failed_to_update_question_order'), 'danger');
                   }
                 );
               },
@@ -194,19 +196,19 @@ export class QuestionsPage implements OnInit {
                 await this.utility.dismissLoader();
                 if(e.status === 502){
                     const alert = await this.alertCtrl.create({
-                    header: 'Gagal menghapus pertanyaan',
+                    header: this.translateSer.instant('QUESTION.failed_to_delete_question'),
                     message: e.error.error
                   });
                   await alert.present();
                 }else{
                   this.utility.handleErrorApiRes(e);
-                  this.utility.showToast('bottom', 'Gagal menghapus pertanyaan.', 'danger');
+                  this.utility.showToast('bottom', this.translateSer.instant('QUESTION.failed_to_delete_question'), 'danger');
                 }
               }
             );
           }
         },
-        { text: 'Batal', role: 'cancel' }
+        { text: this.translateSer.instant('CANCEL'), role: 'cancel' }
       ]
     });
     await alert.present();
@@ -240,7 +242,7 @@ export class QuestionsPage implements OnInit {
       (e) => {
         this.utility.handleErrorApiRes(e);
         this.questions = beforeList;
-        this.utility.showToast('bottom', 'Gagal memperbarui urutan pertanyaan.', 'danger');
+        this.utility.showToast('bottom', this.translateSer.instant('QUESTION.failed_to_update_question_order'), 'danger');
       }
     );
   }

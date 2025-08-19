@@ -5,6 +5,7 @@ import { ApiService } from '../../services/api.service';
 import * as XLSX from 'xlsx';
 import * as FileSaver from 'file-saver';
 import { UtilityService } from 'src/app/services/utility.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-responses',
@@ -27,6 +28,7 @@ export class ResponsesPage implements OnInit {
     private apiService: ApiService,
     private navCtrl: NavController,
     private alertCtrl: AlertController,
+    public translateServ: TranslateService,
     public utility: UtilityService
   ) {
     this.formId = this.route.snapshot.paramMap.get('formId')?.toString();
@@ -63,7 +65,7 @@ export class ResponsesPage implements OnInit {
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom','Gagal memuat respons.', 'danger');
+        this.utility.showToast('bottom', this.translateServ.instant('RESPONSES.failed_to_load_response'), 'danger');
       }
     );
   }
@@ -77,7 +79,7 @@ export class ResponsesPage implements OnInit {
       },
       (e) => {
         this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom','Gagal memuat respons.', 'danger');
+        this.utility.showToast('bottom', this.translateServ.instant('RESPONSES.failed_to_load_response'), 'danger');
       }
     );
   }
@@ -107,7 +109,7 @@ export class ResponsesPage implements OnInit {
     this.navCtrl.navigateForward('show-input-respon',
     {
       queryParams: {
-        title: `Respon #${i+1}`,
+        title: `${this.translateServ.instant('TABS.response')} #${i+1}`,
         form_id: this.formId,
         response_id: this.screen === 'list' ? response.id : response.respon_id,
         screen: this.screen,
@@ -127,12 +129,12 @@ export class ResponsesPage implements OnInit {
 
   async deleteResponse(response_id: number){
     const alert = await this.alertCtrl.create({
-      header: 'Konfirmasi Hapus',
-      message: 'Yakin ingin menghapus data ini?',
+      header: this.translateServ.instant('delete_confirmation'),
+      message: this.translateServ.instant('RESPONSES.delete_conf_question'),
       cssClass: 'alert',
       buttons: [
         {
-          text: 'Hapus',
+          text: this.translateServ.instant('DELETE'),
           handler: () => {
             this.utility.showLoader(true);
             this.apiService.deleteAnswer(response_id).subscribe(
@@ -143,12 +145,12 @@ export class ResponsesPage implements OnInit {
               (e) => {
                 this.utility.dismissLoader();
                 this.utility.handleErrorApiRes(e);
-                this.utility.showToast('bottom', 'Gagal menghapus data respon ini.', 'danger');
+                this.utility.showToast('bottom', this.translateServ.instant('RESPONSES.failed_to_load_response'), 'danger');
               }
             )
           }
         },
-        { text: 'Batal', role: 'cancel' }
+        { text: this.translateServ.instant('CANCEL'), role: 'cancel' }
       ]
     });
     await alert.present();
@@ -156,7 +158,7 @@ export class ResponsesPage implements OnInit {
 
  exportToExcel(): void {
   if (!this.responses || this.responses.length === 0) {
-    this.utility.showToast('bottom', 'Tidak ada data untuk diexport', 'warning');
+    this.utility.showToast('bottom', this.translateServ.instant('RESPONSES.no_date_to_export'), 'warning');
     return;
   }
 

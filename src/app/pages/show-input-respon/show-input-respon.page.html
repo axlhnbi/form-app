@@ -34,10 +34,10 @@
       <ion-row>
         <ion-col sizeLg="6" sizeMd="6" sizeSm="6" size="12">
           <ion-card-subtitle class="txt-capitalize mgb-8">{{ data.subtitle }}</ion-card-subtitle>
-          <div class="txt-capitalize mgb-8 fs-12">Dibuat Oleh: {{ data.created_by }}</div>
+          <div class="txt-capitalize mgb-8 fs-12">{{ 'SHOW_INPUT.created_by' | translate }}: {{ data.created_by }}</div>
         </ion-col>
         <ion-col class="responsive-right">
-          <ion-text>{{ data.created_at | date:'dd MMMM yyyy HH:mm' }}</ion-text>
+          <ion-text>{{ data.created_at | date:'dd MMMM yyyy HH:mm': undefined: translateServ.currentLang }}</ion-text>
         </ion-col>
       </ion-row>
     </ion-card-header>
@@ -82,7 +82,7 @@
       <ion-col sizeLg="4" sizeMd="4" sizeSm="4" size="12" pushLg="8" pushMd="8" pushSm="8" push="0">
         <ion-button class="txt-capitalize" shape="round" expand="block" [disabled]="isDisabled" (click)="updateAnswer()">
           <ion-icon name="save-outline" class="mgr-16"></ion-icon>
-          Simpan
+          {{ 'SAVE' | translate }}
         </ion-button>
       </ion-col>
     </ion-row>

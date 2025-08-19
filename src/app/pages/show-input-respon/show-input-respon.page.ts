@@ -3,6 +3,7 @@ import { ApiService } from "src/app/services/api.service";
 import { UtilityService } from "src/app/services/utility.service";
 import { ActivatedRoute } from '@angular/router';
 import { AlertController, NavController } from '@ionic/angular';
+import { TranslateService } from "@ngx-translate/core";
 
  @Component({
     selector: 'app-show-input-respon',
@@ -24,6 +25,7 @@ import { AlertController, NavController } from '@ionic/angular';
       private route: ActivatedRoute,
       private alertCtrl: AlertController,
       private navCtrl: NavController,
+      public translateServ: TranslateService,
       public utility: UtilityService
    ) {
       this.title = this.route.snapshot.queryParamMap.get('title')?.toString();

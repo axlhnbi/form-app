@@ -10,8 +10,8 @@
         <ion-icon name="create-outline" slot="icon-only"></ion-icon>
       </ion-button>
       <div class="tooltip" *ngIf="isShowOptionForCoverImage">
-        <ion-button fill="clear" class="tooltip-button" (click)="onSelectHeaderImage()">{{ user.header_img ? 'Ganti Gambar' : 'Upload Gambar' }}</ion-button>
-        <ion-button *ngIf="user.header_img" fill="clear" class="tooltip-button" (click)="deleteImageConfirm('cover')">Hapus</ion-button>
+        <ion-button fill="clear" class="tooltip-button" (click)="onSelectHeaderImage()">{{ user.header_img ? ( 'PROFILE.replace_image' | translate ) : ( 'PROFILE.upload_image' | translate ) }}</ion-button>
+        <ion-button *ngIf="user.header_img" fill="clear" class="tooltip-button" (click)="deleteImageConfirm('cover')">{{ 'DELETE' | translate}}</ion-button>
       </div>
     </div>
     <div class="profile-header" *ngIf="user">
@@ -25,8 +25,8 @@
           <ion-icon name="camera-outline" slot="icon-only"></ion-icon>
         </ion-button>
         <div class="tooltip tooltip-top-80-px" *ngIf="isShowOptionForProfileImage">
-          <ion-button fill="clear" class="tooltip-button" (click)="onSelectProfileImage()">{{ user.profile_img ? 'Ganti Gambar' : 'Upload Gambar' }}</ion-button>
-          <ion-button *ngIf="user.profile_img" fill="clear" class="tooltip-button" (click)="deleteImageConfirm('profile')">Hapus</ion-button>
+          <ion-button fill="clear" class="tooltip-button" (click)="onSelectProfileImage()">{{ user.profile_img ? ( 'PROFILE.replace_image' | translate ) : ( 'PROFILE.upload_image' | translate ) }}</ion-button>
+          <ion-button *ngIf="user.profile_img" fill="clear" class="tooltip-button" (click)="deleteImageConfirm('profile')">{{ 'DELETE' | translate }}</ion-button>
         </div>
       </div>
       <h1 class="profile-name txt-capitalize">{{ user.name }}</h1>
@@ -44,15 +44,19 @@
     <div *ngIf="user">
       <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" (click)="updateUserName()">
         <ion-icon name="person" slot="start"></ion-icon>
-        Ubah Nama 
+        {{ 'PROFILE.change_name' | translate }} 
       </ion-button>
-       <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" (click)="updateUserPassword()">
+      <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" (click)="openLanguagePopover($event)">
+        <ion-icon name="language" slot="start"></ion-icon>
+        {{ 'PROFILE.change_language' | translate }}
+      </ion-button>
+      <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" (click)="updateUserPassword()">
         <ion-icon name="key" slot="start"></ion-icon>
-        Ubah Kata Sandi
+        {{ 'PROFILE.change_password' | translate }}
       </ion-button>
       <ion-button expand="block" color="primary" fill="outline" class="edit-button txt-capitalize" *ngIf="!isDesktop" (click)="confirmLogout()">
         <ion-icon name="log-out" slot="start"></ion-icon>
-        Keluar
+        {{ 'PROFILE.logout' | translate }}
       </ion-button>
     </div>
   </div>

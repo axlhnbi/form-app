@@ -10,7 +10,7 @@
 <div class="pdl-16 pdt-16 bg-gray" *ngIf="isDesktop && responses && responses.length > 0">
   <ion-button  class="txt-capitalize mgr-16" (click)="changeScreenView()">
     <ion-icon [name]="screen === 'list' ? 'grid-outline' : 'list-outline'" class="mgr-8"></ion-icon>
-    {{screen === 'list' ? 'Tampilkan Dalam Bentuk Tabel' : 'Tampilkan Dalam Bentuk List'}}
+    {{screen === 'list' ? ( 'RESPONSES.display_in_tabular_form' | translate ) : ( 'RESPONSES.display_in_list_form' | translate ) }}
   </ion-button>
   <ion-button  class="txt-capitalize" *ngIf="screen === 'table'" (click)="exportToExcel()">
     <ion-icon name="download-outline" class="mgr-8"></ion-icon>
@@ -37,8 +37,8 @@
        <ion-icon aria-hidden="true" name="document-text-outline" slot="start"></ion-icon>
        <ion-icon aria-hidden="true" name="chevron-forward-outline" slot="end"></ion-icon>
       <ion-label>
-        <h2>Respon #{{ i+1 }}</h2>
-        <p>Waktu Dikirim: {{ response.submitted_at | date:'dd MMMM yyyy HH:mm' }}</p>
+        <h2>{{ 'TABS.response' | translate }} #{{ i+1 }}</h2>
+        <p>{{ 'RESPONSES.time_sent' | translate }}: {{ response.submitted_at | date:'dd MMMM yyyy HH:mm': undefined: translateServ.currentLang }}</p>
       </ion-label>
     </ion-item>
   </ion-list>
@@ -57,9 +57,9 @@
         <ion-card (click)="openShowInputRespon(response, i)">
           <ion-card-header>
             <ion-card-title>
-              Respon #{{i+1}}
+              {{ 'TABS.response' | translate }} #{{i+1}}
             </ion-card-title>
-            <ion-card-subtitle>{{ response.submitted_at | date:'dd MMMM yyyy HH:mm' }}</ion-card-subtitle>
+            <ion-card-subtitle>{{ response.submitted_at | date:'dd MMMM yyyy HH:mm': undefined: translateServ.currentLang }}</ion-card-subtitle>
           </ion-card-header>
           <ion-card-content>
             <div class="card-content-container">
@@ -90,7 +90,7 @@
   <ion-grid class="response-table">
     <ion-row class="table-header">
       <ion-col size="1">No</ion-col>
-      <ion-col size="2" sizeSm="1.5">Action</ion-col>
+      <ion-col size="2" sizeSm="1.5">{{ 'ACTION' | translate }}</ion-col>
       <ion-col *ngFor="let item of filteredResponses[0]?.answer">
         {{ item.tabel_label }}
       </ion-col>
@@ -107,7 +107,7 @@
       </ion-col>
       <ion-col *ngFor="let item of answers.answer">
         <span *ngIf="isValidDate(item.answer_text); else notDate">
-          {{ item.answer_text | date:'dd MMMM yyyy' }}
+          {{ item.answer_text | date:'dd MMMM yyyy': undefined: translateServ.currentLang }}
         </span>
         <ng-template #notDate>
           <span *ngIf="item.question_type !== 'checkbox'">{{ item.answer_text || '-' }}</span>
@@ -135,6 +135,6 @@
     </ion-fab-button>
   </ion-fab>
   <div class="empty-message" *ngIf=" filteredResponses && filteredResponses.length <= 0">
-      Data tidak ditemukan
+      {{ 'RESPONSES.data_not_found' | translate }}
   </div>
 </ion-content>

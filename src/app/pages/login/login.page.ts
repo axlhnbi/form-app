@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { NavController } from '@ionic/angular';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
@@ -17,8 +18,9 @@ export class LoginPage {
 
   constructor(
     private authService: AuthService,
-    public utility: UtilityService,
-    private navCtrl: NavController
+    private navCtrl: NavController,
+    private translateServ: TranslateService,
+    public utility: UtilityService
   ) {}
 
   ngOnInit(){
@@ -40,7 +42,7 @@ export class LoginPage {
       }
     } catch (error: any) {
       this.utility.dismissLoader();
-      const message = error.error?.error || 'Login gagal. Periksa email dan kata sandi.';
+      const message = error.error?.error || this.translateServ.instant('LOGIN.login_filed_toast');
       this.utility.showToast('bottom', message, 'danger');
     }
   }

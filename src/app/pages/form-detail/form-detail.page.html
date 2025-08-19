@@ -1,7 +1,7 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/forms"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
     </ion-buttons>
     <ion-title>{{ form?.title }}</ion-title>
   </ion-toolbar>
@@ -35,7 +35,7 @@
           <ion-card-subtitle class="txt-capitalize mgb-8">{{ form.subtitle }}</ion-card-subtitle>
         </ion-col>
         <ion-col class="responsive-right">
-          <ion-text>{{ form.created_at | date:'dd MMMM yyyy HH:mm' }}</ion-text>
+          <ion-text>{{ form.created_at | date:'dd MMMM yyyy HH:mm': undefined: translateServ.currentLang }}</ion-text>
         </ion-col>
       </ion-row>
     </ion-card-header>
@@ -43,8 +43,8 @@
       <p class="description">{{ form.description }}</p>
     </ion-card-content>
     <div class="button-container">
-      <ion-button expand="block" (click)="goToQuestions()" class="action-button">Kelola Pertanyaan</ion-button>
-      <ion-button expand="block" (click)="goToResponses()" class="action-button">Lihat Respons</ion-button>
+      <ion-button expand="block" (click)="goToQuestions()" class="action-button">{{ 'FORM_DETAIL.manage_questions' | translate }}</ion-button>
+      <ion-button expand="block" (click)="goToResponses()" class="action-button">{{ 'FORM_DETAIL.view_response' | translate }}</ion-button>
     </div>
   </ion-card>
 </ion-content>

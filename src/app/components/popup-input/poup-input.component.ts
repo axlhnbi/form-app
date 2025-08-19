@@ -5,13 +5,15 @@ import { FormsModule } from '@angular/forms';
 import { UtilityService } from 'src/app/services/utility.service';
 import { Clipboard } from '@capacitor/clipboard';
 import { ApiService } from 'src/app/services/api.service';
+import { TranslateModule } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-popup-input',
     templateUrl: './popup-input.component.html',
     styleUrls: ['./popup-input.component.scss'],
     standalone: true,
-    imports: [CommonModule, IonicModule, FormsModule]
+    imports: [CommonModule, IonicModule, FormsModule, TranslateModule]
 })
 export class PopupInputComponent implements OnInit {
     @ViewChild (IonContent, {static:true}) ionContent: IonContent | undefined
@@ -58,8 +60,9 @@ export class PopupInputComponent implements OnInit {
     constructor(
         private apiService: ApiService,
         public modalCtrl: ModalController,
+        private alertCtrl: AlertController,
+        private translateServ: TranslateService,
         public utility: UtilityService,
-        private alertCtrl: AlertController
     ) {}
 
     ngOnInit() {
@@ -95,11 +98,11 @@ export class PopupInputComponent implements OnInit {
                     this.formData.banner_url = image;
                     this.fileImage = await this.utility.convertBase64ToFile(image);
                 } catch (error) {
-                    this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
+                    this.utility.showToast('bottom', this.translateServ.instant('PROFILE.failed_to_process_image'), 'danger');
                     this.fileImage = null;
                 }
             } else {
-                this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
+                this.utility.showToast('bottom', this.translateServ.instant('PROFILE.no_images_selected'), 'danger');
             }
         }
     }
@@ -110,7 +113,7 @@ export class PopupInputComponent implements OnInit {
             this.formData.banner_url = value;
             this.fileImage = null;
         } else {
-            this.utility.showToast('bottom', 'Tidak ada URL valid di clipboard.', 'danger');
+            this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.no_valid_url_in_clipboard'), 'danger');
         }
     }
 
@@ -120,7 +123,7 @@ export class PopupInputComponent implements OnInit {
     }
 
     onErrorImageUrl() {
-        this.utility.showToast('bottom', 'URL gambar tidak valid.', 'danger');
+        this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.invalid_image_url'), 'danger');
         this.formData.banner_url = '';
         this.fileImage = null;
         this.isLoadingImage = false;
@@ -149,12 +152,12 @@ export class PopupInputComponent implements OnInit {
                 next: () => {
                     this.utility.dismissLoader();
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Formulir berhasil diupdate.', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.the_form_was_updated_successfully'), 'success');
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal update formulir.';
+                    const message = e?.error?.error || this.translateServ.instant('POPUP_INPUT.failed_to_update_form');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             });
@@ -163,12 +166,12 @@ export class PopupInputComponent implements OnInit {
                 next: () => {
                     this.utility.dismissLoader();
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Formulir berhasil dibuat.', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.form_created_successfully'), 'success');
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal membuat formulir.';
+                    const message = e?.error?.error || this.translateServ.instant('POPUP_INPUT.failed_to_create_form');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             });
@@ -181,25 +184,25 @@ export class PopupInputComponent implements OnInit {
 
     async addQuestionOption(){
         const alert = await this.alertCtrl.create({
-            header: 'Tambah Pilihan Jawaban',
+            header: this.translateServ.instant('POPUP_INPUT.add_answer_choices'),
             cssClass: 'alert',
             inputs: [
                 {
                     name: 'option',
                     type: 'text',
-                    placeholder: 'Maukan Pilihan Jawaban'
+                    placeholder: this.translateServ.instant('POPUP_INPUT.enter_answer_choices')
                 }
             ],
             buttons: [
                 {
-                    text: 'Simpan',
+                    text: this.translateServ.instant('SAVE'),
                     handler: ( data:any )  => {
                         this.answer_option.push( data.option)
                         return true;
                     }
                 },
                 {
-                    text: 'Batal',
+                    text: this.translateServ.instant('CANCEL'),
                     role: 'cancel'
                 }
             ]
@@ -211,26 +214,26 @@ export class PopupInputComponent implements OnInit {
     
     async editQuestionOption(index: number){
            const alert = await this.alertCtrl.create({
-            header: 'Tambah Pilihan Jawaban',
+            header: this.translateServ.instant('POPUP_INPUT.change_answer_choices'),
             cssClass: 'alert',
             inputs: [
                 {
                     name: 'option',
                     type: 'text',
-                    placeholder: 'Maukan Pilihan Jawaban',
+                    placeholder: this.translateServ.instant('POPUP_INPUT.enter_answer_choices'),
                     value: this.answer_option[index]
                 }
             ],
             buttons: [
                 {
-                    text: 'Simpan',
+                    text: this.translateServ.instant('SAVE'),
                     handler: ( data:any )  => {
                         this.answer_option[index] = data.option;
                         return true;
                     }
                 },
                 {
-                    text: 'Batal',
+                    text: this.translateServ.instant('CANCEL'),
                     role: 'cancel'
                 }
             ]
@@ -265,7 +268,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
 
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Update pertanyaan berhasil.', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.question_update_successful'), 'success');
                 },
                 error: (e: any) => {
                     const timeout = setTimeout(() => {
@@ -274,7 +277,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
 
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal buat pertanyaan.';
+                    const message = e?.error?.error || this.translateServ.instant('POPUP_INPUT.failed_to_ask_questions');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             });
@@ -287,7 +290,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
 
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Pertanyaan berhasil ditambahkan.', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.question_added_successfully'), 'success');
                 },
                 error: (e: any) => {
                     const timeout = setTimeout(() => {
@@ -296,7 +299,7 @@ export class PopupInputComponent implements OnInit {
                     }, 4200);
 
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal buat pertanyaan.';
+                    const message = e?.error?.error || this.translateServ.instant('POPUP_INPUT.failed_to_ask_questions');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             });
@@ -315,7 +318,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
 
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Update nama user berhasil', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.username_update_successful'), 'success');
                 },
                 error: (e: any) => {
                     const timeout = setTimeout(() => {
@@ -324,7 +327,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
                     
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal update nama user.';
+                    const message = e?.error?.error || this.translateServ.instant('POPUP_INPUT.failed_to_update_user_name');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             })
@@ -350,7 +353,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
 
                     this.modalCtrl.dismiss({ success: true });
-                    this.utility.showToast('bottom', 'Ubah password berhasil', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.change_password_successfully'), 'success');
                 },
                 error: (e: any) => {
                     const timeout = setTimeout(() => {
@@ -359,7 +362,7 @@ export class PopupInputComponent implements OnInit {
                     }, 400);
                     
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal ubah password';
+                    const message = e?.error?.error || this.translateServ.instant('POPUP_INPUT.failed_to_change_password');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             })
@@ -377,7 +380,7 @@ export class PopupInputComponent implements OnInit {
                 this.isHasResponse = true;
             }else{
                 this.modalCtrl.dismiss();
-                this.utility.showToast('bottom', 'Gagal cek form response', 'danger');
+                this.utility.showToast('bottom', this.translateServ.instant('POPUP_INPUT.failed_to_check_response_on_form'), 'danger');
             }
         }
         )

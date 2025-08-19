@@ -10,7 +10,7 @@
   <div class="pdt-16">
     <ion-button (click)="createForm()" class="txt-capitalize" *ngIf="isDesktop">
       <ion-icon name="add"></ion-icon>
-      Buat Formulir Baru
+      {{ 'POPUP_INPUT.create_new_form' | translate}}
     </ion-button>
   </div>
   <ion-row *ngIf="!forms">
@@ -51,16 +51,16 @@
         </div>
         <ion-card-header (click)="viewForm(form.id)" class="pointer">
           <ion-card-title>{{ form.title }}</ion-card-title>
-          <ion-card-subtitle>{{ form.created_at | date:'mediumDate' }}</ion-card-subtitle>
+          <ion-card-subtitle>{{ form.created_at | date:'mediumDate': undefined: translateServ.currentLang }}</ion-card-subtitle>
         </ion-card-header>
         <ion-card-content (click)="viewForm(form.id)" class="pointer">
           {{ utility.set3Dot(form.description, 50) }}
         </ion-card-content>
         <div class="tooltip" *ngIf="isDesktop && activeFormId === form.id">
-          <ion-button fill="clear" class="tooltip-button" (click)="shareForm(form.id)">Bagikan Form</ion-button>
-          <ion-button fill="clear" (click)="editForm(form)" class="tooltip-button">Edit</ion-button>
-          <ion-button fill="clear" class="tooltip-button" (click)="duplicateForm(form.id)">Duplikat Form</ion-button>
-          <ion-button fill="clear" (click)="deleteForm(form.id)" class="tooltip-button">Hapus</ion-button>
+          <ion-button fill="clear" class="tooltip-button" (click)="shareForm(form.id)">{{ 'FORM.share_form' | translate}}</ion-button>
+          <ion-button fill="clear" (click)="editForm(form)" class="tooltip-button">{{ 'EDIT' | translate}}</ion-button>
+          <ion-button fill="clear" class="tooltip-button" (click)="duplicateForm(form.id)">{{ 'FORM.duplicate_form' | translate}}</ion-button>
+          <ion-button fill="clear" (click)="deleteForm(form.id)" class="tooltip-button">{{ 'DELETE' | translate}}</ion-button>
         </div>
       </ion-card>
     </ion-col>
@@ -71,6 +71,6 @@
     </ion-fab-button>
   </ion-fab>
   <div class="empty-message" *ngIf=" forms && forms.length <= 0">
-      Belum ada data form
+      {{ 'FORM.no_form_data_yet' | translate }}
   </div>
 </ion-content>

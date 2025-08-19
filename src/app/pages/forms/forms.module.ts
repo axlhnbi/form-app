@@ -7,12 +7,15 @@ import { FormsPageRoutingModule } from './forms-routing.module';
 
 import { FormsPage } from './forms.page';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         IonicModule,
-        FormsPageRoutingModule
+        FormsPageRoutingModule,
+        TranslateModule
     ],
     declarations: [FormsPage]
 })

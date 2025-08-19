@@ -1,10 +1,12 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
-import { ActionSheetController, AlertController, ModalController } from '@ionic/angular';
+import { ActionSheetController, AlertController, ModalController, PopoverController } from '@ionic/angular';
 import { AuthService } from 'src/app/services/auth.service';
 import { Router } from '@angular/router';
 import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component';
+import { LanguagePopoverPage } from 'src/app/components/language-popover/language-popover.page';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-profile',
@@ -30,6 +32,8 @@ export class ProfilePage implements OnInit{
         private alertCtrl: AlertController,
         private modalCtrl: ModalController,
         private apiService: ApiService,
+        private popoverCtrl: PopoverController,
+        private translateServ: TranslateService,
         public utility: UtilityService
     ){
         this.checkScreenSize();
@@ -82,7 +86,7 @@ export class ProfilePage implements OnInit{
             const buttons = [
                 
                 {
-                    text: (img === 'cover' && this.user.header_img) || (img === 'profile' && this.user.header_img) ? 'Ganti Gambar' : 'Upload Gambar',
+                    text: (img === 'cover' && this.user.header_img) || (img === 'profile' && this.user.header_img) ? this.translateServ.instant('PROFILE.replace_image') : this.translateServ.instant('PROFILE.upload_image'),
                     handler: () => {
                         if(img === 'cover'){
                             this.onSelectHeaderImage();
@@ -97,7 +101,7 @@ export class ProfilePage implements OnInit{
             if((img === 'cover' && this.user.header_img) || img === 'profile' && this.user.profile_img){
                 buttons.push(
                      {
-                        text: 'Hapus',
+                        text: this.translateServ.instant('DELETE'),
                         handler: () => {
                             this.deleteImageConfirm(img);
                         }
@@ -106,7 +110,7 @@ export class ProfilePage implements OnInit{
             }
 
             const actionSheet = await this.actionCtrl.create({
-                header: 'Pilih Opsi',
+                header: this.translateServ.instant('SELECT_OPTION'),
                 mode: 'ios',
                 buttons: buttons
             });
@@ -144,7 +148,7 @@ export class ProfilePage implements OnInit{
             },
             (e) => {
                 this.utility.handleErrorApiRes(e); 
-                this.utility.showToast('bottom', 'Gagal mendapatkan data user.', 'danger'); 
+                this.utility.showToast('bottom', this.translateServ.instant('PROFILE.failed_to_get_user_data'), 'danger'); 
                 if(event){
                     event.target.complete();
                 } 
@@ -164,7 +168,7 @@ export class ProfilePage implements OnInit{
                 await this.apiService.updateUserImage(this.fileProfileImage).subscribe({
                     next: () => {
                         this.utility.dismissLoader();
-                        this.utility.showToast('bottom', 'Berhasil update user profile.', 'success');
+                        this.utility.showToast('bottom', this.translateServ.instant('PROFILE.successfully_updated_user_data'), 'success');
                         this.fileProfileImage = null;
                     },
                     error: (e: any) => {
@@ -172,17 +176,17 @@ export class ProfilePage implements OnInit{
                         this.user.profile_img = null;
                         this.fileProfileImage = null;
                         this.utility.handleErrorApiRes(e, true);
-                        const message = e?.error?.error || 'Gagal update user profile.';
+                        const message = e?.error?.error || this.translateServ.instant('PROFILE.failed_to_update_user_profile');
                         this.utility.showToast('bottom', message, 'danger');
                     }
                 });
             }catch(error){
                 this.utility.dismissLoader();
-                this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
+                this.utility.showToast('bottom', this.translateServ.instant('PROFILE.failed_to_process_image'), 'danger');
                 this.fileProfileImage = null;
             }
         }else{
-            this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
+            this.utility.showToast('bottom', this.translateServ.instant('PROFILE.no_images_selected'), 'danger');
         }
     }
 
@@ -235,7 +239,7 @@ export class ProfilePage implements OnInit{
                 await this.apiService.updateUserHeaderImage(this.fileHeaderImage).subscribe({
                     next: () => {
                         this.utility.dismissLoader();
-                        this.utility.showToast('bottom', 'Berhasil update user header.', 'success');
+                        this.utility.showToast('bottom', this.translateServ.instant('PROFILE.successfully_updated_the_header_photo'), 'success');
                         this.fileHeaderImage = null;
                     },
                     error: (e: any) => {
@@ -243,28 +247,28 @@ export class ProfilePage implements OnInit{
                         this.user.header_img = null;
                         this.fileHeaderImage = null;
                         this.utility.handleErrorApiRes(e, true);
-                        const message = e?.error?.error || 'Gagal update user header.';
+                        const message = e?.error?.error || this.translateServ.instant('PROFILE.failed_to_update_header_photo');
                         this.utility.showToast('bottom', message, 'danger');
                     }
                 });
             }catch(error){
                 this.utility.dismissLoader();
-                this.utility.showToast('bottom', 'Gagal memproses gambar.', 'danger');
+                this.utility.showToast('bottom', this.translateServ.instant('PROFILE.failed_to_process_image'), 'danger');
                 this.fileHeaderImage = null;
             }
         }else{
-            this.utility.showToast('bottom', 'Tidak ada gambar yang dipilih.', 'danger');
+            this.utility.showToast('bottom', this.translateServ.instant('PROFILE.no_images_selected'), 'danger');
         }
     }
 
     async deleteImageConfirm(img = 'cover'){
         const alert = await this.alertCtrl.create({
-            header: 'Konfirmasi Hapus',
-            message: img === 'cover' ? 'Yakin ingin menghapus foto header?' : 'Yakin ingin menghapus foto profil?',
+            header: this.translateServ.instant('FORM.delete_confirmation'),
+            message: img === 'cover' ? this.translateServ.instant('PROFILE.delete_header_conf_question') : this.translateServ.instant('PROFILE.delete_profil_conf_question'),
             cssClass: 'alert',
             buttons: [
                 {
-                    text: 'Hapus',
+                    text: this.translateServ.instant('DELETE'),
                     handler: () => {
                         if(img === 'cover'){
                             this.onDeleteHeaderImage();
@@ -273,7 +277,7 @@ export class ProfilePage implements OnInit{
                         }
                     }
                 },
-                { text: 'Batal', role: 'cancel' }
+                { text: this.translateServ.instant('CANCEL'), role: 'cancel' }
             ]
         });
         await alert.present();
@@ -285,20 +289,20 @@ export class ProfilePage implements OnInit{
             await this.apiService.deleteUserProfileImage().subscribe({
                 next: () => {
                     this.utility.dismissLoader();
-                    this.utility.showToast('bottom', 'Berhasil hapus foto profil.', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('PROFILE.successfully_deleted_profile_photo'), 'success');
                     this.user.profile_img = null;
                     this.fileProfileImage = null;
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal hapus foto profil.';
+                    const message = e?.error?.error || this.translateServ.instant('PROFILE.failed_to_delete_profile_photo');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             })
         }catch(error){
             this.utility.dismissLoader();
-            this.utility.showToast('bottom', 'Gagal hapus foto profil.', 'danger');
+            this.utility.showToast('bottom', this.translateServ.instant('PROFILE.failed_to_delete_profile_photo'), 'danger');
         }
     }
 
@@ -308,40 +312,49 @@ export class ProfilePage implements OnInit{
             await this.apiService.deleteUserHeaderImage().subscribe({
                 next: () => {
                     this.utility.dismissLoader();
-                    this.utility.showToast('bottom', 'Berhasil hapus foto header.', 'success');
+                    this.utility.showToast('bottom', this.translateServ.instant('PROFILE.successfully_deleted_header_photo'), 'success');
                     this.user.header_img = null;
                     this.fileHeaderImage = null;
                 },
                 error: (e: any) => {
                     this.utility.dismissLoader();
                     this.utility.handleErrorApiRes(e, true);
-                    const message = e?.error?.error || 'Gagal hapus foto header.';
+                    const message = e?.error?.error || this.translateServ.instant('PROFILE.failed_to_delete_header_photo');
                     this.utility.showToast('bottom', message, 'danger');
                 }
             })
         }catch(error){
             this.utility.dismissLoader();
-            this.utility.showToast('bottom', 'Gagal hapus foto header.', 'danger');
+            this.utility.showToast('bottom', this.translateServ.instant('PROFILE.failed_to_delete_header_photo'), 'danger');
         }
     }
 
     async confirmLogout(){
         const alert = await this.alertCtrl.create({
-        header: 'Konfirmasi Keluar',
-        message: 'Yakin ingin keluar?',
+        header: this.translateServ.instant('PROFILE.logout_confirmation'),
+        message: this.translateServ.instant('PROFILE.logout_conf_question'),
         cssClass: 'alert',
         buttons: [
             {
-            text: 'Keluar',
+            text: this.translateServ.instant('PROFILE.logout'),
             handler: () => {
                 this.logout();
             }
             },
-            { text: 'Batal', role: 'cancel' }
+            { text: this.translateServ.instant('CANCEL'), role: 'cancel' }
         ]
         });
 
         alert.present();
+    }
+
+    async openLanguagePopover(ev: any){
+        const popover = await this.popoverCtrl.create({
+          component: LanguagePopoverPage,
+          event: ev
+        });
+    
+        await popover.present();
     }
 
     logout() {

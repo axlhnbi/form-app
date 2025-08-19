@@ -3,14 +3,14 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/forms"></ion-back-button>
     </ion-buttons>
-    <ion-title>Pertanyaan</ion-title>
+    <ion-title>{{ 'QUESTION.question' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <div class="pdl-16 pdt-16 bg-gray" *ngIf="isDesktop">
   <ion-button (click)="createQuestion()" class="txt-capitalize">
     <ion-icon name="add"></ion-icon>
-    Buat Pertanyaan Baru
+    {{ 'QUESTION.create_new_question' | translate }}
   </ion-button>
 </div>
 <ion-content class="ion-padding">
@@ -41,10 +41,10 @@
       <ion-card-subtitle class="txt-capitalize mgb-8">{{ form.subtitle }}</ion-card-subtitle>
     </ion-card-header>
     <div class="pdr-16 pdl-16 mgb-8" *ngIf="questions && questions.length > 0">
-      <ion-label>List Pertanyaan</ion-label>
+      <ion-label>{{ 'QUESTION.create_new_question' |  translate }}</ion-label>
     </div>
     <div class="pdl-16 pdr-16" *ngIf="questions && questions.length <= 0">
-      <ion-text class="gray-text">Belum ada data pertanyaan untuk form ini</ion-text>
+      <ion-text class="gray-text">{{ 'QUESTION.there_is_no_question_yet_info_short' | translate }}</ion-text>
     </div>
        <div class="pdb-16" *ngIf="questions">
       <div cdkDropList (cdkDropListDropped)="drop($event)">
@@ -60,10 +60,10 @@
               <ion-col size="8">
                 <div class="mgb-8">
                   <ion-text>{{ question.question_text }} </ion-text> 
-                  <ion-text color="danger">{{ question.is_required ? '( Wajib diisi )' : '' }}</ion-text>
+                  <ion-text color="danger">{{ question.is_required ? `( ${ 'QUESTION.required' | translate } )` : '' }}</ion-text>
                 </div>
                 <div>
-                  <ion-text class="txt-capitalize">Tipe Pertanyaan: {{ question.question_type === 'text' ? 'teks' : question.question_type === 'radio' ? 'pilihan' : question.question_type === 'checkbox' ? 'centang' : question.question_type === 'number' ? 'angka' : 'tanggal' }}</ion-text>
+                  <ion-text class="txt-capitalize">{{ 'QUESTION.question_type' | translate }}: {{ question.question_type === 'text' ? ('QUESTION.text' | translate) : question.question_type === 'radio' ? ( 'QUESTION.choices' | translate ) : question.question_type === 'checkbox' ? ( 'QUESTION.checkbox' | translate ) : question.question_type === 'number' ? ( 'QUESTION.number' | translate ) : ( 'QUESTION.date' | translate )}}</ion-text>
                 </div>
               </ion-col>
               <ion-col size="1" *ngIf="isDesktop">
@@ -85,7 +85,7 @@
             <div *ngIf="question.question_type === 'radio' || question.question_type === 'checkbox'">
               <ion-row >
                 <ion-col offset="2">
-                  <div class="mgb-8">Pilihan Jawaban :</div>
+                  <div class="mgb-8">{{ 'QUESTION.answer_choices' | translate }} :</div>
                   <div *ngFor="let item of question.options; let i = index">
                     {{ utility.indexToAlphabetic(i) }}. {{ item.option_text }}
                   </div>

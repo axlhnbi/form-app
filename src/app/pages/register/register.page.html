@@ -8,15 +8,15 @@
     <ion-card-content>
       <form (ngSubmit)="register()">
         <ion-item>
-          <ion-label position="floating">Nama</ion-label>
+          <ion-label position="floating">{{ 'REGISTER.name' | translate }}</ion-label>
           <ion-input [(ngModel)]="name" name="name" required></ion-input>
         </ion-item>
         <ion-item>
-          <ion-label position="floating">Alamat Email</ion-label>
+          <ion-label position="floating">{{ 'REGISTER.email_address' | translate }}</ion-label>
           <ion-input [(ngModel)]="email" name="email" type="email" required></ion-input>
         </ion-item>
         <ion-item class="mgb-16">
-          <ion-label position="floating">Kata Sandi</ion-label>
+          <ion-label position="floating">{{ 'REGISTER.password' | translate }}</ion-label>
           <div class="w-100 flex align-items-center">
             <ion-input [(ngModel)]="password" name="password" [type]="isShowPass ? 'text' : 'password'" required></ion-input>
             <ion-button fill="clear" slot="icon-only" (click)="handleShowPass()">
@@ -25,7 +25,7 @@
           </div>
         </ion-item>
          <ion-item class="mgb-16">
-          <ion-label position="floating">Konfirmasi Kata Sandi</ion-label>
+          <ion-label position="floating">{{ 'REGISTER.confirm_password' | translate }}</ion-label>
           <div class="w-100 flex align-items-center">
             <ion-input [(ngModel)]="cpassword" name="cpassword" [type]="isShowCpass ? 'text' : 'password'" required></ion-input>
             <ion-button fill="clear" slot="icon-only" (click)="handleShowCpass()">
@@ -34,12 +34,12 @@
           </div>
         </ion-item>
         <ion-button type="submit" expand="block" [disabled]="!name || !email || !password || !cpassword" class="txt-capitalize">
-          Daftar
+          {{ 'REGISTER.register' | translate }}
         </ion-button>
       </form>
 
       <ion-button fill="clear" routerLink="/login" expand="block" class="txt-capitalize">
-        Sudah punya akun? Masuk
+        {{ 'REGISTER.already_have_account' | translate }}
       </ion-button>
     </ion-card-content>
   </ion-card>

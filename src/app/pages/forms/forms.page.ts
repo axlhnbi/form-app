@@ -5,6 +5,7 @@ import { ApiService } from '../../services/api.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { PopupInputComponent } from 'src/app/components/popup-input/poup-input.component'
 import { Clipboard } from '@capacitor/clipboard';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-forms',
@@ -23,6 +24,7 @@ export class FormsPage implements OnInit {
     private alertCtrl: AlertController,
     private actionCtrl: ActionSheetController,
     private modalCtrl: ModalController,
+    public translateServ: TranslateService,
     public utility: UtilityService,
   ) {
     this.loadForms();
@@ -73,7 +75,7 @@ export class FormsPage implements OnInit {
       },
       (e) =>{ 
         this.utility.handleErrorApiRes(e);
-        this.utility.showToast('bottom', 'Gagal memuat formulir.', 'danger')
+        this.utility.showToast('bottom', this.translateServ.instant('FORM.failed_to_load_form'), 'danger')
         if(event){
           event.target.complete();
         }
@@ -123,12 +125,12 @@ export class FormsPage implements OnInit {
   
   async deleteForm(id: any) {
     const alert = await this.alertCtrl.create({
-      header: 'Konfirmasi Hapus',
-      message: 'Yakin ingin menghapus formulir ini?',
+      header: this.translateServ.instant('FORM.delete_confirmation'),
+      message: this.translateServ.instant('FORM.delete_conf_question'),
       cssClass: 'alert',
       buttons: [
         {
-          text: 'Hapus',
+          text: this.translateServ.instant('DELETE'),
           handler: () => {
             this.apiService.deleteForm(id).subscribe(
               () => {
@@ -137,20 +139,20 @@ export class FormsPage implements OnInit {
               async (e) => {
                 if(e.status === 502){
                   const alert = await this.alertCtrl.create({
-                    header: 'Gagal menghapus formulir',
+                    header: this.translateServ.instant('FORM.failed_to_delete_form'),
                     message: e.error.error
                   });
 
                   await alert.present();
                 }else{
                   this.utility.handleErrorApiRes(e);
-                  this.utility.showToast('bottom', 'Gagal menghapus formulir.', 'danger');
+                  this.utility.showToast('bottom', this.translateServ.instant('FORM.failed_to_delete_form'), 'danger');
                 }
               }
             );
           }
         },
-        { text: 'Batal', role: 'cancel' }
+        { text: this.translateServ.instant('CANCEL'), role: 'cancel' }
       ]
     });
     await alert.present();
@@ -159,12 +161,12 @@ export class FormsPage implements OnInit {
 
   async duplicateForm(id: any){
      const alert = await this.alertCtrl.create({
-      header: 'Konfirmasi Duplikat',
-      message: 'Yakin ingin duplikat formulir ini?',
+      header: this.translateServ.instant('FORM.duplicate_confirmation'),
+      message: this.translateServ.instant('FORM.duplicate_conf_question'),
       cssClass: 'alert',
       buttons: [
         {
-          text: 'Duplikat',
+          text: this.translateServ.instant('FORM.duplicate'),
           handler: () => {
             this.apiService.duplicateForm(id).subscribe(
               () => {
@@ -172,12 +174,12 @@ export class FormsPage implements OnInit {
               },
               async (e) => {
                 this.utility.handleErrorApiRes(e);
-                this.utility.showToast('bottom', 'Gagal duplikat formulir.', 'danger');
+                this.utility.showToast('bottom', this.translateServ.instant('FORM.failed_to_duplicate_form'), 'danger');
               }
             );
           }
         },
-        { text: 'Batal', role: 'cancel' }
+        { text: this.translateServ.instant('CANCEL'), role: 'cancel' }
       ]
     });
 
@@ -191,30 +193,30 @@ export class FormsPage implements OnInit {
       this.activeFormId = this.activeFormId === id ? null : id;
     } else {
       const actionSheet = await this.actionCtrl.create({
-        header: 'Pilih Opsi',
+        header: this.translateServ.instant('SELECT_OPTION'),
         mode: 'ios',
         buttons: [
           {
-            text: 'Bagikan Form',
+            text: this.translateServ.instant('FORM.share_form'),
             handler: () => {
               this.shareForm(id);
             }
           },
           {
-            text: 'Edit',
+            text: this.translateServ.instant('EDIT'),
             handler: () => {
               const form = this.forms?.find(f => f.id === id);
               if (form) this.editForm(form);
             }
           },
           {
-            text: 'Duplikat Form',
+            text: this.translateServ.instant('FORM.duplicate_form'),
             handler: () => {
               this.duplicateForm(id);
             }
           },
           {
-            text: 'Hapus',
+            text: this.translateServ.instant('DELETE'),
             handler: () => {
               this.deleteForm(id);
             }
@@ -231,6 +233,6 @@ export class FormsPage implements OnInit {
     });
 
     this.activeFormId = null;
-    this.utility.showToast('top', 'link input form berhasil disalin', 'dark')
+    this.utility.showToast('top', this.translateServ.instant('FORM.input_form_link_copied_successfully'), 'dark')
   }
 }
