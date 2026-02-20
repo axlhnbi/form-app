@@ -71,3 +71,23 @@ ion-menu {
 ion-toolbar{
   --background: #d5e1f7;
 }
+
+.notif-icon{
+  font-size: 30px;
+}
+
+.badge-notif {
+    position: absolute;
+    background: #e32f31;
+    border-radius: 8px;
+    font-size: 14px;
+    left: 10;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    padding: 2px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-weight: bolder;
+    color: white;
+  }
+
